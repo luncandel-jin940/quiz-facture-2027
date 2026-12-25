@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Cap 2027 — vidéo</title>
+<style>
+  html,body{margin:0;padding:0;width:1080px;height:1920px;overflow:hidden;background:#0A0D12;
+            color:#F3EEE4;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+  .glow{position:absolute;width:1400px;height:1400px;border-radius:50%;top:-520px;right:-520px;
+        background:radial-gradient(closest-side,rgba(255,176,32,.30),transparent 70%)}
+  .glow2{position:absolute;width:1100px;height:1100px;border-radius:50%;bottom:-460px;left:-420px;
+         background:radial-gradient(closest-side,rgba(60,120,255,.22),transparent 70%)}
+  .scene{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+         padding:0 96px;opacity:0;will-change:opacity,transform}
+  .kicker{font-size:30px;letter-spacing:.16em;text-transform:uppercase;color:#FFB020;font-weight:700;margin:0 0 40px}
+  .big{font-size:170px;line-height:.94;letter-spacing:-.04em;font-weight:800;margin:0}
+  .big em{font-style:normal;color:#FFB020}
+  .mid{font-size:74px;line-height:1.02;letter-spacing:-.03em;font-weight:800;margin:0}
+  .sub{font-size:54px;line-height:1.22;color:#98A0AC;margin:44px 0 0;max-width:880px}
+  .small{font-size:38px;line-height:1.35;color:#98A0AC;margin:36px 0 0;max-width:880px}
+  .url{font-size:46px;color:#F3EEE4;margin:28px 0 0;letter-spacing:-.01em;word-break:break-all}
+  .prog{position:absolute;left:0;right:0;bottom:0;height:10px;background:rgba(255,255,255,.08)}
+  .prog i{display:block;height:100%;width:0;background:#FFB020}
+</style>
+</head>
+<body>
+<div class="glow"></div><div class="glow2"></div>
+
+<section class="scene" id="s1">
+  <p class="kicker">Facturation électronique</p>
+  <h1 class="big">1<sup>er</sup><br>septembre<br><em>2027</em></h1>
+  <p class="sub">Toutes vos factures changent.</p>
+</section>
+
+<section class="scene" id="s2">
+  <p class="kicker">Ce que coûte le retard</p>
+  <h1 class="big">50&nbsp;€</h1>
+  <p class="sub">par facture non conforme</p>
+  <p class="small">Plafond 15 000 € par an.</p>
+</section>
+
+<section class="scene" id="s3">
+  <p class="kicker">La bonne nouvelle</p>
+  <h1 class="big">17</h1>
+  <p class="sub">plateformes agréées sont gratuites.</p>
+  <p class="small">Émission illimitée à 0 € : Tiime, Qonto, Indy, Shine, Abby.</p>
+</section>
+
+<section class="scene" id="s4">
+  <p class="kicker">Le test</p>
+  <h1 class="mid">6 questions.<br>2 minutes.</h1>
+  <p class="sub">Savez-vous où vous en êtes ?</p>
+</section>
+
+<section class="scene" id="s5">
+  <p class="kicker">Gratuit · sans inscription</p>
+  <h1 class="mid">Faites le test<br>maintenant.</h1>
+  <p class="url">luncandel-jin940.github.io/<br>quiz-facture-2027</p>
+</section>
+
+<div class="prog"><i id="progbar"></i></div>
+
+<script>
+  const T = parseFloat(new URLSearchParams(location.search).get("t") || "0");
+  const DUREE = 15, SCENES = 5, D = DUREE / SCENES;
+
+  function clamp(v){ return Math.max(0, Math.min(1, v)); }
+
+  for (let i = 0; i < SCENES; i++){
+    const el = document.getElementById("s" + (i + 1));
+    const a = i * D, b = a + D;
+    let p = clamp((T - a) / 0.45);          // entrée
+    let q = clamp((b - T) / 0.35);          // sortie
+    const o = Math.min(p, q);
+    const y = (1 - p) * 60 - (1 - q) * 40;
+    el.style.opacity = o.toFixed(3);
+    el.style.transform = "translateY(" + y.toFixed(1) + "px)";
+  }
+  document.getElementById("progbar").style.width = (clamp(T / DUREE) * 100).toFixed(2) + "%";
+</script>
+</body>
+</html>
