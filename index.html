@@ -102,6 +102,23 @@
   .err{color:#FF6B5E;margin-top:1rem}
 
 
+
+  /* ---------- VIVANT : compte à rebours, pulsation, dérive ---------- */
+  @keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-2.5%,-2%,0) scale(1.06)}100%{transform:translate3d(0,0,0) scale(1)}}
+  .hero-bg{animation:drift 22s ease-in-out infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(87,217,163,.55)}70%{box-shadow:0 0 0 12px rgba(87,217,163,0)}100%{box-shadow:0 0 0 0 rgba(87,217,163,0)}}
+  .countdown{display:flex;gap:.8rem;margin:2.2rem 0 .7rem;flex-wrap:wrap}
+  .cd{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:12px;
+      padding:.7rem 1rem;min-width:76px;text-align:center;font-variant-numeric:tabular-nums}
+  .cd span{display:block;font-family:var(--sc-font-display);font-size:clamp(1.5rem,3.4vw,2.2rem);letter-spacing:-.03em;line-height:1;color:var(--sc-ink)}
+  .cd small{display:block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sc-ink-soft);margin-top:.35rem}
+  .cd-label{font-size:.82rem;color:var(--sc-ink-soft);margin:0 0 2.2rem}
+  .livebar{padding:1rem 0}
+  .live{display:flex;align-items:center;gap:.6rem;font-size:.85rem;color:var(--sc-ink-soft);margin:0}
+  .live i{width:9px;height:9px;border-radius:50%;background:#57D9A3;box-shadow:0 0 0 0 rgba(87,217,163,.55);animation:pulse 2.2s infinite;flex:0 0 auto}
+  .live strong{color:var(--sc-ink)}
+  @media (prefers-reduced-motion:reduce){.hero-bg{animation:none}.live i{animation:none}}
+
   /* ---------- FAQ ---------- */
   .faq{padding:0 0 clamp(3rem,8vw,6rem)}
   .faq h2{font-family:var(--sc-font-display);font-size:clamp(1.8rem,4.4vw,3rem);letter-spacing:-.02em;margin:0 0 1.8rem}
@@ -141,6 +158,13 @@
       <h1>Septembre 2027. <em>Toutes</em> vos factures changent.</h1>
       <p class="lead">50&nbsp;€ par facture non conforme. Plafond 15&nbsp;000&nbsp;€ par an. Et 17&nbsp;plateformes agréées sont gratuites. En 6&nbsp;questions, sachez où vous en êtes.</p>
       <a class="cta" href="#quiz">Commencer le test <span aria-hidden="true">→</span></a>
+      <div class="countdown" aria-live="polite">
+        <div class="cd"><span id="cd-j">—</span><small>jours</small></div>
+        <div class="cd"><span id="cd-h">—</span><small>heures</small></div>
+        <div class="cd"><span id="cd-m">—</span><small>minutes</small></div>
+        <div class="cd"><span id="cd-s">—</span><small>secondes</small></div>
+      </div>
+      <p class="cd-label">avant l’obligation d’émettre vos factures au format électronique — 1<sup>er</sup> septembre 2027, 0 h</p>
       <p class="fine">Information indépendante. Ne constitue pas un conseil juridique. Sources : economie.gouv.fr, DGFiP.</p>
     </div>
   </section>
@@ -152,6 +176,10 @@
       <div class="fact"><span class="n">17</span><span class="t">plateformes agréées proposent une offre à 0 €</span></div>
     </div>
   </section>
+
+  <div class="wrap livebar">
+    <p class="live"><i></i> <strong>Page vivante</strong> — chiffres vérifiés le <span id="maj-date">25 décembre 2026</span> · <span id="maj-note">sources officielles</span></p>
+  </div>
 
   <section class="quiz wrap" id="quiz">
     <p class="kicker">Le test</p>
@@ -353,6 +381,56 @@ if ("IntersectionObserver" in window){
 } else {
   document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
 }
+
+
+/* ---------- COMPTE À REBOURS (vivant) ---------- */
+(function(){
+  const cible = new Date("2027-09-01T00:00:00+02:00").getTime();
+  const els = {j:document.getElementById("cd-j"),h:document.getElementById("cd-h"),m:document.getElementById("cd-m"),s:document.getElementById("cd-s")};
+  if(!els.j) return;
+  function tick(){
+    const d = cible - Date.now();
+    if (d <= 0){ els.j.textContent="0"; els.h.textContent="0"; els.m.textContent="0"; els.s.textContent="0"; return; }
+    const j = Math.floor(d/86400000), h = Math.floor(d/3600000)%24, m = Math.floor(d/60000)%60, s = Math.floor(d/1000)%60;
+    els.j.textContent = j.toLocaleString("fr-FR");
+    els.h.textContent = String(h).padStart(2,"0");
+    els.m.textContent = String(m).padStart(2,"0");
+    els.s.textContent = String(s).padStart(2,"0");
+  }
+  tick(); setInterval(tick, 1000);
+})();
+
+/* ---------- CHIFFRES QUI COMPTENT ---------- */
+(function(){
+  const cibles = document.querySelectorAll(".fact .n");
+  if (!cibles.length || !("IntersectionObserver" in window)) return;
+  function animer(el){
+    const brut = el.textContent.replace(/\u00a0/g," ").trim();
+    const m = brut.match(/^([0-9\s]+)(.*)$/);
+    if (!m) return;
+    const fin = parseInt(m[1].replace(/\s/g,""),10); const suffixe = m[2];
+    if (isNaN(fin)) return;
+    const t0 = performance.now(), dur = 900;
+    function pas(t){
+      const p = Math.min((t-t0)/dur, 1), v = Math.round(fin * (1-Math.pow(1-p,3)));
+      el.textContent = v.toLocaleString("fr-FR").replace(/\u202f/g," ") + suffixe;
+      if (p < 1) requestAnimationFrame(pas);
+    }
+    requestAnimationFrame(pas);
+  }
+  const io = new IntersectionObserver((es)=>{ es.forEach(e=>{ if(e.isIntersecting){ animer(e.target); io.unobserve(e.target);} }); }, {threshold:.5});
+  cibles.forEach(c=>io.observe(c));
+})();
+
+/* ---------- LA PAGE LIT stats.json (mise à jour par un cron) ---------- */
+(function(){
+  fetch("stats.json", {cache:"no-store"}).then(r=>r.json()).then(s=>{
+    if (s && s.maj) {
+      const d = new Date(s.maj);
+      document.getElementById("maj-date").textContent = d.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
+    }
+  }).catch(()=>{});
+})();
 
 /* ---------- MOTEUR ---------- */
 if (window.ScrollCraft && typeof ScrollCraft.mount === "function"){
