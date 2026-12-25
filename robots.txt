@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://luncandel-jin940.github.io/quiz-facture-2027/sitemap.xml

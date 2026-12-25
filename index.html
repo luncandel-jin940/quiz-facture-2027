@@ -8,6 +8,18 @@
 <meta property="og:title" content="Facture électronique 2027 : êtes-vous prêt ?">
 <meta property="og:description" content="6 questions, 2 minutes. Sachez ce qu'il vous reste à faire avant septembre 2027.">
 <meta property="og:type" content="website">
+<link rel="canonical" href="https://luncandel-jin940.github.io/quiz-facture-2027/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:url" content="https://luncandel-jin940.github.io/quiz-facture-2027/">
+<meta property="og:image" content="https://luncandel-jin940.github.io/quiz-facture-2027/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Facture électronique 2027 — le test">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Facture électronique 2027 : êtes-vous prêt ?">
+<meta name="twitter:description" content="6 questions, 2 minutes. Sachez ce qu'il vous reste à faire avant le 1er septembre 2027.">
+<meta name="twitter:image" content="https://luncandel-jin940.github.io/quiz-facture-2027/og-image.png">
 <link rel="stylesheet" href="engine/scrollcraft.css">
 <style>
   :root{
@@ -89,6 +101,18 @@
   .done{color:#57D9A3;margin-top:1rem;font-weight:600}
   .err{color:#FF6B5E;margin-top:1rem}
 
+
+  /* ---------- FAQ ---------- */
+  .faq{padding:0 0 clamp(3rem,8vw,6rem)}
+  .faq h2{font-family:var(--sc-font-display);font-size:clamp(1.8rem,4.4vw,3rem);letter-spacing:-.02em;margin:0 0 1.8rem}
+  .faq details{border-top:1px solid rgba(255,255,255,.09);padding:1.05rem 0}
+  .faq details:last-child{border-bottom:1px solid rgba(255,255,255,.09)}
+  .faq summary{cursor:pointer;font-weight:600;font-size:1.02rem;list-style:none;display:flex;justify-content:space-between;gap:1.2rem}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";color:var(--sc-accent);font-size:1.25rem;line-height:1}
+  .faq details[open] summary::after{content:"–"}
+  .faq details p{margin:.7rem 0 0;color:var(--sc-ink-soft);line-height:1.65;max-width:70ch}
+
   /* ---------- FOOTER ---------- */
   footer{border-top:1px solid rgba(255,255,255,.08);padding:2.6rem 0 4rem;color:var(--sc-ink-soft);font-size:.82rem;line-height:1.65}
   footer a{color:var(--sc-ink)}
@@ -96,6 +120,7 @@
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero-bg{display:none}}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qui est concerné par la facturation électronique en 2027 ?", "acceptedAnswer": {"@type": "Answer", "text": "Toutes les entreprises assujetties à la TVA. Depuis le 1er septembre 2026, elles doivent pouvoir recevoir des factures électroniques. À partir du 1er septembre 2027, les TPE, PME, micro-entreprises et indépendants doivent aussi les émettre — et transmettre les données au fisc."}}, {"@type": "Question", "name": "Puis-je continuer à envoyer mes factures par e-mail en PDF ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Un PDF envoyé par e-mail n’est pas une facture électronique : il faut un format structuré (Factur-X, UBL, CII) qui passe par une plateforme agréée. C’est l’objet de la réforme."}}, {"@type": "Question", "name": "Qu’est-ce qu’une plateforme agréée ?", "acceptedAnswer": {"@type": "Answer", "text": "Une plateforme immatriculée par la DGFiP pour échanger les factures et les données de facturation (159 immatriculées en décembre 2026). L’État n’en fournit pas : le portail public a arrêté son offre d’échange gratuite en octobre 2024."}}, {"@type": "Question", "name": "Est-ce que cela coûte quelque chose ?", "acceptedAnswer": {"@type": "Answer", "text": "Non, pas forcément : 17 plateformes agréées proposent une offre à 0 €, et cinq d’entre elles ne plafonnent pas le nombre de factures (Tiime, Qonto Facturation, Indy, Shine, Abby)."}}, {"@type": "Question", "name": "Quelle amende si je ne suis pas prêt ?", "acceptedAnswer": {"@type": "Answer", "text": "50 € par facture non conforme, avec un plafond de 15 000 € par an ; 500 € par transmission de données (e-reporting) omise. Aucune amende pour la première infraction si elle est réparée dans les 30 jours (loi de finances 2026, art. 1737 III du CGI)."}}, {"@type": "Question", "name": "Comment savoir où j’en suis ?", "acceptedAnswer": {"@type": "Answer", "text": "C’est l’objet du test en 6 questions ci-dessus : il vous donne votre niveau et les étapes qui vous restent. Il est indicatif et ne remplace pas l’avis de votre expert-comptable."}}]}</script>
 </head>
 <body>
 <main>
@@ -148,6 +173,16 @@
       </div>
     </div>
   </section>
+
+  <section class="wrap faq" id="faq" aria-labelledby="faq-titre">
+  <p class="kicker">Questions fréquentes</p><h2 id="faq-titre">Ce qu’il faut savoir avant septembre 2027</h2><div class="faq-list">
+  <details><summary>Qui est concerné par la facturation électronique en 2027 ?</summary><p>Toutes les entreprises assujetties à la TVA. Depuis le 1<sup>er</sup> septembre 2026, elles doivent pouvoir <strong>recevoir</strong> des factures électroniques. À partir du <strong>1<sup>er</sup> septembre 2027</strong>, les TPE, PME, micro-entreprises et indépendants doivent aussi les <strong>émettre</strong> — et transmettre les données au fisc.</p></details>
+  <details><summary>Puis-je continuer à envoyer mes factures par e-mail en PDF ?</summary><p>Non. Un PDF envoyé par e-mail n’est pas une facture électronique : il faut un format structuré (Factur-X, UBL, CII) qui passe par une <strong>plateforme agréée</strong>. C’est l’objet de la réforme.</p></details>
+  <details><summary>Qu’est-ce qu’une plateforme agréée ?</summary><p>Une plateforme immatriculée par la DGFiP pour échanger les factures et les données de facturation (159 immatriculées en décembre 2026). L’État n’en fournit pas : le portail public a arrêté son offre d’échange gratuite en octobre 2024.</p></details>
+  <details><summary>Est-ce que cela coûte quelque chose ?</summary><p>Non, pas forcément : <strong>17 plateformes agréées proposent une offre à 0&nbsp;€</strong>, et cinq d’entre elles ne plafonnent pas le nombre de factures (Tiime, Qonto Facturation, Indy, Shine, Abby).</p></details>
+  <details><summary>Quelle amende si je ne suis pas prêt ?</summary><p>50&nbsp;€ par facture non conforme, avec un plafond de 15&nbsp;000&nbsp;€ par an ; 500&nbsp;€ par transmission de données (e-reporting) omise. Aucune amende pour la première infraction si elle est réparée dans les 30 jours (loi de finances 2026, art. 1737 III du CGI).</p></details>
+  <details><summary>Comment savoir où j’en suis ?</summary><p>C’est l’objet du test en 6 questions ci-dessus : il vous donne votre niveau et les étapes qui vous restent. Il est indicatif et ne remplace pas l’avis de votre expert-comptable.</p></details>
+  </div></section>
 
   <footer class="wrap">
     <p><strong>Une information, pas une certification.</strong> Ce test décrit votre situation par rapport à la réforme de la facturation électronique (art. 289 bis du CGI ; calendrier publié par la DGFiP). Il ne remplace pas l’avis de votre expert-comptable.</p>
