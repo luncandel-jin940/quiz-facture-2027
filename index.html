@@ -119,6 +119,35 @@
   .live strong{color:var(--sc-ink)}
   @media (prefers-reduced-motion:reduce){.hero-bg{animation:none}.live i{animation:none}}
 
+
+  /* ---------- SCÉNARIO VIVANT ---------- */
+  .scenario{padding:0 0 clamp(3rem,8vw,6rem)}
+  .scenario h2{font-family:var(--sc-font-display);font-size:clamp(1.8rem,4.4vw,3rem);letter-spacing:-.02em;margin:0 0 2rem}
+  .timeline{list-style:none;margin:0;padding:0;display:grid;gap:1rem;counter-reset:tl}
+  .tl{position:relative;background:var(--sc-surface);border:1px solid rgba(255,255,255,.09);border-radius:var(--sc-r-lg);
+      padding:1.3rem 1.5rem 1.4rem;transition:transform .4s cubic-bezier(.23,1,.32,1),border-color .3s}
+  .tl:hover{transform:translateY(-3px);border-color:rgba(255,176,32,.5)}
+  .tl-date{display:inline-block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--sc-accent);margin-bottom:.5rem}
+  .tl-t{font-size:1.05rem;color:var(--sc-ink);margin:0 0 .4rem;font-weight:600;line-height:1.4}
+  .tl-c{margin:0;color:var(--sc-ink-soft);font-size:.95rem;line-height:1.55}
+  .sim{background:linear-gradient(160deg,rgba(255,176,32,.10),rgba(255,255,255,.02));border:1px solid rgba(255,176,32,.3);
+       border-radius:var(--sc-r-lg);padding:clamp(1.4rem,4vw,2.2rem);margin-top:2rem}
+  .sim h3{font-family:var(--sc-font-display);font-size:clamp(1.2rem,2.8vw,1.7rem);letter-spacing:-.02em;margin:0 0 1.2rem}
+  .sim label{display:block;font-size:.9rem;color:var(--sc-ink-soft);margin-bottom:.6rem}
+  .sim output{color:var(--sc-ink);font-weight:700}
+  .sim input[type=range]{width:100%;accent-color:var(--sc-accent);height:28px}
+  .sim-amount{font-family:var(--sc-font-display);font-size:clamp(2.2rem,6vw,3.4rem);letter-spacing:-.04em;margin:.6rem 0 .4rem;font-variant-numeric:tabular-nums}
+  .sim-amount small{font-size:.35em;letter-spacing:0;color:var(--sc-ink-soft);font-family:var(--sc-font-text)}
+  .sim-note{font-size:.82rem;color:var(--sc-ink-soft);line-height:1.5;margin:0}
+
+  /* ---------- BANDEAU DÉFILANT ---------- */
+  .ticker{overflow:hidden;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);
+          background:var(--sc-surface);padding:1.1rem 0;margin:0 0 clamp(3rem,8vw,6rem)}
+  .ticker-track{display:inline-flex;gap:2.5rem;white-space:nowrap;animation:defile 38s linear infinite;
+                color:var(--sc-ink-soft);font-size:.9rem;letter-spacing:.08em;text-transform:uppercase}
+  @keyframes defile{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+
   /* ---------- FAQ ---------- */
   .faq{padding:0 0 clamp(3rem,8vw,6rem)}
   .faq h2{font-family:var(--sc-font-display);font-size:clamp(1.8rem,4.4vw,3rem);letter-spacing:-.02em;margin:0 0 1.8rem}
@@ -210,6 +239,48 @@
       </div>
     </div>
   </section>
+
+
+  <section class="wrap scenario" aria-labelledby="sc-titre">
+    <p class="kicker">Ce qui change, concrètement</p>
+    <h2 id="sc-titre">Ce que vit un gérant, mois par mois</h2>
+
+    <ol class="timeline">
+      <li class="tl reveal">
+        <span class="tl-date">Aujourd’hui</span>
+        <p class="tl-t">Vous envoyez votre facture en PDF par e-mail. Elle part, elle est payée.</p>
+        <p class="tl-c">Depuis le 1<sup>er</sup> septembre 2026, ce n’est plus une facture électronique au sens de la loi : il faut un format structuré, échangé par une plateforme agréée.</p>
+      </li>
+      <li class="tl reveal">
+        <span class="tl-date">Demain</span>
+        <p class="tl-t">Votre meilleur client vous dit : « désormais, mes factures passent par ma plateforme ».</p>
+        <p class="tl-c">Sans numéro d’inscription à l’annuaire, il ne peut pas vous adresser ses factures. Vous perdez du temps et vous risquez le retard de paiement.</p>
+      </li>
+      <li class="tl reveal">
+        <span class="tl-date">1<sup>er</sup> septembre 2027</span>
+        <p class="tl-t">Vous devez émettre vos factures au format électronique.</p>
+        <p class="tl-c">17 plateformes agréées le font gratuitement. C’est le moment où l’on s’y met… ou celui où l’on paie.</p>
+      </li>
+      <li class="tl reveal">
+        <span class="tl-date">Après</span>
+        <p class="tl-t">Chaque facture encore envoyée en PDF compte.</p>
+        <p class="tl-c">50 € par facture non conforme, plafond 15 000 € par an. Pour un artisan qui émet 20 factures par mois, cela peut représenter 12 000 € par an.</p>
+      </li>
+    </ol>
+
+    <div class="sim reveal">
+      <h3>Et vous, combien votre retard peut-il coûter ?</h3>
+      <label for="sim-range">Factures émises par mois : <output id="sim-n" for="sim-range">20</output></label>
+      <input type="range" id="sim-range" min="0" max="200" step="5" value="20" aria-describedby="sim-note">
+      <p class="sim-amount"><span id="sim-eur">12 000</span>&nbsp;€ <small>par an</small></p>
+      <p class="sim-note" id="sim-note">Barème : 50&nbsp;€ par facture non conforme, plafond 15&nbsp;000&nbsp;€ par an (loi de finances 2026, art. 1737 III du CGI). Estimation indicative, hors première infraction réparée sous 30 jours.</p>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-track">
+    <span>Artisans</span><span>Restaurants</span><span>Agences</span><span>Professions libérales</span><span>Micro-entrepreneurs</span><span>E-commerçants</span><span>BTP</span><span>Comptables</span>
+    <span>Artisans</span><span>Restaurants</span><span>Agences</span><span>Professions libérales</span><span>Micro-entrepreneurs</span><span>E-commerçants</span><span>BTP</span><span>Comptables</span>
+  </div></div>
 
   <section class="wrap faq" id="faq" aria-labelledby="faq-titre">
   <p class="kicker">Questions fréquentes</p><h2 id="faq-titre">Ce qu’il faut savoir avant septembre 2027</h2><div class="faq-list">
@@ -382,6 +453,23 @@ if ("IntersectionObserver" in window){
   document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
 }
 
+
+
+/* ---------- SIMULATEUR D'AMENDE ---------- */
+(function(){
+  const r = document.getElementById("sim-range");
+  const n = document.getElementById("sim-n");
+  const eur = document.getElementById("sim-eur");
+  if (!r) return;
+  function maj(){
+    const v = parseInt(r.value,10);
+    n.textContent = v;
+    const total = Math.min(v * 12 * 50, 15000);
+    eur.textContent = total.toLocaleString("fr-FR");
+  }
+  r.addEventListener("input", maj);
+  maj();
+})();
 
 /* ---------- COMPTE À REBOURS (vivant) ---------- */
 (function(){
