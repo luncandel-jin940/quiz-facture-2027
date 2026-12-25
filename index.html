@@ -36,7 +36,7 @@
     pointer-events:none}
   .hero-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(closest-side at 50% 45%, transparent 55%, var(--sc-canvas) 100%)}
   .hero-inner{position:relative;z-index:2;width:min(1080px,calc(100% - 2.5rem));margin:0 auto;padding:7rem 0 5rem}
-  .hero h1{font-size:clamp(2.7rem,8.4vw,6.4rem);text-wrap:balance}
+  .hero h1{font-size:clamp(2rem,9.6vw,6.4rem);text-wrap:balance;overflow-wrap:break-word;hyphens:auto}
   .hero h1 em{font-style:normal;color:var(--sc-accent)}
   .lead{font-size:clamp(1.05rem,2.1vw,1.35rem);color:var(--sc-ink-soft);max-width:44ch;margin:1.6rem 0 2.4rem;line-height:1.5}
   .cta{display:inline-flex;align-items:center;gap:.7rem;background:var(--sc-accent);color:var(--sc-accent-ink);font-weight:700;
@@ -104,7 +104,7 @@
     <div class="hero-bg" data-sc-parallax="-0.12" aria-hidden="true"></div>
     <div class="hero-inner">
       <p class="kicker">Facturation électronique · échéance 1<sup>er</sup> septembre 2027</p>
-      <h1>Septembre 2027.<br><em>Toutes</em> vos factures changent.</h1>
+      <h1>Septembre 2027. <em>Toutes</em> vos factures changent.</h1>
       <p class="lead">50 € par facture non conforme. Plafond 15 000 € par an. Et 17 plateformes agréées sont gratuites. En 6 questions, sachez où vous en êtes.</p>
       <a class="cta" href="#quiz">Commencer le test <span aria-hidden="true">→</span></a>
       <p class="fine">Information indépendante. Ne constitue pas un conseil juridique. Sources : economie.gouv.fr, DGFiP.</p>
