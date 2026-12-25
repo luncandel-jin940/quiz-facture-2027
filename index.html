@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facture électronique 2027 : êtes-vous prêt ? — le test en 6 questions</title>
+<meta name="description" content="Au 1er septembre 2027, toutes les TPE-PME doivent émettre leurs factures au format électronique. Amende : 50 € par facture, plafond 15 000 € par an. 17 plateformes agréées sont gratuites. Faites le test en 6 questions.">
+<meta property="og:title" content="Facture électronique 2027 : êtes-vous prêt ?">
+<meta property="og:description" content="6 questions, 2 minutes. Sachez ce qu'il vous reste à faire avant septembre 2027.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="engine/scrollcraft.css">
+<style>
+  :root{
+    --sc-canvas:#0A0D12;
+    --sc-surface:#12161D;
+    --sc-ink:#F3EEE4;
+    --sc-ink-soft:#98A0AC;
+    --sc-accent:#FFB020;
+    --sc-accent-ink:#171000;
+    --sc-font-display:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+    --sc-font-text:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    --sc-r-md:14px; --sc-r-lg:22px;
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--sc-canvas);color:var(--sc-ink);font-family:var(--sc-font-text);margin:0;overflow-x:hidden}
+  .wrap{width:min(1080px,calc(100% - 2.5rem));margin:0 auto}
+  .kicker{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sc-accent);font-weight:600;margin:0 0 1rem}
+  h1,h2,h3{font-family:var(--sc-font-display);letter-spacing:-.03em;line-height:.98;margin:0}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden}
+  .hero-bg{position:absolute;inset:-20% -10%;background:
+    radial-gradient(48% 52% at 78% 18%, rgba(255,176,32,.22), transparent 62%),
+    radial-gradient(40% 46% at 12% 82%, rgba(60,120,255,.16), transparent 62%),
+    repeating-linear-gradient(0deg, transparent 0 38px, rgba(255,255,255,.035) 38px 39px);
+    pointer-events:none}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(closest-side at 50% 45%, transparent 55%, var(--sc-canvas) 100%)}
+  .hero-inner{position:relative;z-index:2;width:min(1080px,calc(100% - 2.5rem));margin:0 auto;padding:7rem 0 5rem}
+  .hero h1{font-size:clamp(2.7rem,8.4vw,6.4rem);text-wrap:balance}
+  .hero h1 em{font-style:normal;color:var(--sc-accent)}
+  .lead{font-size:clamp(1.05rem,2.1vw,1.35rem);color:var(--sc-ink-soft);max-width:44ch;margin:1.6rem 0 2.4rem;line-height:1.5}
+  .cta{display:inline-flex;align-items:center;gap:.7rem;background:var(--sc-accent);color:var(--sc-accent-ink);font-weight:700;
+    font-size:1rem;padding:1.05rem 1.7rem;border-radius:999px;text-decoration:none;border:0;cursor:pointer;
+    box-shadow:0 10px 30px -10px rgba(255,176,32,.55);transition:transform .18s ease,box-shadow .18s ease}
+  .cta:hover{transform:translateY(-2px);box-shadow:0 16px 40px -12px rgba(255,176,32,.7)}
+  .fine{font-size:.8rem;color:var(--sc-ink-soft);margin-top:1.6rem}
+
+  /* ---------- FAITS ---------- */
+  .facts{border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);background:var(--sc-surface)}
+  .facts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.08)}
+  .fact{background:var(--sc-surface);padding:clamp(1.6rem,4vw,2.8rem) clamp(1rem,3vw,2.2rem)}
+  .fact .n{display:block;font-family:var(--sc-font-display);font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.04em;color:var(--sc-accent)}
+  .fact .t{display:block;margin-top:.4rem;color:var(--sc-ink-soft);font-size:.95rem;line-height:1.4}
+  @media(max-width:700px){.facts-grid{grid-template-columns:1fr}}
+
+  /* ---------- QUIZ ---------- */
+  section.quiz{padding:clamp(4rem,10vw,8rem) 0}
+  section.quiz h2{font-size:clamp(2rem,5.2vw,3.6rem);margin-bottom:2.6rem;text-wrap:balance}
+  .card{background:var(--sc-surface);border:1px solid rgba(255,255,255,.09);border-radius:var(--sc-r-lg);
+    padding:clamp(1.4rem,4vw,2.6rem);box-shadow:0 30px 60px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.06);max-width:760px}
+  .bar{height:4px;background:rgba(255,255,255,.09);border-radius:999px;overflow:hidden;margin-bottom:1.5rem}
+  .bar > i{display:block;height:100%;width:0;background:var(--sc-accent);transition:width .3s cubic-bezier(.23,1,.32,1)}
+  .qnum{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sc-ink-soft);margin:0 0 .7rem}
+  .qtext{font-family:var(--sc-font-display);font-size:clamp(1.35rem,3.2vw,2rem);letter-spacing:-.02em;line-height:1.12;margin:0 0 1.6rem}
+  .answers{display:grid;gap:.7rem}
+  .ans{appearance:none;text-align:left;width:100%;background:rgba(255,255,255,.035);color:var(--sc-ink);
+    border:1px solid rgba(255,255,255,.12);border-radius:var(--sc-r-md);padding:1rem 1.15rem;font-size:1rem;font-family:inherit;
+    cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:border-color .15s,background .15s,transform .15s}
+  .ans:hover{border-color:var(--sc-accent);background:rgba(255,176,32,.08);transform:translateX(3px)}
+  .ans:focus-visible{outline:2px solid var(--sc-accent);outline-offset:2px}
+  .ans span.a{color:var(--sc-ink-soft);font-size:.85rem}
+
+  /* ---------- RESULTAT ---------- */
+  #resultat{padding:0 0 clamp(4rem,10vw,8rem)}
+  .level{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin:0 0 .8rem}
+  .level.ok{color:#57D9A3}.level.mid{color:var(--sc-accent)}.level.high{color:#FF6B5E}
+  .rtitle{font-family:var(--sc-font-display);font-size:clamp(1.8rem,4.6vw,3rem);letter-spacing:-.03em;line-height:1.05;margin:0 0 1rem}
+  .todo{list-style:none;padding:0;margin:1.6rem 0 0;display:grid;gap:.8rem}
+  .todo li{display:flex;gap:.85rem;align-items:flex-start;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);
+    border-radius:var(--sc-r-md);padding:.95rem 1.1rem}
+  .todo li b{color:var(--sc-accent);font-weight:700;flex:0 0 auto}
+  .note{font-size:.85rem;color:var(--sc-ink-soft);line-height:1.55;margin-top:1.4rem}
+  .lead-form{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.8rem}
+  .lead-form input{flex:1 1 260px;background:#0A0D12;border:1px solid rgba(255,255,255,.18);border-radius:999px;color:var(--sc-ink);
+    padding:1rem 1.2rem;font-size:1rem;font-family:inherit}
+  .lead-form input:focus{outline:2px solid var(--sc-accent);outline-offset:2px}
+  .lead-form button{background:var(--sc-accent);color:var(--sc-accent-ink);border:0;border-radius:999px;padding:1rem 1.5rem;
+    font-weight:700;font-size:1rem;cursor:pointer;font-family:inherit}
+  .done{color:#57D9A3;margin-top:1rem;font-weight:600}
+  .err{color:#FF6B5E;margin-top:1rem}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid rgba(255,255,255,.08);padding:2.6rem 0 4rem;color:var(--sc-ink-soft);font-size:.82rem;line-height:1.65}
+  footer a{color:var(--sc-ink)}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s cubic-bezier(.23,1,.32,1),transform .6s cubic-bezier(.23,1,.32,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero-bg{display:none}}
+</style>
+</head>
+<body>
+<main>
+
+  <section class="hero" data-sc-act="flow">
+    <div class="hero-bg" data-sc-parallax="-0.12" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <p class="kicker">Facturation électronique · échéance 1<sup>er</sup> septembre 2027</p>
+      <h1>Septembre 2027.<br><em>Toutes</em> vos factures changent.</h1>
+      <p class="lead">50 € par facture non conforme. Plafond 15 000 € par an. Et 17 plateformes agréées sont gratuites. En 6 questions, sachez où vous en êtes.</p>
+      <a class="cta" href="#quiz">Commencer le test <span aria-hidden="true">→</span></a>
+      <p class="fine">Information indépendante. Ne constitue pas un conseil juridique. Sources : economie.gouv.fr, DGFiP.</p>
+    </div>
+  </section>
+
+  <section class="facts" aria-label="Les chiffres clés">
+    <div class="facts-grid">
+      <div class="fact"><span class="n">50 €</span><span class="t">par facture non conforme, plafond 15 000 € par an</span></div>
+      <div class="fact"><span class="n">10 M</span><span class="t">d’acteurs concernés en France par la réforme</span></div>
+      <div class="fact"><span class="n">17</span><span class="t">plateformes agréées proposent une offre à 0 €</span></div>
+    </div>
+  </section>
+
+  <section class="quiz wrap" id="quiz">
+    <p class="kicker">Le test</p>
+    <h2>Six questions. Deux minutes.</h2>
+
+    <div class="card reveal" id="carte">
+      <div class="bar"><i id="progress"></i></div>
+      <p class="qnum" id="qnum">Question 1 sur 6</p>
+      <h3 class="qtext" id="qtext">…</h3>
+      <div class="answers" id="answers"></div>
+    </div>
+
+    <div id="resultat" hidden>
+      <div class="card reveal">
+        <p class="level" id="niveau">…</p>
+        <h3 class="rtitle" id="rtitle">…</h3>
+        <p class="note" id="rmotif" style="margin-top:0"></p>
+        <ul class="todo" id="todo"></ul>
+        <p class="note" id="rsources"></p>
+        <form class="lead-form" id="leadform" novalidate>
+          <label for="email" class="sr-only" style="position:absolute;left:-9999px">Votre e-mail</label>
+          <input type="email" id="email" name="email" placeholder="votre@email.fr" autocomplete="email" required>
+          <button type="submit">Recevoir mon plan en 3 étapes</button>
+        </form>
+        <p class="note">Votre e-mail sert uniquement à vous envoyer ce plan. Aucun autre envoi, jamais revendu.</p>
+        <p class="done" id="merci" hidden>Merci — votre plan part vers votre boîte.</p>
+        <p class="err" id="erreur" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="wrap">
+    <p><strong>Une information, pas une certification.</strong> Ce test décrit votre situation par rapport à la réforme de la facturation électronique (art. 289 bis du CGI ; calendrier publié par la DGFiP). Il ne remplace pas l’avis de votre expert-comptable.</p>
+    <p>Sources : <a href="https://www.economie.gouv.fr/actualites/video-facturation-electronique-point-detape-de-la-mise-en-oeuvre-de-la-reforme" rel="noopener">economie.gouv.fr</a> · <a href="https://www.impots.gouv.fr/" rel="noopener">impots.gouv.fr</a> · chiffres DGFiP/AIFE 2026 · loi de finances 2026 (art. 1737, III du CGI).</p>
+    <p>© 2026 — page indépendante. Contact : <a href="mailto:agentiadeploiement@gmail.com">agentiadeploiement@gmail.com</a></p>
+  </footer>
+
+</main>
+
+<script>
+/* ---------- LE QUIZ ---------- */
+const Q = [
+  { q:"Recevez-vous déjà des factures électroniques (par une plateforme agréée) ?",
+    opts:[["Oui",0],["Non",1],["Je ne sais pas",1]] },
+  { q:"Aujourd’hui, comment partent vos factures ?",
+    opts:[["Par une plateforme agréée",0],["Par un logiciel de compta ou de facturation",1],["Par e-mail ou sur Excel, à la main",2],["Je n’émets pas de facture",1]] },
+  { q:"Savez-vous ce qu’est une « plateforme agréée » ?",
+    opts:[["Oui",0],["Non",1]] },
+  { q:"Avez-vous déjà choisi votre plateforme agréée ?",
+    opts:[["Oui",0],["Non",3],["Je ne sais pas",3]] },
+  { q:"Combien de factures émettent-vous par mois ?",
+    opts:[["0 à 5",0],["6 à 20",1],["Plus de 20",1]] },
+  { q:"Êtes-vous en micro-entreprise ou en franchise de TVA ?",
+    opts:[["Oui",1],["Non",0]] }
+];
+
+let i = 0, score = 0, reponses = [];
+
+const elQ = document.getElementById("qtext");
+const elA = document.getElementById("answers");
+const elNum = document.getElementById("qnum");
+const elBar = document.getElementById("progress");
+
+function render(){
+  const item = Q[i];
+  elNum.textContent = "Question " + (i+1) + " sur " + Q.length;
+  elQ.textContent = item.q;
+  elBar.style.width = Math.round((i / Q.length) * 100) + "%";
+  elA.innerHTML = "";
+  item.opts.forEach(([label, points]) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "ans";
+    b.innerHTML = "<span>" + label + "</span><span class='a' aria-hidden='true'>→</span>";
+    b.addEventListener("click", () => choisir(label, points));
+    elA.appendChild(b);
+  });
+}
+
+function choisir(label, points){
+  reponses.push(label);
+  score += points;
+  i++;
+  if (i < Q.length){ render(); }
+  else { finir(); }
+}
+
+function finir(){
+  document.getElementById("carte").style.display = "none";
+  const box = document.getElementById("resultat");
+  box.hidden = false;
+
+  const niveau = document.getElementById("niveau");
+  const titre = document.getElementById("rtitle");
+  const motif = document.getElementById("rmotif");
+  const todo = document.getElementById("todo");
+
+  const plateforme = reponses[3];           // Q4
+  const connait = reponses[2];              // Q3
+  const recu = reponses[0];                 // Q1
+
+  let classe = "high", label = "Il y a du travail";
+  if (score <= 1){ classe = "ok"; label = "Vous êtes prêt (ou presque)"; }
+  else if (score <= 4){ classe = "mid"; label = "Il vous reste 2 étapes"; }
+
+  niveau.className = "level " + classe;
+  niveau.textContent = label;
+  titre.textContent = (score <= 1) ? "Vous pouvez dormir tranquille." : (score <= 4 ? "Vous êtes à mi-chemin." : "Vous êtes en retard sur l’échéance.");
+
+  if (plateforme === "Non" || plateforme === "Je ne sais pas"){
+    motif.textContent = "Point bloquant : vous n’avez pas encore de plateforme agréée — c’est par elle que passeront vos factures. C’est l’étape n°1.";
+  } else if (connait === "Non"){
+    motif.textContent = "Vous avez une plateforme mais le vocabulaire vous échappe encore — normal, deux heures suffisent pour tout comprendre.";
+  } else {
+    motif.textContent = "Votre situation est plutôt sous contrôle : il reste à vérifier quelques points.";
+  }
+
+  const items = [];
+  if (plateforme !== "Oui") items.push("<li><b>1</b><span>Choisir une plateforme agréée — <strong>17 proposent une offre à 0 €</strong> (Tiime, Qonto, Indy, Shine, Abby…).</span></li>");
+  items.push("<li><b>2</b><span>Se faire inscrire à l’annuaire : sans numéro d’inscription, vos clients ne peuvent pas vous adresser leurs factures.</span></li>");
+  if (reponses[1] !== "Par une plateforme agréée") items.push("<li><b>3</b><span>Passer vos émissions au format électronique — <strong>à partir du 1<sup>er</sup> septembre 2027</strong>, un PDF par e-mail ne suffit plus.</span></li>");
+  items.push("<li><b>4</b><span>Prévenir vos clients et vos fournisseurs : la facture doit passer par la plateforme, pas par la boîte mail.</span></li>");
+  if (reponses[4] === "Plus de 20") items.push("<li><b>5</b><span>Au-delà de 20 factures par mois, l’amende de <strong>50 € par facture</strong> (plafond 15 000 €/an) peut vite coûter plus cher que la mise en conformité.</span></li>");
+  todo.innerHTML = items.join("");
+
+  document.getElementById("rsources").innerHTML = "Échéance de l’obligation d’émission pour les TPE, PME et micro : <strong>1<sup>er</sup> septembre 2027</strong>. La réception, elle, est obligatoire depuis le 1<sup>er</sup> septembre 2026. Source : economie.gouv.fr. Ce résultat est indicatif : il ne vaut pas certificat.";
+
+  elBar.style.width = "100%";
+  box.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+render();
+
+/* ---------- LE FORMULAIRE ---------- */
+const form = document.getElementById("leadform");
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const email = document.getElementById("email").value.trim();
+  const merci = document.getElementById("merci");
+  const erreur = document.getElementById("erreur");
+  merci.hidden = true; erreur.hidden = true;
+  if (!email || !email.includes("@")){ erreur.textContent = "Entrez une adresse e-mail valide."; erreur.hidden = false; return; }
+
+  const payload = {
+    email: email,
+    _subject: "Facture 2027 — nouveau test complété",
+    score: String(score),
+    niveau: document.getElementById("niveau").textContent,
+    reponses: reponses.join(" | "),
+    source: "quiz-facture-2027"
+  };
+
+  try {
+    const r = await fetch("https://formsubmit.co/ajax/agentiadeploiement@gmail.com", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (!r.ok) throw new Error("réponse " + r.status);
+    merci.hidden = false;
+    form.style.display = "none";
+  } catch (err) {
+    // Repli : ouvrir le client mail avec les réponses déjà remplies
+    const body = encodeURIComponent("Bonjour, je viens de faire le test. Score : " + score + "\nRéponses : " + reponses.join(" | "));
+    window.location.href = "mailto:agentiadeploiement@gmail.com?subject=Facture%202027%20—%20mon%20plan&body=" + body;
+    erreur.textContent = "Envoi direct indisponible — votre logiciel de messagerie s’ouvre avec votre message.";
+    erreur.hidden = false;
+  }
+});
+
+/* ---------- REVEAL ---------- */
+if ("IntersectionObserver" in window){
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => { if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+} else {
+  document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+}
+
+/* ---------- MOTEUR ---------- */
+if (window.ScrollCraft && typeof ScrollCraft.mount === "function"){
+  ScrollCraft.mount(document.body);
+}
+</script>
+</body>
+</html>
