@@ -140,6 +140,10 @@
   .sim-amount small{font-size:.35em;letter-spacing:0;color:var(--sc-ink-soft);font-family:var(--sc-font-text)}
   .sim-note{font-size:.82rem;color:var(--sc-ink-soft);line-height:1.5;margin:0}
 
+
+  .vidwrap{display:flex;gap:1.4rem;align-items:flex-start;margin-top:1.8rem;flex-wrap:wrap}
+  .vidwrap video{border-radius:16px;border:1px solid rgba(255,255,255,.12);max-width:100%;height:auto}
+
   /* ---------- BANDEAU DÉFILANT ---------- */
   .ticker{overflow:hidden;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);
           background:var(--sc-surface);padding:1.1rem 0;margin:0 0 clamp(3rem,8vw,6rem)}
@@ -274,6 +278,14 @@
       <input type="range" id="sim-range" min="0" max="200" step="5" value="20" aria-describedby="sim-note">
       <p class="sim-amount"><span id="sim-eur">12 000</span>&nbsp;€ <small>par an</small></p>
       <p class="sim-note" id="sim-note">Barème : 50&nbsp;€ par facture non conforme, plafond 15&nbsp;000&nbsp;€ par an (loi de finances 2026, art. 1737 III du CGI). Estimation indicative, hors première infraction réparée sous 30 jours.</p>
+    </div>
+
+    <div class="vidwrap reveal">
+      <video src="video-facture-2027.mp4" poster="og-image.png" controls playsinline preload="metadata" width="290" height="516" aria-label="Vidéo : la facturation électronique en 15 secondes"></video>
+      <div>
+        <p class="tl-t" style="margin-bottom:.5rem">15 secondes pour comprendre l’échéance.</p>
+        <p class="tl-c">Ce que ça coûte, la bonne nouvelle des plateformes gratuites, et le test à faire. À partager autour de vous.</p>
+      </div>
     </div>
   </section>
 
