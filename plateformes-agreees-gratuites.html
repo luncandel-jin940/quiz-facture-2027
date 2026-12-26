@@ -89,5 +89,17 @@
 <footer class="wrap">
   <p><a href="./">← Retour au test</a> · Contact : <a href="mailto:agentiadeploiement@gmail.com">agentiadeploiement@gmail.com</a></p>
 </footer>
+
+<script>
+(function(){
+  try {
+    if (navigator.doNotTrack === "1") return;
+    var k = "qf-visite-" + new Date().toISOString().slice(0,10);
+    if (localStorage.getItem(k)) return;
+    localStorage.setItem(k, "1");
+    fetch("https://abacus.jasoncameron.dev/hit/quiz-facture-2027/plateformes", {mode:"cors"}).catch(function(){});
+  } catch(e){}
+})();
+</script>
 </body>
 </html>

@@ -211,7 +211,7 @@
   </section>
 
   <div class="wrap livebar">
-    <p class="live"><i></i> <strong>Page vivante</strong> — chiffres vérifiés le <span id="maj-date">25 décembre 2026</span> · <span id="maj-note">sources officielles</span></p>
+    <p class="live"><i></i> <strong>Page vivante</strong> — chiffres vérifiés le <span id="maj-date">25 décembre 2026</span> · <span id="maj-note">sources officielles</span> · <span id="visites">—</span> visites</p>
   </div>
 
   <section class="quiz wrap" id="quiz">
@@ -530,6 +530,24 @@ if ("IntersectionObserver" in window){
       document.getElementById("maj-date").textContent = d.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
     }
   }).catch(()=>{});
+})();
+
+
+/* ---------- COMPTEUR DE VISITES (abacus, sans cookie, 1 par jour et par navigateur) ---------- */
+(function(){
+  try {
+    if (navigator.doNotTrack === "1") return;
+    var k = "qf-visite-" + new Date().toISOString().slice(0,10);
+    if (localStorage.getItem(k)) return;
+    localStorage.setItem(k, "1");
+    fetch("https://abacus.jasoncameron.dev/hit/quiz-facture-2027/index")
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        var el = document.getElementById("visites");
+        if (el && j && j.value) el.textContent = Number(j.value).toLocaleString("fr-FR");
+      })
+      .catch(function(){});
+  } catch(e){}
 })();
 
 /* ---------- MOTEUR ---------- */
