@@ -120,7 +120,7 @@ footer button:hover{border-color:var(--sc-accent);color:var(--sc-ink)}
   <main id="grille"></main>
 
   <footer>
-    <span>Ajoute des livres en le demandant à Poseidon — il met à jour <code>books.json</code>. <b id="ver">v4</b></span>
+    <span>Ajoute des livres en le demandant à Poseidon — il met à jour <code>books.json</code>. <a href="lire.html" style="color:var(--sc-accent)">Ma liseuse</a> · <b id="ver">v5</b></span>
     <button id="export">Exporter mes notes (.json)</button>
   </footer>
 </div>
@@ -143,6 +143,7 @@ footer button:hover{border-color:var(--sc-accent);color:var(--sc-ink)}
       <button class="btn" data-s="lu">Lu</button>
     </div>
     <div class="rang" id="fiche-rang" aria-label="Ma note"></div>
+    <div id="fiche-liens" style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap"></div>
     <label for="fiche-notes">Mes notes (ce que je retiens, ce que j'applique cette semaine)</label>
     <textarea id="fiche-notes"></textarea>
     <p class="garde" id="fiche-garde"></p>
@@ -258,6 +259,19 @@ function ouvrir(id){
   pts.innerHTML = '';
   (l.fiche || []).forEach(t => { const li = document.createElement('li'); li.textContent = t; pts.appendChild(li); });
   document.getElementById('fiche-garde').textContent = l.source ? `Source : ${l.source}` : '';
+  const liens = document.getElementById('fiche-liens');
+  liens.innerHTML = '';
+  const q = encodeURIComponent(l.titre + ' ' + l.auteur);
+  const mk = (lib, url) => {
+    const a = document.createElement('a');
+    a.className = 'btn'; a.textContent = lib; a.href = url;
+    a.target = '_blank'; a.rel = 'noopener';
+    liens.appendChild(a);
+  };
+  mk('Ma liseuse (mon fichier)', 'lire.html');
+  mk('Amazon', 'https://www.amazon.fr/s?k=' + q);
+  mk('Fnac', 'https://www.fnac.com/SearchResult/ResultList.aspx?Search=' + q);
+  mk('Google Books', 'https://www.google.com/search?tbm=bks&q=' + q);
   document.getElementById('fiche-notes').value = e.notes || '';
   majFicheStatuts(); majFicheRang();
   document.getElementById('fond').classList.add('open');

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ma liseuse — mes livres</title>
+<meta name="theme-color" content="#14110E">
+<link rel="stylesheet" href="engine/scrollcraft.css">
+<style>
+:root{
+  --sc-canvas:#14110E; --sc-surface:#1D1814; --sc-ink:#F2E8D9; --sc-ink-soft:#B6A48E;
+  --sc-accent:#D9A44B; --sc-accent-ink:#1A1408; --sc-line:#3D3125;
+  --sc-font-display:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sc-font-text:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sc-canvas);color:var(--sc-ink);font-family:var(--sc-font-text);line-height:1.5}
+.wrap{max-width:1000px;margin:0 auto;padding:clamp(20px,4vw,44px) clamp(16px,4vw,28px) 60px}
+a.retour{color:var(--sc-ink-soft);text-decoration:none;font-size:.9rem}
+a.retour:hover{color:var(--sc-accent)}
+h1{font-family:var(--sc-font-display);font-weight:600;font-size:clamp(1.9rem,5vw,3rem);margin:10px 0 8px;line-height:1.05}
+.sous{color:var(--sc-ink-soft);margin:0 0 22px;font-size:.95rem}
+.depot{border:2px dashed var(--sc-line);border-radius:18px;padding:26px;text-align:center;background:var(--sc-surface)}
+.depot.sur{border-color:var(--sc-accent)}
+.depot p{margin:0 0 10px}
+input[type=file]{display:none}
+.btn{display:inline-block;background:transparent;color:var(--sc-ink);border:1px solid var(--sc-line);
+  border-radius:10px;padding:10px 16px;font:inherit;font-size:.92rem;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--sc-accent)}
+.btn.plein{background:var(--sc-accent);color:var(--sc-accent-ink);border-color:var(--sc-accent);font-weight:600}
+#zone{margin-top:22px}
+#zone iframe{width:100%;height:80vh;border:1px solid var(--sc-line);border-radius:14px;background:#fff}
+#zone pre{white-space:pre-wrap;font-family:var(--sc-font-display);font-size:1.05rem;line-height:1.6;
+  background:var(--sc-surface);border:1px solid var(--sc-line);border-radius:14px;padding:22px;max-height:80vh;overflow:auto}
+#zone #epub{height:80vh;border:1px solid var(--sc-line);border-radius:14px;background:#fff}
+.note{color:var(--sc-ink-soft);font-size:.85rem;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="retour" href="./">← Ma bibliothèque</a>
+  <h1>Ma liseuse</h1>
+  <p class="sous">Ouvre un livre que tu possèdes : le fichier reste sur ton appareil, rien n'est envoyé sur internet.</p>
+
+  <div class="depot" id="depot">
+    <p><strong>Dépose ton fichier ici</strong> (PDF, EPUB ou TXT) — ou</p>
+    <label class="btn plein" for="fichier">Choisir un fichier</label>
+    <input id="fichier" type="file" accept=".pdf,.epub,.txt,application/pdf,application/epub+zip,text/plain">
+  </div>
+
+  <div id="zone"></div>
+
+  <p class="note">Formats lus : PDF, EPUB, TXT. Un EPUB peut demander une seconde. Aucun fichier n'est stocké sur le serveur :
+  la lecture se fait dans ton navigateur.</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/epubjs/dist/epub.min.js"></script>
+<script>
+const zone = document.getElementById('zone');
+const depot = document.getElementById('depot');
+const input = document.getElementById('fichier');
+let courant = null;
+
+function ouvrir(file){
+  if (!file) return;
+  zone.innerHTML = '';
+  const nom = (file.name || '').toLowerCase();
+  const ext = nom.split('.').pop();
+
+  if (ext === 'pdf') {
+    if (courant) URL.revokeObjectURL(courant);
+    courant = URL.createObjectURL(file);
+    const f = document.createElement('iframe');
+    f.src = courant; f.title = file.name; f.loading = 'eager';
+    zone.appendChild(f);
+    return;
+  }
+  if (ext === 'txt') {
+    const r = new FileReader();
+    r.onload = () => {
+      const pre = document.createElement('pre'); pre.textContent = r.result; zone.appendChild(pre);
+    };
+    r.readAsText(file, 'utf-8');
+    return;
+  }
+  if (ext === 'epub') {
+    if (!window.ePub) { zone.innerHTML = '<p class="note">Le lecteur EPUB n\'a pas pu se charger (pas de réseau). Réessaie ou utilise un PDF.</p>'; return; }
+    if (courant) URL.revokeObjectURL(courant);
+    courant = URL.createObjectURL(file);
+    const div = document.createElement('div'); div.id = 'epub'; zone.appendChild(div);
+    const book = ePub(courant);
+    const rend = book.renderTo('epub', {width:'100%', height:'100%'});
+    rend.display();
+    const nav = document.createElement('div');
+    nav.style.cssText = 'display:flex;gap:8px;margin-top:10px';
+    const prev = document.createElement('button'); prev.className='btn'; prev.textContent='← Page précédente';
+    const next = document.createElement('button'); next.className='btn'; next.textContent='Page suivante →';
+    prev.onclick = () => rend.prev(); next.onclick = () => rend.next();
+    nav.append(prev, next); zone.appendChild(nav);
+    return;
+  }
+  zone.innerHTML = '<p class="note">Format non reconnu. Utilise un PDF, un EPUB ou un TXT.</p>';
+}
+
+input.addEventListener('change', e => ouvrir(e.target.files[0]));
+['dragenter','dragover'].forEach(ev => depot.addEventListener(ev, e => { e.preventDefault(); depot.classList.add('sur'); }));
+['dragleave','drop'].forEach(ev => depot.addEventListener(ev, e => { e.preventDefault(); depot.classList.remove('sur'); }));
+depot.addEventListener('drop', e => { if (e.dataTransfer.files && e.dataTransfer.files[0]) ouvrir(e.dataTransfer.files[0]); });
+</script>
+</body>
+</html>
