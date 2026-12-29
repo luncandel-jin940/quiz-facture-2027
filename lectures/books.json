@@ -1,0 +1,149 @@
+{
+  "maj": "2026-12-27",
+  "livres": [
+    {
+      "id": "48-lois-du-pouvoir",
+      "titre": "Les 48 lois du pouvoir",
+      "auteur": "Robert Greene",
+      "annee": 1998,
+      "theme": "strategie",
+      "pourquoi": "Stratégie et influence. À lire pour la négociation, pas pour traiter ses clients.",
+      "source": "short Power Of Mindset"
+    },
+    {
+      "id": "reflechissez-devenez-riche",
+      "titre": "Réfléchissez et devenez riche",
+      "auteur": "Napoleon Hill",
+      "annee": 1937,
+      "theme": "mindset",
+      "pourquoi": "L'objectif écrit : chiffre + date + ce qu'on donne en échange. Le socle du plan d'action.",
+      "source": "short Power Of Mindset"
+    },
+    {
+      "id": "atomic-habits",
+      "titre": "Un rien peut tout changer !",
+      "auteur": "James Clear",
+      "annee": 2018,
+      "theme": "mindset",
+      "pourquoi": "L'habitude vient de l'environnement, pas de la volonté. 1 % par jour.",
+      "source": "short Power Of Mindset"
+    },
+    {
+      "id": "miracle-morning",
+      "titre": "Miracle Morning",
+      "auteur": "Hal Elrod",
+      "annee": 2012,
+      "theme": "discipline",
+      "pourquoi": "30 minutes avant 8 h : silence, affirmations, visualisation, sport, lecture, écriture.",
+      "source": "short Power Of Mindset"
+    },
+    {
+      "id": "effet-cumule",
+      "titre": "L'Effet Cumulé",
+      "auteur": "Darren Hardy",
+      "annee": 2010,
+      "theme": "mindset",
+      "pourquoi": "De petits choix répétés + du temps = un écart énorme.",
+      "source": "short Power Of Mindset"
+    },
+    {
+      "id": "one-thing",
+      "titre": "The One Thing",
+      "auteur": "Gary Keller",
+      "annee": 2013,
+      "theme": "discipline",
+      "pourquoi": "Une seule priorité à la fois : la question qui recentre la journée.",
+      "source": "Yomi Denzel"
+    },
+    {
+      "id": "100m-offers",
+      "titre": "$100M Offers",
+      "auteur": "Alex Hormozi",
+      "annee": 2021,
+      "theme": "business",
+      "pourquoi": "La mécanique d'offre : valeur perçue très au-dessus du prix. C'est celle d'Agentia.",
+      "source": "Yomi Denzel"
+    },
+    {
+      "id": "comment-se-faire-des-amis",
+      "titre": "Comment se faire des amis",
+      "auteur": "Dale Carnegie",
+      "annee": 1936,
+      "theme": "charisme",
+      "pourquoi": "On achète à ceux qu'on apprécie. Le socle des relations.",
+      "source": "Yomi Denzel"
+    },
+    {
+      "id": "pouvoir-du-moment-present",
+      "titre": "Le pouvoir du moment présent",
+      "auteur": "Eckhart Tolle",
+      "annee": 1997,
+      "theme": "mindset",
+      "pourquoi": "L'attention plutôt que les projections.",
+      "source": "Yomi Denzel"
+    },
+    {
+      "id": "made-in-america",
+      "titre": "Made in America",
+      "auteur": "Sam Walton",
+      "annee": 1992,
+      "theme": "business",
+      "pourquoi": "Le fondateur de Walmart : discipline de terrain, coûts, client.",
+      "source": "Yomi Denzel"
+    },
+    {
+      "id": "personal-mba",
+      "titre": "Le Personal MBA",
+      "auteur": "Josh Kaufman",
+      "annee": 2010,
+      "theme": "business",
+      "pourquoi": "Tout le vocabulaire du business en un volume.",
+      "source": "reco Poseidon"
+    },
+    {
+      "id": "charisme-mythe",
+      "titre": "Le Charisme, ça se travaille",
+      "auteur": "Olivia Fox Cabane",
+      "annee": 2012,
+      "theme": "charisme",
+      "pourquoi": "Présence, chaleur, pouvoir : les 3 briques du charisme.",
+      "source": "reco Poseidon"
+    },
+    {
+      "id": "confiance-en-soi",
+      "titre": "La confiance en soi",
+      "auteur": "Charles Pépin",
+      "annee": 2018,
+      "theme": "confiance",
+      "pourquoi": "Court, français, concret : d'où vient la confiance et comment elle se construit.",
+      "source": "reco Poseidon"
+    },
+    {
+      "id": "mindset",
+      "titre": "Mindset — Osez réussir",
+      "auteur": "Carol Dweck",
+      "annee": 2006,
+      "theme": "confiance",
+      "pourquoi": "État d'esprit de progression : ce qui décide si tu tiens 2 ans ou 2 semaines.",
+      "source": "reco Poseidon"
+    },
+    {
+      "id": "deep-work",
+      "titre": "Deep Work",
+      "auteur": "Cal Newport",
+      "annee": 2016,
+      "theme": "discipline",
+      "pourquoi": "2 h sans téléphone produisent plus que 8 h dispersées.",
+      "source": "reco Poseidon"
+    },
+    {
+      "id": "never-split-difference",
+      "titre": "Ne coupez jamais la poire en deux",
+      "auteur": "Chris Voss",
+      "annee": 2016,
+      "theme": "vente",
+      "pourquoi": "La négociation du FBI, appliquée aux appels clients.",
+      "source": "reco Poseidon"
+    }
+  ]
+}
