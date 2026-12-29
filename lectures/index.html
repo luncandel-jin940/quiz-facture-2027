@@ -9,8 +9,8 @@
 <link rel="stylesheet" href="engine/scrollcraft.css">
 <style>
 :root{
-  --sc-canvas:#14110E; --sc-surface:#1D1814; --sc-ink:#F2E8D9; --sc-ink-soft:#9C8B78;
-  --sc-accent:#D9A44B; --sc-accent-ink:#1A1408; --sc-line:#33291F;
+  --sc-canvas:#14110E; --sc-surface:#1D1814; --sc-ink:#F2E8D9; --sc-ink-soft:#B6A48E;
+  --sc-accent:#D9A44B; --sc-accent-ink:#1A1408; --sc-line:#3D3125;
   --sc-font-display:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
   --sc-font-text:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
 }
@@ -51,7 +51,7 @@ select{background:var(--sc-surface);color:var(--sc-ink);border:1px solid var(--s
 .meta{color:var(--sc-ink-soft);font-size:.86rem;margin:0}
 .pourquoi{font-size:.93rem;margin:0 0 2px}
 .rang{display:flex;gap:4px}
-.rang button{background:none;border:0;color:var(--sc-line);font-size:1.15rem;cursor:pointer;padding:2px 3px;line-height:1}
+.rang button{background:none;border:0;color:#6A5946;font-size:1.15rem;cursor:pointer;padding:2px 3px;line-height:1}
 .rang button.on{color:var(--sc-accent)}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
 .btn{background:transparent;color:var(--sc-ink);border:1px solid var(--sc-line);border-radius:10px;
@@ -68,6 +68,7 @@ footer button{background:none;border:1px solid var(--sc-line);color:var(--sc-ink
   padding:8px 12px;font:inherit;font-size:.84rem;cursor:pointer}
 footer button:hover{border-color:var(--sc-accent);color:var(--sc-ink)}
 .vide{color:var(--sc-ink-soft);padding:40px 0;text-align:center}
+@media (max-width:520px){.jauge{width:100%}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -218,7 +219,7 @@ document.getElementById('export').addEventListener('click', () => {
 fetch('books.json').then(r => r.json()).then(d => {
   LIVRES = d.livres || [];
   chargerEtat();
-  document.getElementById('maj').textContent = d.maj ? `Liste à jour au ${d.maj}.` : '';
+  document.getElementById('maj').textContent = d.maj ? `Liste à jour au ${new Date(d.maj).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}.` : '';
   dessine();
 }).catch(() => {
   document.getElementById('grille').innerHTML = '<p class="vide">Impossible de charger la liste des livres.</p>';
