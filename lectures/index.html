@@ -84,6 +84,8 @@ footer button:hover{border-color:var(--sc-accent);color:var(--sc-ink)}
 #fiche textarea{width:100%;margin-top:10px;min-height:100px;background:var(--sc-canvas);color:var(--sc-ink);
   border:1px solid var(--sc-line);border-radius:12px;padding:12px;font:inherit;font-size:.95rem;resize:vertical}
 #fiche label{display:block;margin-top:16px;color:var(--sc-ink-soft);font-size:.85rem}
+#fiche-points{margin:14px 0 0;padding-left:20px;font-size:.95rem}
+#fiche-points li{margin:0 0 8px}
 .garde{color:var(--sc-ink-soft);font-size:.8rem;margin-top:8px}
 @media (max-width:520px){.jauge{width:100%}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -118,7 +120,7 @@ footer button:hover{border-color:var(--sc-accent);color:var(--sc-ink)}
   <main id="grille"></main>
 
   <footer>
-    <span>Ajoute des livres en le demandant à Poseidon — il met à jour <code>books.json</code>. <b id="ver">v3</b></span>
+    <span>Ajoute des livres en le demandant à Poseidon — il met à jour <code>books.json</code>. <b id="ver">v4</b></span>
     <button id="export">Exporter mes notes (.json)</button>
   </footer>
 </div>
@@ -134,6 +136,7 @@ footer button:hover{border-color:var(--sc-accent);color:var(--sc-ink)}
       <button class="fermer" id="fiche-fermer" aria-label="Fermer">Fermer ✕</button>
     </div>
     <p class="pourquoi" id="fiche-pourquoi"></p>
+    <ul id="fiche-points"></ul>
     <div class="statuts" id="fiche-statuts">
       <button class="btn" data-s="a_lire">À lire</button>
       <button class="btn" data-s="en_cours">En cours</button>
@@ -251,6 +254,9 @@ function ouvrir(id){
   document.getElementById('fiche-titre').textContent = l.titre;
   document.getElementById('fiche-meta').textContent = `${l.auteur} · ${l.annee}`;
   document.getElementById('fiche-pourquoi').textContent = l.pourquoi;
+  const pts = document.getElementById('fiche-points');
+  pts.innerHTML = '';
+  (l.fiche || []).forEach(t => { const li = document.createElement('li'); li.textContent = t; pts.appendChild(li); });
   document.getElementById('fiche-garde').textContent = l.source ? `Source : ${l.source}` : '';
   document.getElementById('fiche-notes').value = e.notes || '';
   majFicheStatuts(); majFicheRang();

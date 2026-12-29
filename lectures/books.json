@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-27",
+  "maj": "2026-12-29",
   "livres": [
     {
       "id": "48-lois-du-pouvoir",
@@ -8,7 +8,13 @@
       "annee": 1998,
       "theme": "strategie",
       "pourquoi": "Stratégie et influence. À lire pour la négociation, pas pour traiter ses clients.",
-      "source": "short Power Of Mindset"
+      "source": "short Power Of Mindset",
+      "fiche": [
+        "48 règles d'influence tirées d'exemples historiques (cours, guerres, affaires).",
+        "Cinq à retenir pour vendre : la 9 (gagner par les actes), la 23 (concentrer ses forces), la 28 (agir avec audace), la 31 (offrir des choix, pas des questions), la 35 (le timing).",
+        "Loi 3 : ne jamais révéler ses intentions ; loi 4 : dire moins que nécessaire.",
+        "Livre qui conseille la manipulation : à réserver à la négociation, jamais pour tromper un client (loyauté obligatoire)."
+      ]
     },
     {
       "id": "reflechissez-devenez-riche",
@@ -17,7 +23,13 @@
       "annee": 1937,
       "theme": "mindset",
       "pourquoi": "L'objectif écrit : chiffre + date + ce qu'on donne en échange. Le socle du plan d'action.",
-      "source": "short Power Of Mindset"
+      "source": "short Power Of Mindset",
+      "fiche": [
+        "Le désir : écrire un objectif chiffré, avec une date et ce qu'on offre en échange.",
+        "Répéter l'objectif à voix haute matin et soir, en se voyant déjà l'avoir atteint.",
+        "La persévérance et la décision rapide comptent plus que le talent.",
+        "La méthode (objectif écrit + date) reste ce qu'il y a de plus utile dans le livre."
+      ]
     },
     {
       "id": "atomic-habits",
@@ -26,7 +38,13 @@
       "annee": 2018,
       "theme": "mindset",
       "pourquoi": "L'habitude vient de l'environnement, pas de la volonté. 1 % par jour.",
-      "source": "short Power Of Mindset"
+      "source": "short Power Of Mindset",
+      "fiche": [
+        "Les habitudes viennent de l'environnement, pas de la volonté.",
+        "4 règles : rendre l'action évidente, attirante, facile, satisfaisante.",
+        "La règle des 2 minutes : commencer par une version minuscule (ouvrir le cahier = 2 min).",
+        "1 % par jour : les progrès ne se voient pas le jour même, seulement sur les mois."
+      ]
     },
     {
       "id": "miracle-morning",
@@ -35,7 +53,13 @@
       "annee": 2012,
       "theme": "discipline",
       "pourquoi": "30 minutes avant 8 h : silence, affirmations, visualisation, sport, lecture, écriture.",
-      "source": "short Power Of Mindset"
+      "source": "short Power Of Mindset",
+      "fiche": [
+        "Se lever plus tôt et faire 6 choses avant 8 h (SAVERS).",
+        "S = Silence (méditation) · A = Affirmations · V = Visualisation · E = Exercice · R = Relecture · É = Écriture.",
+        "Le bloc « écriture » = 5 minutes : écrire ce qui va bien, les objectifs, les 3 priorités du jour.",
+        "30 minutes suffisent : pas besoin de se lever à 5 h en alternance."
+      ]
     },
     {
       "id": "effet-cumule",
@@ -44,7 +68,13 @@
       "annee": 2010,
       "theme": "mindset",
       "pourquoi": "De petits choix répétés + du temps = un écart énorme.",
-      "source": "short Power Of Mindset"
+      "source": "short Power Of Mindset",
+      "fiche": [
+        "De petits choix répétés + du temps = un écart énorme avec les autres.",
+        "Changement = choisir une petite action et la répéter chaque jour (pas un big bang).",
+        "Mesurer : ce qui n'est pas mesuré ne change pas.",
+        "Éviter le changement de trajectoire chaque semaine : la régularité gagne."
+      ]
     },
     {
       "id": "one-thing",
@@ -53,7 +83,13 @@
       "annee": 2013,
       "theme": "discipline",
       "pourquoi": "Une seule priorité à la fois : la question qui recentre la journée.",
-      "source": "Yomi Denzel"
+      "source": "Yomi Denzel",
+      "fiche": [
+        "Une seule priorité à la fois : la question à se poser le matin.",
+        "« Quelle est la seule chose que je peux faire aujourd'hui pour que tout le reste devienne plus facile ? »",
+        "Le multitâche est un mythe : le coût de bascule coûte jusqu'à 40 % du temps.",
+        "Bloquer un créneau long pour la priorité, le reste passe après."
+      ]
     },
     {
       "id": "100m-offers",
@@ -62,7 +98,13 @@
       "annee": 2021,
       "theme": "business",
       "pourquoi": "La mécanique d'offre : valeur perçue très au-dessus du prix. C'est celle d'Agentia.",
-      "source": "Yomi Denzel"
+      "source": "Yomi Denzel",
+      "fiche": [
+        "Une offre irrésistible = valeur perçue très supérieure au prix + garantie + urgence.",
+        "Construire l'offre : problème, solution, livrables, démonstration, garantie (inverser le risque).",
+        "Augmenter la valeur avant d'augmenter le prix : ajouter ce que le client désire déjà.",
+        "Nom, visuel et garantie comptent autant que le contenu."
+      ]
     },
     {
       "id": "comment-se-faire-des-amis",
@@ -71,7 +113,13 @@
       "annee": 1936,
       "theme": "charisme",
       "pourquoi": "On achète à ceux qu'on apprécie. Le socle des relations.",
-      "source": "Yomi Denzel"
+      "source": "Yomi Denzel",
+      "fiche": [
+        "On n'achète pas à une entreprise, on achète à quelqu'un qu'on apprécie.",
+        "S'intéresser sincèrement aux autres : poser des questions, écouter jusqu'au bout.",
+        "Ne jamais dire « tu as tort » directement : l'humain défend sa position.",
+        "Sourire, retenir le prénom, féliciter sincèrement."
+      ]
     },
     {
       "id": "pouvoir-du-moment-present",
@@ -80,7 +128,13 @@
       "annee": 1997,
       "theme": "mindset",
       "pourquoi": "L'attention plutôt que les projections.",
-      "source": "Yomi Denzel"
+      "source": "Yomi Denzel",
+      "fiche": [
+        "L'attention au présent plutôt que les projections et l'anxiété.",
+        "Distinguer le « je » (ego, récit) du simple constat.",
+        "Reconnaître une pensée comme une pensée, sans la suivre.",
+        "Sert à couper l'anxiété d'une décision (avant un appel client, par exemple)."
+      ]
     },
     {
       "id": "made-in-america",
@@ -89,7 +143,13 @@
       "annee": 1992,
       "theme": "business",
       "pourquoi": "Le fondateur de Walmart : discipline de terrain, coûts, client.",
-      "source": "Yomi Denzel"
+      "source": "Yomi Denzel",
+      "fiche": [
+        "Le fondateur de Walmart : discipline de terrain, coûts bas, client.",
+        "Règle n°1 : vendre moins cher que les autres, en comprimant les marges.",
+        "Visiter les magasins concurrents, noter les prix, apprendre chaque semaine.",
+        "Leçons de gestion d'un commerce réel (le contexte et l'époque sont datés)."
+      ]
     },
     {
       "id": "personal-mba",
@@ -98,7 +158,13 @@
       "annee": 2010,
       "theme": "business",
       "pourquoi": "Tout le vocabulaire du business en un volume.",
-      "source": "reco Poseidon"
+      "source": "reco Poseidon",
+      "fiche": [
+        "Une base complète du business : valeur, marketing, vente, finance, opérations.",
+        "Les 5 parties d'un business : création de valeur, marketing, vente, livraison, finance.",
+        "Notions financières : marge, trésorerie, risque, rendement.",
+        "Idéal pour avoir le vocabulaire sans faire une école."
+      ]
     },
     {
       "id": "charisme-mythe",
@@ -107,7 +173,13 @@
       "annee": 2012,
       "theme": "charisme",
       "pourquoi": "Présence, chaleur, pouvoir : les 3 briques du charisme.",
-      "source": "reco Poseidon"
+      "source": "reco Poseidon",
+      "fiche": [
+        "Le charisme n'est pas inné : présence, chaleur, pouvoir.",
+        "La présence = être là, corps et esprit, sans être en train de préparer sa réponse.",
+        "La chaleur = montrer qu'on aime la personne en face ; le pouvoir = montrer qu'on a la capacité d'agir.",
+        "Faire attention à la posture, au regard, au débit : ça change la perception réelle."
+      ]
     },
     {
       "id": "confiance-en-soi",
@@ -116,7 +188,13 @@
       "annee": 2018,
       "theme": "confiance",
       "pourquoi": "Court, français, concret : d'où vient la confiance et comment elle se construit.",
-      "source": "reco Poseidon"
+      "source": "reco Poseidon",
+      "fiche": [
+        "La confiance ne se fabrique pas par des discours, elle vient de l'action.",
+        "Trois sources : l'action, l'apprentissage, le lien aux autres.",
+        "Le doute est normal : il ne faut pas l'éliminer, il faut agir avec.",
+        "Court, français, concret ; utile avant un premier appel client."
+      ]
     },
     {
       "id": "mindset",
@@ -125,7 +203,13 @@
       "annee": 2006,
       "theme": "confiance",
       "pourquoi": "État d'esprit de progression : ce qui décide si tu tiens 2 ans ou 2 semaines.",
-      "source": "reco Poseidon"
+      "source": "reco Poseidon",
+      "fiche": [
+        "Deux états d'esprit : fixe (je suis comme ça) et de progression (je deviens).",
+        "L'échec est une information, pas une identité.",
+        "Le mot « encore » transforme « je n'y arrive pas » en « je n'y arrive pas encore ».",
+        "Décide de la persistance sur 2 ans."
+      ]
     },
     {
       "id": "deep-work",
@@ -134,7 +218,13 @@
       "annee": 2016,
       "theme": "discipline",
       "pourquoi": "2 h sans téléphone produisent plus que 8 h dispersées.",
-      "source": "reco Poseidon"
+      "source": "reco Poseidon",
+      "fiche": [
+        "La concentration profonde est le vrai facteur de valeur.",
+        "2 h sans notification produisent plus que 8 h coupées.",
+        "Réserver des créneaux bloqués, dire non, regrouper les tâches peu profondes.",
+        "Le fait de se disperser est une fuite : décider à l'avance."
+      ]
     },
     {
       "id": "never-split-difference",
@@ -143,7 +233,13 @@
       "annee": 2016,
       "theme": "vente",
       "pourquoi": "La négociation du FBI, appliquée aux appels clients.",
-      "source": "reco Poseidon"
+      "source": "reco Poseidon",
+      "fiche": [
+        "La négociation du FBI appliquée aux appels clients.",
+        "Le « non » n'est pas un refus : c'est le début de la négociation.",
+        "Faire poser la question par le client (« comment je fais pour…? ») et le laisser conclure.",
+        "Nommer les émotions d'en face pour baisser la tension."
+      ]
     }
   ]
 }
