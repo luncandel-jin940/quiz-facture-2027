@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Textes libres — ma bibliothèque</title>
+<meta name="theme-color" content="#14110E">
+<link rel="stylesheet" href="engine/scrollcraft.css">
+<style>
+:root{
+  --sc-canvas:#14110E; --sc-surface:#1D1814; --sc-ink:#F2E8D9; --sc-ink-soft:#B6A48E;
+  --sc-accent:#D9A44B; --sc-accent-ink:#1A1408; --sc-line:#3D3125;
+  --sc-font-display:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sc-font-text:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sc-canvas);color:var(--sc-ink);font-family:var(--sc-font-text);line-height:1.5}
+.wrap{max-width:900px;margin:0 auto;padding:clamp(20px,4vw,44px) clamp(16px,4vw,28px) 70px}
+a.retour{color:var(--sc-ink-soft);text-decoration:none;font-size:.9rem}
+a.retour:hover{color:var(--sc-accent)}
+h1{font-family:var(--sc-font-display);font-weight:600;font-size:clamp(1.9rem,5vw,3rem);margin:10px 0 8px;line-height:1.05}
+.sous{color:var(--sc-ink-soft);margin:0 0 24px;font-size:.95rem}
+.liste{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.carte{background:var(--sc-surface);border:1px solid var(--sc-line);border-radius:16px;padding:18px;
+  cursor:pointer;transition:border-color .18s ease,transform .18s ease}
+.carte:hover{border-color:var(--sc-accent);transform:translateY(-2px)}
+.carte .titre{font-family:var(--sc-font-display);font-size:1.2rem;margin:0 0 4px}
+.carte .meta{color:var(--sc-ink-soft);font-size:.85rem;margin:0}
+.pastille{display:inline-block;margin-top:10px;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--sc-accent);font-weight:700}
+#lecture{display:none;margin-top:10px}
+#lecture.on{display:block}
+#lecture h2{font-family:var(--sc-font-display);font-size:clamp(1.6rem,5vw,2.4rem);margin:12px 0 2px}
+#lecture .auteur{color:var(--sc-ink-soft);margin:0 0 18px}
+#lecture .p{margin:0 0 1.15em;font-family:var(--sc-font-display);font-size:var(--taille,1.08rem);line-height:1.65}
+#lecture .p.indent{text-indent:1.4em}
+.barre{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px;
+  position:sticky;top:0;background:var(--sc-canvas);padding:10px 0;z-index:5}
+.btn{background:transparent;color:var(--sc-ink);border:1px solid var(--sc-line);border-radius:10px;
+  padding:8px 12px;font:inherit;font-size:.86rem;cursor:pointer}
+.btn:hover{border-color:var(--sc-accent)}
+.btn:focus-visible{outline:2px solid var(--sc-accent);outline-offset:2px}
+.status{color:var(--sc-ink-soft);font-size:.82rem;margin-left:auto}
+footer{margin-top:40px;border-top:1px solid var(--sc-line);padding-top:16px;color:var(--sc-ink-soft);font-size:.82rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="retour" href="./">← Ma bibliothèque</a>
+  <h1>Textes libres</h1>
+  <p class="sous">Livres du <strong>domaine public</strong> (droits d'auteur expirés), repris de Wikisource. Lecture intégrale, hors ligne possible.</p>
+
+  <div id="liste" class="liste"></div>
+
+  <article id="lecture" aria-live="polite">
+    <div class="barre">
+      <button class="btn" id="retour-liste">← Liste</button>
+      <button class="btn" id="moins">A−</button>
+      <button class="btn" id="plus">A+</button>
+      <span class="status" id="status"></span>
+    </div>
+    <h2 id="titre"></h2>
+    <p class="auteur" id="auteur"></p>
+    <div id="corps"></div>
+  </article>
+
+  <footer>
+    Source : fr.wikisource.org — textes du domaine public. Les traductions reproduites sont celles publiées (auteur de la traduction morte depuis plus de 70 ans).
+  </footer>
+</div>
+
+<script>
+let TEXTES = [], courant = null, pos = {};
+const CLE = 'biblio-lecture-v1';
+try { pos = JSON.parse(localStorage.getItem(CLE) || '{}'); } catch(e){ pos = {}; }
+
+function dessineListe(){
+  const zone = document.getElementById('liste');
+  zone.innerHTML = '';
+  TEXTES.forEach(t => {
+    const c = document.createElement('article');
+    c.className = 'carte'; c.tabIndex = 0; c.setAttribute('role','button');
+    const h = document.createElement('h2'); h.className='titre'; h.textContent = t.titre;
+    const m = document.createElement('p'); m.className='meta'; m.textContent = t.auteur;
+    const p = document.createElement('span'); p.className='pastille';
+    p.textContent = `Domaine public · ${Math.round(t.paragraphes.join(' ').length/1000)} k caractères`;
+    c.append(h, m, p);
+    c.addEventListener('click', () => ouvrir(t.id));
+    c.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ouvrir(t.id); } });
+    zone.appendChild(c);
+  });
+}
+
+function ouvrir(id){
+  const t = TEXTES.find(x => x.id === id); if (!t) return;
+  courant = id;
+  document.getElementById('liste').style.display = 'none';
+  document.getElementById('lecture').classList.add('on');
+  document.getElementById('titre').textContent = t.titre;
+  document.getElementById('auteur').textContent = t.auteur;
+  const corps = document.getElementById('corps');
+  corps.innerHTML = '';
+  const frag = document.createDocumentFragment();
+  t.paragraphes.forEach((txt, i) => {
+    const p = document.createElement('p');
+    p.className = 'p' + (txt.startsWith('—') || txt.startsWith('«') ? '' : ' indent');
+    p.textContent = txt;
+    p.id = 'p' + i;
+    frag.appendChild(p);
+  });
+  corps.appendChild(frag);
+  window.scrollTo(0, 0);
+  appliquerTaille(pos.taille || 17);
+  majStatut();
+  if (pos[id]) setTimeout(() => { const el = document.getElementById('p' + pos[id]); if (el) el.scrollIntoView(); }, 60);
+  window.onscroll = () => {
+    const ps = corps.children; let vis = 0;
+    for (let i = 0; i < ps.length; i++) { if (ps[i].getBoundingClientRect().top > 120) { vis = Math.max(0, i-1); break; } }
+    pos[id] = vis; sauver(); majStatut();
+  };
+}
+
+function majStatut(){
+  const t = TEXTES.find(x => x.id === courant); if (!t) return;
+  document.getElementById('status').textContent = `paragraphe ${(pos[t.id]||0)+1} / ${t.paragraphes.length}`;
+}
+function sauver(){ try { localStorage.setItem(CLE, JSON.stringify(pos)); } catch(e){} }
+function appliquerTaille(px){ pos.taille = px; document.documentElement.style.setProperty('--taille', px + 'px'); sauver(); }
+
+document.getElementById('retour-liste').onclick = () => {
+  document.getElementById('lecture').classList.remove('on');
+  document.getElementById('liste').style.display = '';
+  window.onscroll = null; window.scrollTo(0,0);
+};
+document.getElementById('moins').onclick = () => appliquerTaille(Math.max(14, (pos.taille||17) - 1));
+document.getElementById('plus').onclick = () => appliquerTaille(Math.min(26, (pos.taille||17) + 1));
+
+fetch('textes.json').then(r => r.json()).then(d => { TEXTES = d.textes || []; dessineListe(); })
+ .catch(() => { document.getElementById('liste').innerHTML = '<p class="sous">Impossible de charger les textes.</p>'; });
+</script>
+</body>
+</html>
