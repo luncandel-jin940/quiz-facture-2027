@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ma bibliothèque — lectures qui rapportent</title>
-<meta name="description" content="Ma bibliothèque de lectures : business, charisme, confiance, mindset. Suivi des lectures et des notes, ajout de livres par l'écrit.">
+<meta name="description" content="Ma bibliothèque de lectures : business, charisme, confiance, mindset. Suivi des lectures et des notes.">
 <meta name="theme-color" content="#14110E">
 <link rel="stylesheet" href="engine/scrollcraft.css">
 <style>
@@ -43,7 +43,8 @@ select{background:var(--sc-surface);color:var(--sc-ink);border:1px solid var(--s
 .chip[aria-pressed=true]{background:var(--sc-accent);color:var(--sc-accent-ink);border-color:var(--sc-accent);font-weight:600}
 #grille{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
 .carte{background:var(--sc-surface);border:1px solid var(--sc-line);border-radius:16px;padding:18px 18px 14px;
-  display:flex;flex-direction:column;gap:10px;transition:transform .18s ease,border-color .18s ease}
+  display:flex;flex-direction:column;gap:10px;transition:transform .18s ease,border-color .18s ease;
+  cursor:pointer}
 .carte:hover{transform:translateY(-2px);border-color:var(--sc-accent)}
 .etat{display:flex;align-items:center;gap:8px;justify-content:space-between}
 .theme{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--sc-accent);font-weight:700}
@@ -51,23 +52,39 @@ select{background:var(--sc-surface);color:var(--sc-ink);border:1px solid var(--s
 .meta{color:var(--sc-ink-soft);font-size:.86rem;margin:0}
 .pourquoi{font-size:.93rem;margin:0 0 2px}
 .rang{display:flex;gap:4px}
-.rang button{background:none;border:0;color:#6A5946;font-size:1.15rem;cursor:pointer;padding:2px 3px;line-height:1}
+.rang button{background:none;border:0;color:var(--sc-ink-soft);font-size:1.15rem;cursor:pointer;padding:2px 3px;line-height:1}
 .rang button.on{color:var(--sc-accent)}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px;align-items:center}
 .btn{background:transparent;color:var(--sc-ink);border:1px solid var(--sc-line);border-radius:10px;
   padding:8px 12px;font:inherit;font-size:.86rem;cursor:pointer}
 .btn:hover{border-color:var(--sc-accent)}
 .btn.lu{border-color:var(--sc-accent);color:var(--sc-accent)}
-details{width:100%}
-summary{cursor:pointer;color:var(--sc-ink-soft);font-size:.86rem}
-textarea{width:100%;margin-top:8px;min-height:74px;background:var(--sc-canvas);color:var(--sc-ink);
-  border:1px solid var(--sc-line);border-radius:10px;padding:10px;font:inherit;font-size:.9rem;resize:vertical}
+.pt{color:var(--sc-ink-soft);font-size:.84rem}
 footer{margin-top:44px;border-top:1px solid var(--sc-line);padding-top:18px;color:var(--sc-ink-soft);
   font-size:.84rem;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
 footer button{background:none;border:1px solid var(--sc-line);color:var(--sc-ink-soft);border-radius:10px;
   padding:8px 12px;font:inherit;font-size:.84rem;cursor:pointer}
 footer button:hover{border-color:var(--sc-accent);color:var(--sc-ink)}
 .vide{color:var(--sc-ink-soft);padding:40px 0;text-align:center}
+
+/* ---- fiche du livre (panneau) ---- */
+#fond{position:fixed;inset:0;background:rgba(8,6,4,.74);display:none;z-index:40;
+  align-items:center;justify-content:center;padding:16px}
+#fond.open{display:flex}
+#fiche{background:var(--sc-surface);border:1px solid var(--sc-line);border-radius:20px;max-width:620px;width:100%;
+  max-height:88vh;overflow:auto;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+#fiche .haut{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+#fiche h2{font-family:var(--sc-font-display);font-size:clamp(1.5rem,5vw,2rem);line-height:1.1;margin:6px 0 4px}
+#fiche .fermer{background:none;border:1px solid var(--sc-line);color:var(--sc-ink);border-radius:10px;
+  padding:6px 10px;font:inherit;cursor:pointer;flex:0 0 auto}
+#fiche .statuts{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 8px}
+#fiche .statuts button{flex:1 1 110px}
+#fiche .statuts button[aria-pressed=true]{background:var(--sc-accent);color:var(--sc-accent-ink);
+  border-color:var(--sc-accent);font-weight:600}
+#fiche textarea{width:100%;margin-top:10px;min-height:100px;background:var(--sc-canvas);color:var(--sc-ink);
+  border:1px solid var(--sc-line);border-radius:12px;padding:12px;font:inherit;font-size:.95rem;resize:vertical}
+#fiche label{display:block;margin-top:16px;color:var(--sc-ink-soft);font-size:.85rem}
+.garde{color:var(--sc-ink-soft);font-size:.8rem;margin-top:8px}
 @media (max-width:520px){.jauge{width:100%}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -101,14 +118,37 @@ footer button:hover{border-color:var(--sc-accent);color:var(--sc-ink)}
   <main id="grille"></main>
 
   <footer>
-    <span>Ajout de livres : demande-le à Poseidon — il met à jour <code>books.json</code>.</span>
+    <span>Ajoute des livres en le demandant à Poseidon — il met à jour <code>books.json</code>.</span>
     <button id="export">Exporter mes notes (.json)</button>
   </footer>
 </div>
 
+<div id="fond" role="dialog" aria-modal="true" aria-labelledby="fiche-titre">
+  <div id="fiche">
+    <div class="haut">
+      <div>
+        <span class="theme" id="fiche-theme"></span>
+        <h2 id="fiche-titre"></h2>
+        <p class="meta" id="fiche-meta"></p>
+      </div>
+      <button class="fermer" id="fiche-fermer" aria-label="Fermer">Fermer ✕</button>
+    </div>
+    <p class="pourquoi" id="fiche-pourquoi"></p>
+    <div class="statuts" id="fiche-statuts">
+      <button class="btn" data-s="a_lire">À lire</button>
+      <button class="btn" data-s="en_cours">En cours</button>
+      <button class="btn" data-s="lu">Lu</button>
+    </div>
+    <div class="rang" id="fiche-rang" aria-label="Ma note"></div>
+    <label for="fiche-notes">Mes notes (ce que je retiens, ce que j'applique cette semaine)</label>
+    <textarea id="fiche-notes"></textarea>
+    <p class="garde" id="fiche-garde"></p>
+  </div>
+</div>
+
 <script>
 const CLE = 'biblio-v1';
-let LIVRES = [], etat = {}, filtre = 'tous', q = '', tri = 'theme';
+let LIVRES = [], etat = {}, filtre = 'tous', q = '', tri = 'theme', courant = null;
 
 const THEMES = {business:'Business', vente:'Vente', charisme:'Charisme', confiance:'Confiance',
                 mindset:'Mindset', discipline:'Discipline', strategie:'Stratégie'};
@@ -136,7 +176,6 @@ function dessine(){
   });
 
   const liste = LIVRES.filter(l => {
-    const s = etatDe(l.id).statut;
     if (filtre !== 'tous' && l.theme !== filtre) return false;
     if (q) {
       const t = (l.titre + ' ' + l.auteur + ' ' + l.pourquoi + ' ' + (etatDe(l.id).notes||'')).toLowerCase();
@@ -156,16 +195,17 @@ function dessine(){
 
   liste.forEach(l => {
     const e = etatDe(l.id);
-    const c = document.createElement('article'); c.className = 'carte';
+    const c = document.createElement('article');
+    c.className = 'carte'; c.tabIndex = 0; c.setAttribute('role','button');
 
     const etatBloc = document.createElement('div'); etatBloc.className='etat';
     const th = document.createElement('span'); th.className='theme'; th.textContent = THEMES[l.theme] || l.theme;
     const rg = document.createElement('div'); rg.className='rang';
     for (let i=1;i<=5;i++){
       const s = document.createElement('button');
-      s.type='button'; s.className = i <= e.note ? 'on' : ''; s.textContent='★';
-      s.setAttribute('aria-label', `Note ${i} sur 5`);
-      s.onclick = () => { e.note = (e.note === i ? 0 : i); sauver(); dessine(); };
+      s.type='button'; s.className = i <= e.note ? 'on' : ''; s.textContent = i <= e.note ? '★' : '☆';
+      s.setAttribute('aria-label', `Note ${i} sur 5 pour ${l.titre}`);
+      s.onclick = (ev) => { ev.stopPropagation(); e.note = (e.note === i ? 0 : i); sauver(); dessine(); };
       rg.appendChild(s);
     }
     etatBloc.append(th, rg);
@@ -178,23 +218,19 @@ function dessine(){
     const b = document.createElement('button');
     b.className = 'btn' + (e.statut === 'lu' ? ' lu' : '');
     b.textContent = LIBELLES[e.statut];
-    b.setAttribute('aria-label', `Faire passer « ${l.titre} » à l'état suivant`);
-    b.onclick = () => {
+    b.setAttribute('aria-label', `Changer l'état de « ${l.titre} »`);
+    b.onclick = (ev) => {
+      ev.stopPropagation();
       e.statut = STATUTS[(STATUTS.indexOf(e.statut)+1) % STATUTS.length];
       sauver(); dessine();
     };
-    act.appendChild(b);
+    const indice = document.createElement('span'); indice.className='pt';
+    indice.textContent = e.notes ? '✎ note écrite' : 'Voir la fiche →';
+    act.append(b, indice);
 
-    const d = document.createElement('details');
-    const sm = document.createElement('summary'); sm.textContent = e.notes ? 'Mes notes ✎' : 'Ajouter une note';
-    const ta = document.createElement('textarea');
-    ta.placeholder = 'Ce que je retiens, ce que j\'applique cette semaine…';
-    ta.value = e.notes || '';
-    ta.setAttribute('aria-label', `Mes notes sur ${l.titre}`);
-    ta.oninput = () => { e.notes = ta.value; sauver(); };
-    d.append(sm, ta);
-
-    c.append(etatBloc, h, m, p, act, d);
+    c.append(etatBloc, h, m, p, act);
+    c.addEventListener('click', () => ouvrir(l.id));
+    c.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ouvrir(l.id); } });
     grille.appendChild(c);
   });
   majCompteurs();
@@ -206,6 +242,58 @@ function majCompteurs(){
   document.getElementById('nb-total').textContent = LIVRES.length;
   document.getElementById('barre').style.width = (LIVRES.length ? (lus/LIVRES.length*100) : 0) + '%';
 }
+
+/* ---- fiche du livre ---- */
+function ouvrir(id){
+  const l = LIVRES.find(x => x.id === id); if (!l) return;
+  courant = id; const e = etatDe(id);
+  document.getElementById('fiche-theme').textContent = THEMES[l.theme] || l.theme;
+  document.getElementById('fiche-titre').textContent = l.titre;
+  document.getElementById('fiche-meta').textContent = `${l.auteur} · ${l.annee}`;
+  document.getElementById('fiche-pourquoi').textContent = l.pourquoi;
+  document.getElementById('fiche-garde').textContent = l.source ? `Source : ${l.source}` : '';
+  document.getElementById('fiche-notes').value = e.notes || '';
+  majFicheStatuts(); majFicheRang();
+  document.getElementById('fond').classList.add('open');
+  setTimeout(() => document.getElementById('fiche-fermer').focus(), 40);
+}
+function fermer(){
+  document.getElementById('fond').classList.remove('open');
+  courant = null;
+}
+function majFicheStatuts(){
+  const e = etatDe(courant);
+  document.querySelectorAll('#fiche-statuts button').forEach(b => {
+    const actif = b.dataset.s === e.statut;
+    b.setAttribute('aria-pressed', String(actif));
+    b.classList.toggle('lu', actif);
+  });
+}
+function majFicheRang(){
+  const e = etatDe(courant), zone = document.getElementById('fiche-rang');
+  zone.innerHTML = '';
+  for (let i=1;i<=5;i++){
+    const s = document.createElement('button');
+    s.type='button'; s.className = i <= e.note ? 'on' : ''; s.textContent = i <= e.note ? '★' : '☆';
+    s.setAttribute('aria-label', `Note ${i} sur 5`);
+    s.onclick = () => { e.note = (e.note === i ? 0 : i); sauver(); majFicheRang(); dessine(); };
+    zone.appendChild(s);
+  }
+}
+
+document.querySelectorAll('#fiche-statuts button').forEach(b => {
+  b.addEventListener('click', () => {
+    if (!courant) return;
+    etatDe(courant).statut = b.dataset.s; sauver(); majFicheStatuts(); dessine();
+  });
+});
+document.getElementById('fiche-notes').addEventListener('input', ev => {
+  if (!courant) return;
+  etatDe(courant).notes = ev.target.value; sauver();
+});
+document.getElementById('fiche-fermer').addEventListener('click', fermer);
+document.getElementById('fond').addEventListener('click', ev => { if (ev.target.id === 'fond') fermer(); });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') fermer(); });
 
 document.getElementById('recherche').addEventListener('input', ev => { q = ev.target.value.trim().toLowerCase(); dessine(); });
 document.getElementById('tri').addEventListener('change', ev => { tri = ev.target.value; dessine(); });
