@@ -1,0 +1,124 @@
+{
+  "compagnie": {
+    "nom": "Zal",
+    "baseline": "Zal — Dakar ⇄ Mbour, tous les jours",
+    "whatsapp": "",
+    "tel_affichage": "",
+    "note": "Nom confirmé : Zal (Saliou Wade). Reste à remplir : numéro WhatsApp (221XXXXXXXXX), horaires réels, tarifs, photos des bus.",
+    "sigle": "Z",
+    "gerant": "Saliou Wade"
+  },
+  "trajets": [
+    {
+      "id": "dk-mb",
+      "de": "Dakar",
+      "vers": "Mbour",
+      "km": 80,
+      "duree_min": 90,
+      "prix": null,
+      "departs": [
+        "05:30",
+        "06:30",
+        "07:30",
+        "08:30",
+        "09:30",
+        "10:30",
+        "12:00",
+        "14:00",
+        "16:00",
+        "17:30",
+        "19:00"
+      ]
+    },
+    {
+      "id": "mb-dk",
+      "de": "Mbour",
+      "vers": "Dakar",
+      "km": 80,
+      "duree_min": 90,
+      "prix": null,
+      "departs": [
+        "06:00",
+        "07:00",
+        "08:00",
+        "09:00",
+        "10:00",
+        "11:30",
+        "13:00",
+        "15:00",
+        "17:00",
+        "18:30"
+      ]
+    }
+  ],
+  "bus": [
+    {
+      "id": "b1",
+      "nom": "Bus 1",
+      "places": 30,
+      "clim": true,
+      "photo": "",
+      "etat": "en service"
+    },
+    {
+      "id": "b2",
+      "nom": "Bus 2",
+      "places": 26,
+      "clim": false,
+      "photo": "",
+      "etat": "en service"
+    },
+    {
+      "id": "b3",
+      "nom": "Bus 3",
+      "places": 19,
+      "clim": true,
+      "photo": "",
+      "etat": "réserve"
+    }
+  ],
+  "guide": [
+    {
+      "lieu": "Dakar",
+      "minutes": 0,
+      "photo": "",
+      "texte": "Le départ. La ville debout : les marchés, les car rapides, la mer à l'ouest. On charge les bagages, on part par la route de Rufisque."
+    },
+    {
+      "lieu": "Rufisque",
+      "minutes": 20,
+      "photo": "img/rufisque.jpg",
+      "texte": "Ancienne capitale du Sénégal (1872), ses ruelles commerçantes et ses maisons coloniales. Premier arrêt pour beaucoup de voyageurs."
+    },
+    {
+      "lieu": "Diamniadio",
+      "minutes": 35,
+      "photo": "",
+      "texte": "La ville nouvelle : le pôle agricole, le train express et la route qui s'ouvre vers l'intérieur du pays."
+    },
+    {
+      "lieu": "Lac Rose",
+      "minutes": 55,
+      "photo": "img/lac-rose.jpg",
+      "texte": "Le lac Retba. L'eau est rose à cause d'une micro-algue, et le sel se récolte à la main, de génération en génération. On distingue les tas blancs depuis la route."
+    },
+    {
+      "lieu": "Réserve de Bandia",
+      "minutes": 68,
+      "photo": "img/bandia.jpg",
+      "texte": "Des baobabs vieux de plusieurs siècles, des girafes et des rhinocéros. Un peu de nature et de silence, tout près de la route."
+    },
+    {
+      "lieu": "Sindia",
+      "minutes": 78,
+      "photo": "",
+      "texte": "Les villages de la forêt de Sindia : maisons basses, terre ocre, odeur de bois et de poussière. Les enfants saluent le bus au passage."
+    },
+    {
+      "lieu": "Mbour",
+      "minutes": 90,
+      "photo": "img/mbour.jpg",
+      "texte": "Arrivée. Le port et la plage : les pirogues rentrent, le poisson arrive au marché. Bon voyage, et prends soin de tes affaires."
+    }
+  ]
+}

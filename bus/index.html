@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zal — Dakar ⇄ Mbour : réserve ta place dans le bus</title>
+<meta name="description" content="Réserve ta place dans le bus Dakar ⇄ Mbour : horaires du jour, prochains départs en direct, réservation par WhatsApp et guide du voyage.">
+<meta name="theme-color" content="#0D1416">
+<link rel="stylesheet" href="engine/scrollcraft.css">
+<style>
+:root{
+  --bg:#0D1416; --surface:#14201F; --surface-2:#1A2A28;
+  --ink:#F6EDDD; --ink-soft:#A79B87; --line:#2A3A38;
+  --sun:#F0A11B; --terre:#C4552A; --vert:#2E7D5B;
+  --sc-canvas:#0D1416; --sc-surface:#14201F; --sc-ink:#F6EDDD; --sc-ink-soft:#A79B87;
+  --sc-accent:#F0A11B; --sc-accent-ink:#1A1205; --sc-line:#2A3A38;
+  --police-titre:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --police-texte:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--police-texte);
+  line-height:1.55;-webkit-text-size-adjust:100%;
+  background-image:radial-gradient(900px 420px at 90% -8%, rgba(240,161,27,.16), transparent 62%),
+                   radial-gradient(700px 400px at 0% 100%, rgba(46,125,91,.14), transparent 60%);}
+.enveloppe{max-width:1080px;margin:0 auto;padding:0 18px}
+.etiquette{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sun);font-weight:700}
+h1,h2,h3{font-family:var(--police-titre);font-weight:600;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(2.1rem,7vw,3.7rem);line-height:1.02}
+h2{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
+h3{font-size:1.15rem;line-height:1.2}
+p{margin:0 0 10px}
+section p.doux{max-width:64ch}
+.doux{color:var(--ink-soft)}
+.btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;border:1px solid var(--line);
+  background:transparent;color:var(--ink);border-radius:12px;padding:12px 18px;font:inherit;font-size:.95rem;
+  cursor:pointer;text-decoration:none;transition:border-color .18s ease,transform .18s ease}
+.btn:hover{border-color:var(--sun);transform:translateY(-1px)}
+.btn.plein{background:var(--sun);border-color:var(--sun);color:var(--sc-accent-ink);font-weight:700}
+.btn.plein:hover{background:#ffb63c}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+
+/* ---- en-tête ---- */
+header.bandeau{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);
+  background:linear-gradient(to bottom, rgba(13,20,22,.96), rgba(13,20,22,.72));
+  border-bottom:1px solid var(--line)}
+.bandeau .enveloppe{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:12px 18px}
+.marque{display:flex;align-items:center;gap:10px;font-family:var(--police-titre);font-size:1.1rem}
+.marque .sigle{width:34px;height:34px;border-radius:10px;background:var(--sun);color:#1A1205;
+  display:grid;place-items:center;font-weight:800;font-size:.95rem}
+.bandeau nav{display:flex;gap:14px;font-size:.85rem}
+.bandeau nav a{color:var(--ink-soft);text-decoration:none}
+.bandeau nav a:hover{color:var(--sun)}
+@media (max-width:620px){.bandeau nav{display:none}}
+
+/* ---- héro ---- */
+.heros{padding:clamp(34px,7vw,72px) 0 28px;display:grid;gap:22px}
+.heros .compteur{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:rgba(20,32,31,.75);
+  display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.heros .compteur b{font-family:var(--police-titre);font-size:1.5rem;color:var(--sun)}
+.heros .actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* ---- départs ---- */
+.cadre{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:18px;margin:16px 0}
+.onglets{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:3px;gap:3px;background:var(--surface-2)}
+.onglets button{border:0;background:transparent;color:var(--ink-soft);font:inherit;font-size:.85rem;
+  border-radius:99px;padding:7px 14px;cursor:pointer}
+.onglets button[aria-pressed=true]{background:var(--sun);color:#1A1205;font-weight:700}
+.grille-departs{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));margin-top:16px}
+.depart{border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center;background:var(--surface-2)}
+.depart b{display:block;font-family:var(--police-titre);font-size:1.18rem}
+.depart span{font-size:.72rem;color:var(--ink-soft)}
+.depart.passe{opacity:.4}
+.depart.prochain{border-color:var(--sun);box-shadow:0 0 0 1px rgba(240,161,27,.35) inset}
+.depart.prochain span{color:var(--sun)}
+
+/* ---- bus ---- */
+.grille-bus{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.bus{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+.bus .photo{aspect-ratio:16/10;background:linear-gradient(135deg,#1E2F2C,#131E1D);display:grid;place-items:center;
+  color:var(--ink-soft);font-size:.8rem;position:relative}
+.bus .photo img{width:100%;height:100%;object-fit:cover;display:block}
+.bus .photo .silhouette{width:62%;opacity:.5}
+.bus .infos{padding:14px}
+.bus .ligne{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.puce{font-size:.72rem;border:1px solid var(--line);border-radius:99px;padding:4px 10px;color:var(--ink-soft)}
+.puce.ok{border-color:var(--vert);color:#7FD3AA}
+
+/* ---- formulaire ---- */
+form{display:grid;gap:14px}
+.champ{display:grid;gap:6px}
+label{font-size:.82rem;color:var(--ink-soft)}
+input,select,textarea{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;color:var(--ink);
+  padding:12px 14px;font:inherit;width:100%}
+.deux{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media (max-width:520px){.deux{grid-template-columns:1fr}}
+.recap{border:1px dashed var(--line);border-radius:14px;padding:14px;font-size:.92rem;background:var(--surface-2)}
+.recap b{color:var(--sun)}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:1.05rem;letter-spacing:.08em;color:var(--sun)}
+
+/* ---- guide ---- */
+.guide{position:relative;margin-top:18px;padding-left:26px}
+.guide::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.etape{position:relative;padding:0 0 26px}
+.etape::before{content:"";position:absolute;left:-22px;top:6px;width:12px;height:12px;border-radius:99px;
+  background:var(--surface);border:2px solid var(--line)}
+.etape.passe::before{background:var(--vert);border-color:var(--vert)}
+.etape.ici::before{background:var(--sun);border-color:var(--sun);box-shadow:0 0 0 5px rgba(240,161,27,.18)}
+.etape .horaire{font-size:.78rem;color:var(--sun);font-weight:700;letter-spacing:.04em}
+.etape img{width:100%;border-radius:14px;margin:10px 0;display:block;aspect-ratio:16/9;object-fit:cover}
+.etape .vide{aspect-ratio:16/9;border-radius:14px;margin:10px 0;border:1px dashed var(--line);
+  display:grid;place-items:center;color:var(--ink-soft);font-size:.8rem}
+.avancement{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 14px}
+.avancement i{display:block;height:100%;background:var(--sun);width:0%;transition:width .6s ease}
+
+/* ---- assistant ---- */
+.assistant{border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--surface)}
+.assistant .bulle{border-radius:14px;padding:12px 14px;background:var(--surface-2);margin-bottom:10px;font-size:.95rem}
+.assistant .bulle.moi{background:rgba(240,161,27,.12);border:1px solid rgba(240,161,27,.35)}
+.micro{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 60px;color:var(--ink-soft);font-size:.82rem}
+footer a{color:var(--sun)}
+section{padding:clamp(26px,5vw,48px) 0;border-top:1px solid var(--line);scroll-margin-top:70px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="bandeau">
+  <div class="enveloppe">
+    <div class="marque"><span class="sigle" id="sigle">Z</span><span id="nom-compagnie">Zal</span></div>
+    <nav>
+      <a href="#departs">Départs</a>
+      <a href="#bus">Nos bus</a>
+      <a href="#reserver">Réserver</a>
+      <a href="#guide">Guide du voyage</a>
+    </nav>
+    <a class="btn plein" href="#reserver" style="padding:9px 14px;font-size:.85rem">Réserver</a>
+  </div>
+</header>
+
+<main class="enveloppe">
+
+  <section class="heros" style="border-top:0">
+    <div>
+      <span class="etiquette">Dakar ⇄ Mbour</span>
+      <h1>Ta place dans le bus, en 30 secondes.</h1>
+      <p class="doux" id="baseline" style="max-width:46ch;margin-top:10px">Navette tous les jours entre Dakar et Mbour. Tu choisis ton heure, tu envoies ta réservation, le gérant la reçoit tout de suite.</p>
+    </div>
+    <div class="compteur">
+      <div>
+        <span class="etiquette">Prochain départ</span>
+        <div><b id="prochain-heure">--:--</b> <span class="doux" id="prochain-sens">Dakar → Mbour</span></div>
+      </div>
+      <div style="margin-left:auto;text-align:right">
+        <span class="etiquette">Dans</span>
+        <div><b id="prochain-dans">--</b></div>
+      </div>
+    </div>
+    <div class="actions">
+      <a class="btn plein" href="#reserver">Réserver ma place</a>
+      <a class="btn" href="#assistant">Parler à l'assistant</a>
+      <a class="btn" href="#guide">Ouvrir le guide du voyage</a>
+    </div>
+  </section>
+
+  <section id="departs">
+    <span class="etiquette">Aujourd'hui</span>
+    <h2>Les départs du jour</h2>
+    <p class="doux">Les heures passées s'effacent, la prochaine s'allume. La page se met à jour toute seule.</p>
+    <div class="cadre">
+      <div class="onglets" id="onglets-sens" role="group" aria-label="Choisir le sens"></div>
+      <div class="grille-departs" id="grille-departs"></div>
+    </div>
+  </section>
+
+  <section id="bus">
+    <span class="etiquette">La flotte</span>
+    <h2>Nos bus</h2>
+    <p class="doux">Chaque bus a ses places. Les photos arrivent dès que la compagnie les envoie.</p>
+    <div class="grille-bus" id="grille-bus"></div>
+  </section>
+
+  <section id="reserver">
+    <span class="etiquette">Réservation</span>
+    <h2>Réserver ma place</h2>
+    <p class="doux">Tu remplis, tu envoies : la demande part sur WhatsApp du gérant avec un code de réservation.</p>
+    <div class="cadre">
+      <form id="form-resa" novalidate>
+        <div class="champ">
+          <label for="sens">Trajet</label>
+          <select id="sens"></select>
+        </div>
+        <div class="deux">
+          <div class="champ">
+            <label for="date">Jour</label>
+            <input type="date" id="date">
+          </div>
+          <div class="champ">
+            <label for="heure">Départ</label>
+            <select id="heure"></select>
+          </div>
+        </div>
+        <div class="deux">
+          <div class="champ">
+            <label for="places">Places</label>
+            <input type="number" id="places" min="1" max="6" value="1" inputmode="numeric">
+          </div>
+          <div class="champ">
+            <label for="tel">Ton téléphone</label>
+            <input type="tel" id="tel" placeholder="77 000 00 00" inputmode="tel">
+          </div>
+        </div>
+        <div class="champ">
+          <label for="nom">Ton nom</label>
+          <input type="text" id="nom" placeholder="Prénom et nom">
+        </div>
+        <div class="recap" id="recap">Choisis ton trajet, l'heure et le nombre de places.</div>
+        <div class="actions" style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn plein" type="submit" id="envoyer">Envoyer sur WhatsApp</button>
+          <button class="btn" type="button" id="copier">Copier le message</button>
+        </div>
+        <p class="doux" id="etat-envoi" role="status" style="margin:0"></p>
+      </form>
+    </div>
+    <div class="cadre" id="mes-resas" hidden>
+      <span class="etiquette">Sur cet appareil</span>
+      <h3 style="margin-bottom:8px">Mes réservations</h3>
+      <div id="liste-resas"></div>
+    </div>
+  </section>
+
+  <section id="guide">
+    <span class="etiquette">Le guide du voyage</span>
+    <h2>Tout ce qui défile à ta fenêtre</h2>
+    <p class="doux">Choisis ton heure de départ : le guide suit le bus et t'annonce chaque ville, chaque village, la nature et les maisons, avec l'heure d'arrivée.</p>
+    <div class="cadre">
+      <div class="champ" style="max-width:340px">
+        <label for="guide-depart">Ton départ</label>
+        <select id="guide-depart"></select>
+      </div>
+      <div class="avancement" aria-hidden="true"><i id="guide-barre"></i></div>
+      <p class="doux" id="guide-etat" style="margin:0 0 4px"></p>
+      <div class="guide" id="guide-liste"></div>
+    </div>
+  </section>
+
+  <section id="assistant">
+    <span class="etiquette">Assistant vocal</span>
+    <h2>Parle, on réserve</h2>
+    <p class="doux">Dis par exemple : « Demain, deux places de Dakar à Mbour à 8 heures. » L'assistant remplit le formulaire et te répond à voix haute.</p>
+    <div class="assistant">
+      <div id="conversation"></div>
+      <div class="micro">
+        <button class="btn plein" id="btn-micro" type="button">🎤 Parler</button>
+        <input id="texte-assistant" placeholder="Ou écris ta demande ici" style="flex:1 1 220px">
+        <button class="btn" id="btn-texte" type="button">Envoyer</button>
+      </div>
+      <p class="doux" id="etat-micro" style="margin:12px 0 0;font-size:.8rem"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="enveloppe">
+  <p id="pied-note">Compagnie <b>Zal</b> — gérant : Saliou Wade. Photos des villes et du lac : Wikimedia Commons (CC BY-SA). Les photos des bus seront ajoutées par la compagnie.</p>
+  <p>Page construite par Agentia — <a href="mailto:agentiadeploiement@gmail.com">agentiadeploiement@gmail.com</a></p>
+</footer>
+
+<script>
+let D = null, sens = null, guideDepart = null;
+const CLE_RESA = 'kaaydem-resa-v1';
+const JOURS = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+
+const $ = s => document.querySelector(s);
+const minutesDe = h => { const [a,b] = h.split(':').map(Number); return a*60+b; };
+const heureDe = m => String(Math.floor(m/60)%24).padStart(2,'0') + ':' + String(m%60).padStart(2,'0');
+const maintenantMin = () => { const d = new Date(); return d.getHours()*60 + d.getMinutes(); };
+const dansLisible = m => {
+  if (m <= 0) return 'maintenant';
+  const h = Math.floor(m/60), mn = m%60;
+  return (h ? h + ' h ' : '') + (mn ? String(mn).padStart(2,'0') + ' min' : (h ? '' : '0 min')).trim();
+};
+
+function charger(){
+  fetch('data.json').then(r => r.json()).then(d => {
+    D = d;
+    if (D.compagnie.nom) { $('#nom-compagnie').textContent = D.compagnie.nom; }
+    if (D.compagnie.sigle) { $('#sigle').textContent = D.compagnie.sigle; }
+    if (D.compagnie.baseline) { $('#baseline').textContent = D.compagnie.baseline + '. Tu choisis ton heure, tu envoies ta réservation, le gérant la reçoit tout de suite.'; }
+    sens = D.trajets[0].id;
+    dessineOnglets(); dessineDeparts(); dessineBus(); remplitSelects(); dessineGuide(); majProchain();
+    setInterval(() => { dessineDeparts(); majProchain(); majGuide(); }, 30000);
+    setInterval(majProchain, 1000);
+    afficheResas();
+  }).catch(() => {
+    document.body.insertAdjacentHTML('afterbegin', '<p style="padding:20px">Impossible de charger les données de la compagnie.</p>');
+  });
+}
+
+/* ---- héro : prochain départ ---- */
+function prochain(trajet){
+  const m = maintenantMin();
+  const suivant = trajet.departs.find(h => minutesDe(h) >= m);
+  return suivant ? {heure: suivant, dans: minutesDe(suivant) - m}
+                 : {heure: trajet.departs[0], dans: 24*60 - m + minutesDe(trajet.departs[0]), demain: true};
+}
+function majProchain(){
+  if (!D) return;
+  let best = null;
+  D.trajets.forEach(t => {
+    const p = prochain(t);
+    if (!best || p.dans < best.dans) best = {...p, trajet: t};
+  });
+  $('#prochain-heure').textContent = best.heure;
+  $('#prochain-sens').textContent = `${best.trajet.de} → ${best.trajet.vers}${best.demain ? ' (demain)' : ''}`;
+  $('#prochain-dans').textContent = dansLisible(best.dans);
+}
+
+/* ---- départs ---- */
+function dessineOnglets(){
+  const zone = $('#onglets-sens'); zone.innerHTML = '';
+  D.trajets.forEach(t => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = `${t.de} → ${t.vers}`;
+    b.setAttribute('aria-pressed', String(sens === t.id));
+    b.onclick = () => { sens = t.id; dessineOnglets(); dessineDeparts(); remplitHeures(); };
+    zone.appendChild(b);
+  });
+}
+function dessineDeparts(){
+  if (!D) return;
+  const t = D.trajets.find(x => x.id === sens);
+  const m = maintenantMin();
+  const zone = $('#grille-departs'); zone.innerHTML = '';
+  const prochainHeure = (t.departs.find(h => minutesDe(h) >= m) || t.departs[0]);
+  t.departs.forEach(h => {
+    const dm = minutesDe(h);
+    const passe = dm < m;
+    const d = document.createElement('div');
+    d.className = 'depart' + (passe ? ' passe' : '') + (h === prochainHeure && !passe ? ' prochain' : '');
+    d.innerHTML = `<b>${h}</b><span>${passe ? 'parti' : (h === prochainHeure ? 'dans ' + dansLisible(dm - m) : 'places libres')}</span>`;
+    zone.appendChild(d);
+  });
+}
+
+/* ---- bus ---- */
+function dessineBus(){
+  const zone = $('#grille-bus'); zone.innerHTML = '';
+  D.bus.forEach(b => {
+    const el = document.createElement('article'); el.className = 'bus';
+    const photo = document.createElement('div'); photo.className = 'photo';
+    if (b.photo) {
+      const img = document.createElement('img'); img.src = b.photo; img.alt = b.nom; img.loading = 'lazy';
+      photo.appendChild(img);
+    } else {
+      photo.innerHTML = `<div style="text-align:center"><svg class="silhouette" viewBox="0 0 120 60" fill="none" stroke="#A79B87" stroke-width="3">
+        <rect x="6" y="12" width="108" height="30" rx="6"/><path d="M18 12v18M34 12v18M50 12v18M66 12v18M82 12v18M98 12v18"/>
+        <circle cx="28" cy="46" r="7"/><circle cx="92" cy="46" r="7"/></svg>
+      <div style="font-size:.75rem;margin-top:6px">photo à venir</div></div>`;
+    }
+    const infos = document.createElement('div'); infos.className = 'infos';
+    infos.innerHTML = `<h3>${b.nom}</h3><div class="ligne">
+        <span class="puce">${b.places} places</span>
+        <span class="puce ${b.clim ? 'ok' : ''}">${b.clim ? 'climatisé' : 'ventilation'}</span>
+        <span class="puce">${b.etat === "réserve" ? "en réserve" : b.etat}</span></div>`;
+    el.append(photo, infos); zone.appendChild(el);
+  });
+}
+
+/* ---- formulaire ---- */
+function remplitSelects(){
+  const sSens = $('#sens'); sSens.innerHTML = '';
+  D.trajets.forEach(t => { const o = document.createElement('option'); o.value = t.id; o.textContent = `${t.de} → ${t.vers}`; sSens.appendChild(o); });
+  sSens.value = sens;
+  sSens.onchange = () => { sens = sSens.value; dessineOnglets(); dessineDeparts(); remplitHeures(); majRecap(); };
+  const d = new Date();
+  const iso = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  $('#date').value = iso; $('#date').min = iso;
+  remplitHeures();
+  ['date','heure','places','nom','tel'].forEach(id => $('#'+id).addEventListener('input', majRecap));
+  $('#sens').addEventListener('change', majRecap);
+  majRecap();
+}
+function remplitHeures(){
+  const t = D.trajets.find(x => x.id === sens);
+  const sel = $('#heure'); const avant = sel.value; sel.innerHTML = '';
+  t.departs.forEach(h => { const o = document.createElement('option'); o.value = h; o.textContent = h; sel.appendChild(o); });
+  const p = prochain(t); sel.value = p.heure || avant;
+  const g = $('#guide-depart'); const gAvant = g.value; g.innerHTML = '';
+  t.departs.forEach(h => { const o = document.createElement('option'); o.value = h; o.textContent = `${h} — ${t.de} → ${t.vers}`; g.appendChild(o); });
+  g.value = gAvant && t.departs.includes(gAvant) ? gAvant : (p.heure || t.departs[0]);
+  guideDepart = g.value;
+  g.onchange = () => { guideDepart = g.value; dessineGuide(); };
+  majRecap();
+}
+function majRecap(){
+  if (!D) return;
+  const t = D.trajets.find(x => x.id === $('#sens').value);
+  const date = $('#date').value, heure = $('#heure').value, places = $('#places').value || 1;
+  const prix = t.prix ? ` · ${(t.prix*places).toLocaleString('fr-FR')} FCFA` : ' · tarif communiqué par le gérant';
+  $('#recap').innerHTML = `<b>${t.de} → ${t.vers}</b> · ${date} à ${heure} · ${places} place${places>1?'s':''} · ${t.duree_min} min de route${prix}`;
+}
+function messageResa(code){
+  const t = D.trajets.find(x => x.id === $('#sens').value);
+  const p = $('#places').value || 1;
+  return `Bonjour, je réserve ${p} place${p>1?'s':''}\n`
+       + `Trajet : ${t.de} → ${t.vers}\n`
+       + `Jour : ${$('#date').value} à ${$('#heure').value}\n`
+       + `Nom : ${$('#nom').value || '—'}\n`
+       + `Téléphone : ${$('#tel').value || '—'}\n`
+       + `Code : ${code}`;
+}
+$('#form-resa').addEventListener('submit', ev => {
+  ev.preventDefault();
+  if (!D) return;
+  const code = 'KD-' + Math.random().toString(36).slice(2,6).toUpperCase();
+  const msg = messageResa(code);
+  const num = (D.compagnie.whatsapp || '').replace(/\D/g,'');
+  const lien = num ? `https://wa.me/${num}?text=${encodeURIComponent(msg)}`
+                   : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+  enregistreResa({code, texte: msg, quand: Date.now()});
+  if (num) { $('#etat-envoi').textContent = `Réservation ${code} enregistrée. WhatsApp s'ouvre : il ne reste plus qu'à appuyer sur envoyer.`; window.open(lien, '_blank'); }
+  else { $('#etat-envoi').textContent = `Réservation ${code} enregistrée. Le numéro WhatsApp de la compagnie n'est pas encore configuré : appuie sur « Copier le message » et envoie-le au gérant.`; }
+});
+$('#copier').addEventListener('click', async () => {
+  const code = 'KD-COPIER';
+  try { await navigator.clipboard.writeText(messageResa(code)); $('#etat-envoi').textContent = 'Message copié. Colle-le dans WhatsApp.'; }
+  catch(e){ $('#etat-envoi').textContent = 'Copie impossible ici : sélectionne le texte du récapitulatif.'; }
+});
+function enregistreResa(r){
+  let l = [];
+  try { l = JSON.parse(localStorage.getItem(CLE_RESA) || '[]'); } catch(e){}
+  l.unshift(r); localStorage.setItem(CLE_RESA, JSON.stringify(l.slice(0,10)));
+  afficheResas();
+}
+function afficheResas(){
+  let l = [];
+  try { l = JSON.parse(localStorage.getItem(CLE_RESA) || '[]'); } catch(e){}
+  if (!l.length) return;
+  $('#mes-resas').hidden = false;
+  $('#liste-resas').innerHTML = l.map(r => `<div class="recap" style="margin-bottom:8px">
+      <span class="code">${r.code}</span>
+      <div class="doux" style="font-size:.8rem;white-space:pre-line">${r.texte.replace(/<[^>]*>/g,'')}</div></div>`).join('');
+}
+
+/* ---- guide du voyage ---- */
+function dessineGuide(){
+  if (!D) return;
+  const t = D.trajets.find(x => x.id === $('#sens')?.value) || D.trajets[0];
+  guideDepart = $('#guide-depart').value || t.departs[0];
+  const zone = $('#guide-liste'); zone.innerHTML = '';
+  D.guide.forEach((g, i) => {
+    const el = document.createElement('div'); el.className = 'etape'; el.dataset.min = g.minutes;
+    const h = heureDe(minutesDe(guideDepart) + g.minutes);
+    let html = `<div class="horaire">${h} · ${g.minutes === 0 ? 'départ' : '+' + g.minutes + ' min'}</div><h3>${g.lieu}</h3>`;
+    html += g.photo ? `<img src="${g.photo}" alt="${g.lieu}" loading="lazy">` : `<div class="vide">pas de photo pour ce lieu</div>`;
+    html += `<p class="doux" style="margin:0">${g.texte}</p>`;
+    el.innerHTML = html;
+    zone.appendChild(el);
+  });
+  majGuide();
+  clearInterval(window.__guideTimer);
+  window.__guideTimer = setInterval(majGuide, 30000);
+}
+function majGuide(){
+  if (!D || !guideDepart) return;
+  const maintenant = new Date();
+  const t0 = minutesDe(guideDepart);
+  const ecoule = maintenant.getHours()*60 + maintenant.getMinutes() - t0;
+  const etapes = document.querySelectorAll('#guide-liste .etape');
+  etapes.forEach(e => {
+    const m = Number(e.dataset.min);
+    e.classList.remove('passe','ici');
+    if (ecoule >= m + 6) e.classList.add('passe');
+    else if (ecoule >= m - 2) e.classList.add('ici');
+  });
+  const total = D.guide[D.guide.length-1].minutes;
+  const pct = Math.max(0, Math.min(100, (ecoule / total) * 100));
+  $('#guide-barre').style.width = pct + '%';
+  const g = D.guide;
+  let courant = g[0];
+  g.forEach(x => { if (ecoule >= x.minutes - 2) courant = x; });
+  $('#guide-etat').textContent = ecoule < -120 ? `Le bus part à ${guideDepart}. Le guide se met en route tout seul.`
+      : écoule > total ? 'Trajet terminé. Bien arrivé à Mbour.'
+      : `Le bus est entre ${courant.lieu} et ${(g[Math.min(g.indexOf(courant)+1, g.length-1)]).lieu}.`;
+}
+
+/* ---- assistant vocal ---- */
+const conv = $('#conversation');
+function bavarde(texte, moi){
+  const b = document.createElement('div'); b.className = 'bulle' + (moi ? ' moi' : '');
+  b.textContent = texte; conv.appendChild(b); conv.scrollIntoView({block:'nearest'});
+}
+function parle(texte){
+  if (!('speechSynthesis' in window)) return;
+  const u = new SpeechSynthesisUtterance(texte); u.lang = 'fr-FR'; u.rate = 1;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+function analyse(txt){
+  const t = txt.toLowerCase();
+  const sensTrouve = t.includes('mbour') ? (t.includes('dakar') && t.indexOf('mbour') < t.indexOf('dakar') ? 'mb-out' : 'dk-mb') : null;
+  const places = (t.match(/\b([1-6]|une?|deux|trois|quatre|cinq|six)\b/) || [])[1];
+  const mots = {un:1, une:1, deux:2, trois:3, quatre:4, cinq:5, six:6};
+  const nb = places ? (mots[places] || Number(places)) : null;
+  const heures = t.match(/(\d{1,2})\s*(?:h|heure)/);
+  const demain = t.includes('demain');
+  return {sensTrouve, nb, heure: heures ? String(heures[1]).padStart(2,'0') : null, demain};
+}
+function traiteAssistant(txt){
+  bavarde(txt, true);
+  const a = analyse(txt);
+  let reponse = '';
+  if (a.sensTrouve) {
+    const trajet = D.trajets.find(x => (a.sensTrouve === 'dk-mb' ? x.id === 'dk-mb' : /mb.*dk/.test(x.id)));
+    if (trajet) { sens = trajet.id; $('#sens').value = sens; dessineOnglets(); dessineDeparts(); remplitHeures(); }
+  }
+  if (a.demain) {
+    const d = new Date(Date.now() + 86400000);
+    $('#date').value = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  }
+  if (a.nb) $('#places').value = a.nb;
+  if (a.heure) {
+    const t = D.trajets.find(x => x.id === $('#sens').value);
+    const proche = t.departs.reduce((best, h) => Math.abs(minutesDe(h) - Number(a.heure)*60) < Math.abs(minutesDe(best) - Number(a.heure)*60) ? h : best, t.departs[0]);
+    $('#heure').value = proche;
+  }
+  majRecap();
+  const t = D.trajets.find(x => x.id === $('#sens').value);
+  reponse = `C'est noté : ${$('#places').value} place${Number($('#places').value)>1?'s':''} ${t.de} vers ${t.vers}, le ${$('#date').value} à ${$('#heure').value}. Il manque juste ton nom et ton téléphone pour envoyer la réservation.`;
+  bavarde(reponse); parle(reponse);
+  $('#reserver').scrollIntoView({behavior:'smooth'});
+}
+$('#btn-texte').addEventListener('click', () => {
+  const v = $('#texte-assistant').value.trim(); if (!v) return;
+  $('#texte-assistant').value = ''; traiteAssistant(v);
+});
+$('#texte-assistant').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#btn-texte').click(); } });
+
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+$('#btn-micro').addEventListener('click', () => {
+  if (!SR) { $('#etat-micro').textContent = "La reconnaissance vocale n'est pas disponible sur ce navigateur : écris ta demande dans le champ à côté."; return; }
+  const r = new SR(); r.lang = 'fr-FR'; r.interimResults = false; r.maxAlternatives = 1;
+  $('#etat-micro').textContent = 'J\'écoute…';
+  r.start();
+  r.onresult = e => { $('#etat-micro').textContent = ''; traiteAssistant(e.results[0][0].transcript); };
+  r.onerror = e => { $('#etat-micro').textContent = 'Micro indisponible (' + e.error + '). Écris ta demande à côté.'; };
+  r.onend = () => { if ($('#etat-micro').textContent === "J'écoute…") $('#etat-micro').textContent = ''; };
+});
+
+charger();
+</script>
+</body>
+</html>
