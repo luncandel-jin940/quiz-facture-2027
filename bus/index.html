@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zal — Dakar ⇄ Mbour : réserve ta place dans le bus</title>
+<title>Zal — Dakar ⇄ Moudéry : réserve ta place dans le bus</title>
 <meta name="description" content="Réserve ta place dans le bus Dakar ⇄ Mbour : horaires du jour, prochains départs en direct, réservation par WhatsApp et guide du voyage.">
 <meta name="theme-color" content="#0D1416">
 <link rel="stylesheet" href="engine/scrollcraft.css">
@@ -143,9 +143,9 @@ section{padding:clamp(26px,5vw,48px) 0;border-top:1px solid var(--line);scroll-m
 
   <section class="heros" style="border-top:0">
     <div>
-      <span class="etiquette">Dakar ⇄ Mbour</span>
-      <h1>Ta place dans le bus, en 30 secondes.</h1>
-      <p class="doux" id="baseline" style="max-width:46ch;margin-top:10px">Navette tous les jours entre Dakar et Mbour. Tu choisis ton heure, tu envoies ta réservation, le gérant la reçoit tout de suite.</p>
+      <span class="etiquette">Dakar ⇄ Moudéry</span>
+      <h1>Ta place dans le car, en 30 secondes.</h1>
+      <p class="doux" id="baseline" style="max-width:46ch;margin-top:10px">Dakar — Rufisque — Mbour — Kaolack — Tambacounda — Bakel — Diawara — Moudéry. Tu choisis ton heure, tu envoies ta réservation, le gérant la reçoit tout de suite.</p>
     </div>
     <div class="compteur">
       <div>
@@ -187,9 +187,15 @@ section{padding:clamp(26px,5vw,48px) 0;border-top:1px solid var(--line);scroll-m
     <p class="doux">Tu remplis, tu envoies : la demande part sur WhatsApp du gérant avec un code de réservation.</p>
     <div class="cadre">
       <form id="form-resa" novalidate>
-        <div class="champ">
-          <label for="sens">Trajet</label>
-          <select id="sens"></select>
+        <div class="deux">
+          <div class="champ">
+            <label for="de">Je pars de</label>
+            <select id="de"></select>
+          </div>
+          <div class="champ">
+            <label for="vers">Je vais à</label>
+            <select id="vers"></select>
+          </div>
         </div>
         <div class="deux">
           <div class="champ">
@@ -233,7 +239,7 @@ section{padding:clamp(26px,5vw,48px) 0;border-top:1px solid var(--line);scroll-m
   <section id="guide">
     <span class="etiquette">Le guide du voyage</span>
     <h2>Tout ce qui défile à ta fenêtre</h2>
-    <p class="doux">Choisis ton heure de départ : le guide suit le bus et t'annonce chaque ville, chaque village, la nature et les maisons, avec l'heure d'arrivée.</p>
+    <p class="doux">Choisis ton heure de départ : le guide suit le car, arrêt par arrêt, et t'annonce chaque ville, chaque village, avec l'heure d'arrivée. Sur le trajet de Dakar à Moudéry, il y a 18 arrêts.</p>
     <div class="cadre">
       <div class="champ" style="max-width:340px">
         <label for="guide-depart">Ton départ</label>
@@ -267,27 +273,29 @@ section{padding:clamp(26px,5vw,48px) 0;border-top:1px solid var(--line);scroll-m
 </footer>
 
 <script>
-let D = null, sens = null, guideDepart = null;
+let D = null, dir = 'aller', guideDepart = null;
 const CLE_RESA = 'kaaydem-resa-v1';
-const JOURS = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
-
 const $ = s => document.querySelector(s);
-const minutesDe = h => { const [a,b] = h.split(':').map(Number); return a*60+b; };
-const heureDe = m => String(Math.floor(m/60)%24).padStart(2,'0') + ':' + String(m%60).padStart(2,'0');
-const maintenantMin = () => { const d = new Date(); return d.getHours()*60 + d.getMinutes(); };
+const norm = t => (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const minutesDe = h => { const [a, b] = h.split(':').map(Number); return a * 60 + b; };
+const heureDe = m => String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+const maintenantMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
 const dansLisible = m => {
   if (m <= 0) return 'maintenant';
-  const h = Math.floor(m/60), mn = m%60;
-  return (h ? h + ' h ' : '') + (mn ? String(mn).padStart(2,'0') + ' min' : (h ? '' : '0 min')).trim();
+  const h = Math.floor(m / 60), mn = m % 60;
+  if (h) return h + ' h' + (mn ? ' ' + String(mn).padStart(2, '0') : '');
+  return mn + ' min';
 };
+const arretsDe = d => d === 'aller' ? D.arrets : [...D.arrets].reverse();
+const minDe = (a, d) => d === 'aller' ? a.minutes : D.duree_min - a.minutes;
 
 function charger(){
   fetch('data.json').then(r => r.json()).then(d => {
     D = d;
-    if (D.compagnie.nom) { $('#nom-compagnie').textContent = D.compagnie.nom; }
-    if (D.compagnie.sigle) { $('#sigle').textContent = D.compagnie.sigle; }
-    if (D.compagnie.baseline) { $('#baseline').textContent = D.compagnie.baseline + '. Tu choisis ton heure, tu envoies ta réservation, le gérant la reçoit tout de suite.'; }
-    sens = D.trajets[0].id;
+    if (D.compagnie.nom) $('#nom-compagnie').textContent = D.compagnie.nom;
+    if (D.compagnie.sigle) $('#sigle').textContent = D.compagnie.sigle;
+    if (D.compagnie.baseline) $('#baseline').textContent =
+      D.arrets.map(a => a.nom.split(' ')[0]).join(' — ') + '. Tu choisis ton heure, tu envoies ta réservation, le gérant la reçoit tout de suite.';
     dessineOnglets(); dessineDeparts(); dessineBus(); remplitSelects(); dessineGuide(); majProchain();
     setInterval(() => { dessineDeparts(); majProchain(); majGuide(); }, 30000);
     setInterval(majProchain, 1000);
@@ -297,48 +305,47 @@ function charger(){
   });
 }
 
-/* ---- héro : prochain départ ---- */
-function prochain(trajet){
+/* ---- prochain départ ---- */
+function prochain(heures){
   const m = maintenantMin();
-  const suivant = trajet.departs.find(h => minutesDe(h) >= m);
+  const suivant = heures.find(h => minutesDe(h) >= m);
   return suivant ? {heure: suivant, dans: minutesDe(suivant) - m}
-                 : {heure: trajet.departs[0], dans: 24*60 - m + minutesDe(trajet.departs[0]), demain: true};
+                 : {heure: heures[0], dans: 24 * 60 - m + minutesDe(heures[0]), demain: true};
 }
 function majProchain(){
   if (!D) return;
   let best = null;
-  D.trajets.forEach(t => {
-    const p = prochain(t);
-    if (!best || p.dans < best.dans) best = {...p, trajet: t};
+  Object.entries(D.departs).forEach(([k, v]) => {
+    const p = prochain(v.heures);
+    if (!best || p.dans < best.dans) best = { ...p, cle: k, v };
   });
   $('#prochain-heure').textContent = best.heure;
-  $('#prochain-sens').textContent = `${best.trajet.de} → ${best.trajet.vers}${best.demain ? ' (demain)' : ''}`;
+  $('#prochain-sens').textContent = `${best.v.de} → ${best.v.vers}${best.demain ? ' (demain)' : ''}`;
   $('#prochain-dans').textContent = dansLisible(best.dans);
 }
 
-/* ---- départs ---- */
+/* ---- onglets + départs du jour ---- */
 function dessineOnglets(){
   const zone = $('#onglets-sens'); zone.innerHTML = '';
-  D.trajets.forEach(t => {
+  Object.entries(D.departs).forEach(([k, v]) => {
     const b = document.createElement('button');
-    b.type = 'button'; b.textContent = `${t.de} → ${t.vers}`;
-    b.setAttribute('aria-pressed', String(sens === t.id));
-    b.onclick = () => { sens = t.id; dessineOnglets(); dessineDeparts(); remplitHeures(); };
+    b.type = 'button'; b.textContent = `${v.de} → ${v.vers}`;
+    b.setAttribute('aria-pressed', String(dir === k));
+    b.onclick = () => { dir = k; dessineOnglets(); dessineDeparts(); remplitSelects(); dessineGuide(); };
     zone.appendChild(b);
   });
 }
 function dessineDeparts(){
   if (!D) return;
-  const t = D.trajets.find(x => x.id === sens);
+  const heures = D.departs[dir].heures;
   const m = maintenantMin();
+  const prochaine = heures.find(h => minutesDe(h) >= m) || heures[0];
   const zone = $('#grille-departs'); zone.innerHTML = '';
-  const prochainHeure = (t.departs.find(h => minutesDe(h) >= m) || t.departs[0]);
-  t.departs.forEach(h => {
-    const dm = minutesDe(h);
-    const passe = dm < m;
+  heures.forEach(h => {
+    const dm = minutesDe(h), passe = dm < m;
     const d = document.createElement('div');
-    d.className = 'depart' + (passe ? ' passe' : '') + (h === prochainHeure && !passe ? ' prochain' : '');
-    d.innerHTML = `<b>${h}</b><span>${passe ? 'parti' : (h === prochainHeure ? 'dans ' + dansLisible(dm - m) : 'places libres')}</span>`;
+    d.className = 'depart' + (passe ? ' passe' : '') + (h === prochaine && !passe ? ' prochain' : '');
+    d.innerHTML = `<b>${h}</b><span>${passe ? 'parti' : (h === prochaine ? 'dans ' + dansLisible(dm - m) : 'places libres')}</span>`;
     zone.appendChild(d);
   });
 }
@@ -349,10 +356,8 @@ function dessineBus(){
   D.bus.forEach(b => {
     const el = document.createElement('article'); el.className = 'bus';
     const photo = document.createElement('div'); photo.className = 'photo';
-    if (b.photo) {
-      const img = document.createElement('img'); img.src = b.photo; img.alt = b.nom; img.loading = 'lazy';
-      photo.appendChild(img);
-    } else {
+    if (b.photo) { const img = document.createElement('img'); img.src = b.photo; img.alt = b.nom; img.loading = 'lazy'; photo.appendChild(img); }
+    else {
       photo.innerHTML = `<div style="text-align:center"><svg class="silhouette" viewBox="0 0 120 60" fill="none" stroke="#A79B87" stroke-width="3">
         <rect x="6" y="12" width="108" height="30" rx="6"/><path d="M18 12v18M34 12v18M50 12v18M66 12v18M82 12v18M98 12v18"/>
         <circle cx="28" cy="46" r="7"/><circle cx="92" cy="46" r="7"/></svg>
@@ -362,173 +367,195 @@ function dessineBus(){
     infos.innerHTML = `<h3>${b.nom}</h3><div class="ligne">
         <span class="puce">${b.places} places</span>
         <span class="puce ${b.clim ? 'ok' : ''}">${b.clim ? 'climatisé' : 'ventilation'}</span>
-        <span class="puce">${b.etat === "réserve" ? "en réserve" : b.etat}</span></div>`;
+        <span class="puce">${b.etat === 'réserve' ? 'en réserve' : b.etat}</span></div>`;
     el.append(photo, infos); zone.appendChild(el);
   });
 }
 
 /* ---- formulaire ---- */
 function remplitSelects(){
-  const sSens = $('#sens'); sSens.innerHTML = '';
-  D.trajets.forEach(t => { const o = document.createElement('option'); o.value = t.id; o.textContent = `${t.de} → ${t.vers}`; sSens.appendChild(o); });
-  sSens.value = sens;
-  sSens.onchange = () => { sens = sSens.value; dessineOnglets(); dessineDeparts(); remplitHeures(); majRecap(); };
+  const sDe = $('#de'), sVers = $('#vers');
+  sDe.innerHTML = ''; sVers.innerHTML = '';
+  arretsDe(dir).forEach(a => {
+    const o = document.createElement('option'); o.value = a.id; o.textContent = a.nom; sDe.appendChild(o);
+  });
+  const ordre = arretsDe(dir);
+  sDe.value = ordre[0].id;
+  majVers(); remplitHeures();
   const d = new Date();
-  const iso = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
-  $('#date').value = iso; $('#date').min = iso;
-  remplitHeures();
-  ['date','heure','places','nom','tel'].forEach(id => $('#'+id).addEventListener('input', majRecap));
-  $('#sens').addEventListener('change', majRecap);
+  $('#date').value = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  $('#date').min = $('#date').value;
+  sDe.onchange = () => { majVers(); majRecap(); };
+  sVers.onchange = majRecap;
+  ['date', 'heure', 'places', 'nom', 'tel'].forEach(id => $('#' + id).addEventListener('input', majRecap));
   majRecap();
 }
+function majVers(){
+  const ordre = arretsDe(dir);
+  const iDe = ordre.findIndex(a => a.id === $('#de').value);
+  const sVers = $('#vers'); sVers.innerHTML = '';
+  ordre.slice(iDe + 1).forEach(a => {
+    const o = document.createElement('option'); o.value = a.id; o.textContent = a.nom; sVers.appendChild(o);
+  });
+  if (!sVers.options.length) { const o = document.createElement('option'); o.value = ordre[ordre.length-1].id; o.textContent = ordre[ordre.length-1].nom; sVers.appendChild(o); }
+}
 function remplitHeures(){
-  const t = D.trajets.find(x => x.id === sens);
+  const heures = D.departs[dir].heures;
   const sel = $('#heure'); const avant = sel.value; sel.innerHTML = '';
-  t.departs.forEach(h => { const o = document.createElement('option'); o.value = h; o.textContent = h; sel.appendChild(o); });
-  const p = prochain(t); sel.value = p.heure || avant;
+  heures.forEach(h => { const o = document.createElement('option'); o.value = h; o.textContent = h; sel.appendChild(o); });
+  const p = prochain(heures); sel.value = heures.includes(avant) ? avant : p.heure;
   const g = $('#guide-depart'); const gAvant = g.value; g.innerHTML = '';
-  t.departs.forEach(h => { const o = document.createElement('option'); o.value = h; o.textContent = `${h} — ${t.de} → ${t.vers}`; g.appendChild(o); });
-  g.value = gAvant && t.departs.includes(gAvant) ? gAvant : (p.heure || t.departs[0]);
+  heures.forEach(h => { const o = document.createElement('option'); o.value = h; o.textContent = h; g.appendChild(o); });
+  g.value = heures.includes(gAvant) ? gAvant : (p.heure || heures[0]);
   guideDepart = g.value;
   g.onchange = () => { guideDepart = g.value; dessineGuide(); };
   majRecap();
 }
+function arretParId(id){ return D.arrets.find(a => a.id === id); }
+function dureeEntre(aId, bId){
+  const a = arretParId(aId), b = arretParId(bId);
+  return Math.abs(b.minutes - a.minutes);
+}
 function majRecap(){
   if (!D) return;
-  const t = D.trajets.find(x => x.id === $('#sens').value);
-  const date = $('#date').value, heure = $('#heure').value, places = $('#places').value || 1;
-  const prix = t.prix ? ` · ${(t.prix*places).toLocaleString('fr-FR')} FCFA` : ' · tarif communiqué par le gérant';
-  $('#recap').innerHTML = `<b>${t.de} → ${t.vers}</b> · ${date} à ${heure} · ${places} place${places>1?'s':''} · ${t.duree_min} min de route${prix}`;
+  const a = arretParId($('#de').value), b = arretParId($('#vers').value);
+  if (!a || !b) return;
+  const min = dureeEntre(a.id, b.id);
+  const h = Math.floor(min / 60), mn = min % 60;
+  const duree = (h ? h + ' h ' : '') + (mn ? mn + ' min' : (h ? '' : '0 min'));
+  const places = $('#places').value || 1;
+  const prix = D.prix ? ` · ${(D.prix * places).toLocaleString('fr-FR')} FCFA` : ' · tarif communiqué par le gérant';
+  $('#recap').innerHTML = `<b>${a.nom} → ${b.nom}</b> · ${$('#date').value} à ${$('#heure').value} · ${places} place${places > 1 ? 's' : ''} · environ ${duree} de route${prix}`;
 }
 function messageResa(code){
-  const t = D.trajets.find(x => x.id === $('#sens').value);
+  const a = arretParId($('#de').value), b = arretParId($('#vers').value);
   const p = $('#places').value || 1;
-  return `Bonjour, je réserve ${p} place${p>1?'s':''}\n`
-       + `Trajet : ${t.de} → ${t.vers}\n`
+  return `Bonjour, je réserve ${p} place${p > 1 ? 's' : ''}\n`
+       + `De : ${a.nom}\nÀ : ${b.nom}\n`
        + `Jour : ${$('#date').value} à ${$('#heure').value}\n`
-       + `Nom : ${$('#nom').value || '—'}\n`
-       + `Téléphone : ${$('#tel').value || '—'}\n`
-       + `Code : ${code}`;
+       + `Nom : ${$('#nom').value || '—'}\nTéléphone : ${$('#tel').value || '—'}\nCode : ${code}`;
 }
 $('#form-resa').addEventListener('submit', ev => {
   ev.preventDefault();
   if (!D) return;
-  const code = 'KD-' + Math.random().toString(36).slice(2,6).toUpperCase();
+  const code = 'ZAL-' + Math.random().toString(36).slice(2, 6).toUpperCase();
   const msg = messageResa(code);
-  const num = (D.compagnie.whatsapp || '').replace(/\D/g,'');
-  const lien = num ? `https://wa.me/${num}?text=${encodeURIComponent(msg)}`
-                   : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-  enregistreResa({code, texte: msg, quand: Date.now()});
+  const num = (D.compagnie.whatsapp || '').replace(/\D/g, '');
+  const lien = num ? `https://wa.me/${num}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+  enregistreResa({ code, texte: msg, quand: Date.now() });
   if (num) { $('#etat-envoi').textContent = `Réservation ${code} enregistrée. WhatsApp s'ouvre : il ne reste plus qu'à appuyer sur envoyer.`; window.open(lien, '_blank'); }
-  else { $('#etat-envoi').textContent = `Réservation ${code} enregistrée. Le numéro WhatsApp de la compagnie n'est pas encore configuré : appuie sur « Copier le message » et envoie-le au gérant.`; }
+  else { $('#etat-envoi').textContent = `Réservation ${code} enregistrée. Le numéro WhatsApp de la compagnie n'est pas encore configuré : « Copier le message » et envoie-le à Saliou.`; }
 });
 $('#copier').addEventListener('click', async () => {
-  const code = 'KD-COPIER';
-  try { await navigator.clipboard.writeText(messageResa(code)); $('#etat-envoi').textContent = 'Message copié. Colle-le dans WhatsApp.'; }
-  catch(e){ $('#etat-envoi').textContent = 'Copie impossible ici : sélectionne le texte du récapitulatif.'; }
+  try { await navigator.clipboard.writeText(messageResa('ZAL-COPIE')); $('#etat-envoi').textContent = 'Message copié. Colle-le dans WhatsApp.'; }
+  catch (e) { $('#etat-envoi').textContent = 'Copie impossible ici : sélectionne le texte du récapitulatif.'; }
 });
 function enregistreResa(r){
-  let l = [];
-  try { l = JSON.parse(localStorage.getItem(CLE_RESA) || '[]'); } catch(e){}
-  l.unshift(r); localStorage.setItem(CLE_RESA, JSON.stringify(l.slice(0,10)));
-  afficheResas();
+  let l = []; try { l = JSON.parse(localStorage.getItem(CLE_RESA) || '[]'); } catch (e) {}
+  l.unshift(r); localStorage.setItem(CLE_RESA, JSON.stringify(l.slice(0, 10))); afficheResas();
 }
 function afficheResas(){
-  let l = [];
-  try { l = JSON.parse(localStorage.getItem(CLE_RESA) || '[]'); } catch(e){}
+  let l = []; try { l = JSON.parse(localStorage.getItem(CLE_RESA) || '[]'); } catch (e) {}
   if (!l.length) return;
   $('#mes-resas').hidden = false;
   $('#liste-resas').innerHTML = l.map(r => `<div class="recap" style="margin-bottom:8px">
       <span class="code">${r.code}</span>
-      <div class="doux" style="font-size:.8rem;white-space:pre-line">${r.texte.replace(/<[^>]*>/g,'')}</div></div>`).join('');
+      <div class="doux" style="font-size:.8rem;white-space:pre-line">${r.texte.replace(/<[^>]*>/g, '')}</div></div>`).join('');
 }
 
-/* ---- guide du voyage ---- */
+/* ---- guide du voyage (suit le car arrêt par arrêt) ---- */
 function dessineGuide(){
   if (!D) return;
-  const t = D.trajets.find(x => x.id === $('#sens')?.value) || D.trajets[0];
-  guideDepart = $('#guide-depart').value || t.departs[0];
+  guideDepart = $('#guide-depart')?.value || guideDepart || D.departs[dir].heures[0];
   const zone = $('#guide-liste'); zone.innerHTML = '';
-  D.guide.forEach((g, i) => {
-    const el = document.createElement('div'); el.className = 'etape'; el.dataset.min = g.minutes;
-    const h = heureDe(minutesDe(guideDepart) + g.minutes);
-    let html = `<div class="horaire">${h} · ${g.minutes === 0 ? 'départ' : '+' + g.minutes + ' min'}</div><h3>${g.lieu}</h3>`;
-    html += g.photo ? `<img src="${g.photo}" alt="${g.lieu}" loading="lazy">` : `<div class="vide">pas de photo pour ce lieu</div>`;
+  arretsDe(dir).forEach(g => {
+    const min = minDe(g, dir);
+    const h = heureDe(minutesDe(guideDepart) + min);
+    const el = document.createElement('div'); el.className = 'etape'; el.dataset.min = min;
+    let html = `<div class="horaire">${h} · ${min === 0 ? 'départ' : '+' + min + ' min'}</div><h3>${g.nom}${g.a_confirmer ? ' <span class="puce" style="vertical-align:middle">nom à confirmer</span>' : ''}</h3>`;
+    html += g.photo ? `<img src="${g.photo}" alt="${g.nom}" loading="lazy">` : `<div class="vide">pas de photo pour ce lieu</div>`;
     html += `<p class="doux" style="margin:0">${g.texte}</p>`;
     el.innerHTML = html;
     zone.appendChild(el);
   });
   majGuide();
-  clearInterval(window.__guideTimer);
-  window.__guideTimer = setInterval(majGuide, 30000);
+  clearInterval(window.__guideTimer); window.__guideTimer = setInterval(majGuide, 30000);
 }
 function majGuide(){
   if (!D || !guideDepart) return;
-  const maintenant = new Date();
-  const t0 = minutesDe(guideDepart);
-  const ecoule = maintenant.getHours()*60 + maintenant.getMinutes() - t0;
+  const d = new Date();
+  const ecoule = d.getHours() * 60 + d.getMinutes() - minutesDe(guideDepart);
   const etapes = document.querySelectorAll('#guide-liste .etape');
+  let courant = null;
   etapes.forEach(e => {
     const m = Number(e.dataset.min);
-    e.classList.remove('passe','ici');
+    e.classList.remove('passe', 'ici');
     if (ecoule >= m + 6) e.classList.add('passe');
-    else if (ecoule >= m - 2) e.classList.add('ici');
+    else if (ecoule >= m - 3) { e.classList.add('ici'); courant = e; }
   });
-  const total = D.guide[D.guide.length-1].minutes;
-  const pct = Math.max(0, Math.min(100, (ecoule / total) * 100));
-  $('#guide-barre').style.width = pct + '%';
-  const g = D.guide;
-  let courant = g[0];
-  g.forEach(x => { if (ecoule >= x.minutes - 2) courant = x; });
-  $('#guide-etat').textContent = ecoule < -120 ? `Le bus part à ${guideDepart}. Le guide se met en route tout seul.`
-      : écoule > total ? 'Trajet terminé. Bien arrivé à Mbour.'
-      : `Le bus est entre ${courant.lieu} et ${(g[Math.min(g.indexOf(courant)+1, g.length-1)]).lieu}.`;
+  const total = D.duree_min;
+  $('#guide-barre').style.width = Math.max(0, Math.min(100, ecoule / total * 100)) + '%';
+  const titres = [...etapes].map(e => e.querySelector('h3').textContent.replace(' nom à confirmer', ''));
+  let idx = 0; [...etapes].forEach((e, i) => { if (ecoule >= Number(e.dataset.min) - 3) idx = i; });
+  if (ecoule < -120) $('#guide-etat').textContent = `Le car part à ${guideDepart}. Le guide se met en route tout seul.`;
+  else if (ecoule > total) $('#guide-etat').textContent = 'Trajet terminé. Bien arrivé.';
+  else $('#guide-etat').textContent = `Le car approche de ${titres[Math.min(idx + 1, titres.length - 1)]} (${titres[idx]} fait).`;
 }
 
 /* ---- assistant vocal ---- */
 const conv = $('#conversation');
 function bavarde(texte, moi){
   const b = document.createElement('div'); b.className = 'bulle' + (moi ? ' moi' : '');
-  b.textContent = texte; conv.appendChild(b); conv.scrollIntoView({block:'nearest'});
+  b.textContent = texte; conv.appendChild(b);
 }
 function parle(texte){
   if (!('speechSynthesis' in window)) return;
-  const u = new SpeechSynthesisUtterance(texte); u.lang = 'fr-FR'; u.rate = 1;
-  speechSynthesis.cancel(); speechSynthesis.speak(u);
+  const u = new SpeechSynthesisUtterance(texte); u.lang = 'fr-FR'; speechSynthesis.cancel(); speechSynthesis.speak(u);
 }
-function analyse(txt){
-  const t = txt.toLowerCase();
-  const sensTrouve = t.includes('mbour') ? (t.includes('dakar') && t.indexOf('mbour') < t.indexOf('dakar') ? 'mb-out' : 'dk-mb') : null;
-  const places = (t.match(/\b([1-6]|une?|deux|trois|quatre|cinq|six)\b/) || [])[1];
-  const mots = {un:1, une:1, deux:2, trois:3, quatre:4, cinq:5, six:6};
-  const nb = places ? (mots[places] || Number(places)) : null;
-  const heures = t.match(/(\d{1,2})\s*(?:h|heure)/);
-  const demain = t.includes('demain');
-  return {sensTrouve, nb, heure: heures ? String(heures[1]).padStart(2,'0') : null, demain};
+function arretsTrouves(t){
+  const tt = ' ' + norm(t) + ' ';
+  return D.arrets.filter(a => {
+    const nom = norm(a.nom).replace(/\(.*?\)/g, '').trim().split(' ')[0];
+    return nom.length > 2 && tt.includes(nom);
+  });
 }
 function traiteAssistant(txt){
   bavarde(txt, true);
-  const a = analyse(txt);
-  let reponse = '';
-  if (a.sensTrouve) {
-    const trajet = D.trajets.find(x => (a.sensTrouve === 'dk-mb' ? x.id === 'dk-mb' : /mb.*dk/.test(x.id)));
-    if (trajet) { sens = trajet.id; $('#sens').value = sens; dessineOnglets(); dessineDeparts(); remplitHeures(); }
+  const t = norm(txt);
+  const trouves = arretsTrouves(txt);
+  const mots = { un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6 };
+  const mm = t.match(/\b([1-6]|une?|deux|trois|quatre|cinq|six)\b\s*(?:place|personne|billet)/) || t.match(/\b([1-6]|une?|deux|trois|quatre|cinq|six)\b/);
+  const nb = mm ? (mots[mm[1]] || Number(mm[1])) : null;
+  const hh = t.match(/(\d{1,2})\s*(?:h|heure)/);
+
+  if (trouves.length >= 2) {
+    dir = 'aller';
+    const [a, b] = trouves[0].minutes < trouves[1].minutes ? [trouves[0], trouves[1]] : [trouves[1], trouves[0]];
+    dessineOnglets(); $('#de').value = a.id; majVers(); $('#vers').value = b.id;
+  } else if (trouves.length === 1) {
+    const cible = trouves[0];
+    const ordre = arretsDe(dir);
+    if (cible.id === ordre[0].id) { $('#de').value = cible.id; majVers(); }
+    else { $('#vers').value = cible.id; if ($('#vers').value !== cible.id) { $('#de').value = ordre[0].id; majVers(); $('#vers').value = cible.id; } }
   }
-  if (a.demain) {
+  if (t.includes('demain')) {
     const d = new Date(Date.now() + 86400000);
-    $('#date').value = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    $('#date').value = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  } else if (t.includes("aujourd'hui") || t.includes('aujourd hui')) {
+    const d = new Date();
+    $('#date').value = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   }
-  if (a.nb) $('#places').value = a.nb;
-  if (a.heure) {
-    const t = D.trajets.find(x => x.id === $('#sens').value);
-    const proche = t.departs.reduce((best, h) => Math.abs(minutesDe(h) - Number(a.heure)*60) < Math.abs(minutesDe(best) - Number(a.heure)*60) ? h : best, t.departs[0]);
-    $('#heure').value = proche;
+  if (nb) $('#places').value = nb;
+  if (hh) {
+    const heures = D.departs[dir].heures;
+    const cible = Number(hh[1]) * 60;
+    $('#heure').value = heures.reduce((best, h) => Math.abs(minutesDe(h) - cible) < Math.abs(minutesDe(best) - cible) ? h : best, heures[0]);
   }
-  majRecap();
-  const t = D.trajets.find(x => x.id === $('#sens').value);
-  reponse = `C'est noté : ${$('#places').value} place${Number($('#places').value)>1?'s':''} ${t.de} vers ${t.vers}, le ${$('#date').value} à ${$('#heure').value}. Il manque juste ton nom et ton téléphone pour envoyer la réservation.`;
+  remplitHeures(); majRecap();
+  const a = arretParId($('#de').value), b = arretParId($('#vers').value);
+  const reponse = `C'est noté : ${$('#places').value} place${Number($('#places').value) > 1 ? 's' : ''} de ${a.nom} à ${b.nom}, le ${$('#date').value} à ${$('#heure').value}. Il manque juste ton nom et ton téléphone pour envoyer la réservation.`;
   bavarde(reponse); parle(reponse);
-  $('#reserver').scrollIntoView({behavior:'smooth'});
+  $('#reserver').scrollIntoView({ behavior: 'smooth' });
 }
 $('#btn-texte').addEventListener('click', () => {
   const v = $('#texte-assistant').value.trim(); if (!v) return;
@@ -540,8 +567,7 @@ const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 $('#btn-micro').addEventListener('click', () => {
   if (!SR) { $('#etat-micro').textContent = "La reconnaissance vocale n'est pas disponible sur ce navigateur : écris ta demande dans le champ à côté."; return; }
   const r = new SR(); r.lang = 'fr-FR'; r.interimResults = false; r.maxAlternatives = 1;
-  $('#etat-micro').textContent = 'J\'écoute…';
-  r.start();
+  $('#etat-micro').textContent = "J'écoute…"; r.start();
   r.onresult = e => { $('#etat-micro').textContent = ''; traiteAssistant(e.results[0][0].transcript); };
   r.onerror = e => { $('#etat-micro').textContent = 'Micro indisponible (' + e.error + '). Écris ta demande à côté.'; };
   r.onend = () => { if ($('#etat-micro').textContent === "J'écoute…") $('#etat-micro').textContent = ''; };
