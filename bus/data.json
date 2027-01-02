@@ -53,77 +53,99 @@
       "nom": "Dakar",
       "minutes": 0,
       "photo": "",
-      "texte": "Le départ. La gare, les marchés, la mer. On charge les bagages et on sort de la ville par Rufisque."
+      "texte": "Le départ. La gare, les marchés, la mer. On charge les bagages et on sort de la ville par Rufisque.",
+      "lat": 14.7167,
+      "lon": -17.4667
     },
     {
       "id": "rufisque",
       "nom": "Rufisque",
       "minutes": 25,
       "photo": "img/rufisque.jpg",
-      "texte": "Ancienne capitale du Sénégal (1872), ses ruelles commerçantes et ses maisons coloniales. Premier arrêt pour beaucoup de voyageurs."
+      "texte": "Ancienne capitale du Sénégal (1872), ses ruelles commerçantes et ses maisons coloniales. Premier arrêt pour beaucoup de voyageurs.",
+      "lat": 14.7167,
+      "lon": -17.2667
     },
     {
       "id": "diamniadio",
       "nom": "Diamniadio",
       "minutes": 40,
       "photo": "",
-      "texte": "La ville nouvelle : le pôle urbain, le train express, la route qui s'ouvre vers l'intérieur du pays."
+      "texte": "La ville nouvelle : le pôle urbain, le train express, la route qui s'ouvre vers l'intérieur du pays.",
+      "lat": 14.7203,
+      "lon": -17.1825
     },
     {
       "id": "sindia",
       "nom": "Sindia",
       "minutes": 60,
       "photo": "",
-      "texte": "Les villages de la forêt de Sindia : maisons basses, terre ocre, les enfants qui saluent le bus."
+      "texte": "Les villages de la forêt de Sindia : maisons basses, terre ocre, les enfants qui saluent le bus.",
+      "lat": 14.5333,
+      "lon": -17.0167
     },
     {
       "id": "mbour",
       "nom": "Mbour",
       "minutes": 80,
       "photo": "img/mbour.jpg",
-      "texte": "Le port et la plage : les pirogues rentrent, le poisson arrive au marché. Beaucoup descendent ici."
+      "texte": "Le port et la plage : les pirogues rentrent, le poisson arrive au marché. Beaucoup descendent ici.",
+      "lat": 14.4117,
+      "lon": -16.9658
     },
     {
       "id": "fatick",
       "nom": "Fatick",
       "minutes": 125,
       "photo": "",
-      "texte": "Le pays du sel et des bolongs du Sine-Saloum."
+      "texte": "Le pays du sel et des bolongs du Sine-Saloum.",
+      "lat": 14.3444,
+      "lon": -16.4161
     },
     {
       "id": "kaolack",
       "nom": "Kaolack",
       "minutes": 155,
-      "photo": "",
-      "texte": "La capitale de l'arachide et son grand marché : c'est ici que se remplit le bus."
+      "photo": "img/kaolack.jpg",
+      "texte": "La capitale de l'arachide et son grand marché : c'est ici que se remplit le bus.",
+      "lat": 14.15,
+      "lon": -16.1
     },
     {
       "id": "kaffrine",
       "nom": "Kaffrine",
       "minutes": 215,
       "photo": "",
-      "texte": "Le centre du pays, la savane sèche et les baobabs."
+      "texte": "Le centre du pays, la savane sèche et les baobabs.",
+      "lat": 14.1014,
+      "lon": -15.5432
     },
     {
       "id": "koungheul",
       "nom": "Koungheul",
       "minutes": 255,
       "photo": "",
-      "texte": "Savane arborée, la route file droit vers l'est."
+      "texte": "Savane arborée, la route file droit vers l'est.",
+      "lat": 13.9667,
+      "lon": -14.8053
     },
     {
       "id": "koumpentoum",
       "nom": "Koumpentoum",
       "minutes": 295,
       "photo": "",
-      "texte": "Dernier grand arrêt avant Tambacounda."
+      "texte": "Dernier grand arrêt avant Tambacounda.",
+      "lat": 13.9833,
+      "lon": -14.5667
     },
     {
       "id": "tambacounda",
       "nom": "Tambacounda",
       "minutes": 365,
-      "photo": "",
-      "texte": "La plus grande ville de l'est : carrefour de toutes les routes du Sénégal oriental."
+      "photo": "img/tambacounda.jpg",
+      "texte": "La plus grande ville de l'est : carrefour de toutes les routes du Sénégal oriental.",
+      "lat": 13.78,
+      "lon": -13.68
     },
     {
       "id": "counda",
@@ -131,63 +153,81 @@
       "minutes": 420,
       "photo": "",
       "a_confirmer": true,
-      "texte": "Village sur la route de Bakel. Orthographe à confirmer avec Saliou (peut-être Kounghany)."
+      "texte": "Village sur la route de Bakel. Orthographe à confirmer avec Saliou (peut-être Kounghany).",
+      "lat": 14.6,
+      "lon": -13.05
     },
     {
       "id": "bakel",
       "nom": "Bakel",
       "minutes": 480,
-      "photo": "",
-      "texte": "Ville historique sur le fleuve Sénégal, face à la Mauritanie : le fort colonial et le vieux comptoir."
+      "photo": "img/bakel.jpg",
+      "texte": "Ville historique sur le fleuve Sénégal, face à la Mauritanie : le fort colonial et le vieux comptoir.",
+      "lat": 14.9006,
+      "lon": -12.4564
     },
     {
       "id": "tiabou",
       "nom": "Tiabou (Tuabou)",
       "minutes": 495,
       "photo": "",
-      "texte": "Village au sud de Diawara, entre Bakel et Manaël (Tuabou sur les cartes)."
+      "texte": "Village au sud de Diawara, entre Bakel et Manaël (Tuabou sur les cartes).",
+      "lat": 14.983,
+      "lon": -12.467
     },
     {
       "id": "manael",
       "nom": "Manaël",
       "minutes": 505,
       "photo": "",
-      "texte": "Village au sud de Diawara, entre Tuabou et Yelingara : maisons soninké, champs et brousse."
+      "texte": "Village au sud de Diawara, entre Tuabou et Yelingara : maisons soninké, champs et brousse.",
+      "lat": 15.01,
+      "lon": -12.51
     },
     {
       "id": "yellingara",
       "nom": "Yelingara",
       "minutes": 515,
       "photo": "",
-      "texte": "Village au sud de Diawara, juste avant la ville. Dernier arrêt avant Diawara en venant de Bakel."
+      "texte": "Village au sud de Diawara, juste avant la ville. Dernier arrêt avant Diawara en venant de Bakel.",
+      "lat": 15.02,
+      "lon": -12.53
     },
     {
       "id": "diawara",
       "nom": "Diawara",
       "minutes": 525,
       "photo": "",
-      "texte": "Commune depuis 2002, à 18 km de Bakel, sur la rive gauche du fleuve Sénégal, face à la Mauritanie et près du Mali. Ville soninké, fondée par les Sakho."
+      "texte": "Commune depuis 2002, à 18 km de Bakel, sur la rive gauche du fleuve Sénégal, face à la Mauritanie et près du Mali. Ville soninké, fondée par les Sakho.",
+      "lat": 15.033,
+      "lon": -12.55
     },
     {
       "id": "galade",
       "nom": "Galadé",
       "minutes": 548,
       "photo": "",
-      "texte": "Village au nord de Diawara, sur la piste vers Moudéry."
+      "texte": "Village au nord de Diawara, sur la piste vers Moudéry.",
+      "lat": 15.048,
+      "lon": -12.565
     },
     {
       "id": "gande",
       "nom": "Gandé",
       "minutes": 558,
       "photo": "",
-      "texte": "Dernier village avant Moudéry."
+      "texte": "Dernier village avant Moudéry.",
+      "lat": 15.058,
+      "lon": -12.575
     },
     {
       "id": "moudery",
       "nom": "Moudéry",
       "minutes": 570,
       "photo": "",
-      "texte": "Terminus. Moudéry, commune du département de Bakel. Bon voyage, et prends soin de tes affaires."
+      "texte": "Terminus. Moudéry, commune du département de Bakel. Bon voyage, et prends soin de tes affaires.",
+      "lat": 15.067,
+      "lon": -12.583
     }
   ],
   "bus": [

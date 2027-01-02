@@ -3,125 +3,168 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zal — Dakar ⇄ Moudéry : réserve ta place dans le bus</title>
-<meta name="description" content="Réserve ta place dans le bus Dakar ⇄ Mbour : horaires du jour, prochains départs en direct, réservation par WhatsApp et guide du voyage.">
-<meta name="theme-color" content="#0D1416">
+<title>Zal — Dakar ⇄ Moudéry : le car en direct</title>
+<meta name="description" content="Zal : le car Dakar — Moudéry en direct. Prochain départ qui tourne, carte vivante des 20 arrêts, réservation par WhatsApp, guide du voyage.">
+<meta name="theme-color" content="#120E0A">
 <link rel="stylesheet" href="engine/scrollcraft.css">
 <style>
 :root{
-  --bg:#0D1416; --surface:#14201F; --surface-2:#1A2A28;
-  --ink:#F6EDDD; --ink-soft:#A79B87; --line:#2A3A38;
-  --sun:#F0A11B; --terre:#C4552A; --vert:#2E7D5B;
-  --sc-canvas:#0D1416; --sc-surface:#14201F; --sc-ink:#F6EDDD; --sc-ink-soft:#A79B87;
-  --sc-accent:#F0A11B; --sc-accent-ink:#1A1205; --sc-line:#2A3A38;
-  --police-titre:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-  --police-texte:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  --bg:#120E0A; --surface:#1B1410; --surface-2:#251B14;
+  --ink:#F4E9D7; --ink-soft:#AD9A82; --line:#3A2C21;
+  --ocre:#E0A32E; --laterite:#B4522C; --vert:#2F7A56;
+  --titre:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --texte:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,monospace;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--police-texte);
-  line-height:1.55;-webkit-text-size-adjust:100%;
-  background-image:radial-gradient(900px 420px at 90% -8%, rgba(240,161,27,.16), transparent 62%),
-                   radial-gradient(700px 400px at 0% 100%, rgba(46,125,91,.14), transparent 60%);}
-.enveloppe{max-width:1080px;margin:0 auto;padding:0 18px}
-.etiquette{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sun);font-weight:700}
-h1,h2,h3{font-family:var(--police-titre);font-weight:600;letter-spacing:-.01em;margin:0}
-h1{font-size:clamp(2.1rem,7vw,3.7rem);line-height:1.02}
-h2{font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.1}
-h3{font-size:1.15rem;line-height:1.2}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--texte);line-height:1.55;overflow-x:hidden;
+  background-image:
+    radial-gradient(1100px 520px at 88% -12%, rgba(224,163,46,.18), transparent 62%),
+    radial-gradient(900px 480px at 2% 108%, rgba(180,82,44,.16), transparent 60%),
+    radial-gradient(600px 400px at 50% 45%, rgba(47,122,86,.08), transparent 70%);}
+.enveloppe{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--titre);font-weight:600;letter-spacing:-.015em;margin:0}
+h1{font-size:clamp(2.1rem,7vw,3.8rem);line-height:1.0}
+h2{font-size:clamp(1.5rem,4.4vw,2.2rem);line-height:1.06}
+h3{font-size:1.14rem;line-height:1.2}
 p{margin:0 0 10px}
 section p.doux{max-width:64ch}
 .doux{color:var(--ink-soft)}
+.etiquette{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ocre);font-weight:700}
 .btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;border:1px solid var(--line);
   background:transparent;color:var(--ink);border-radius:12px;padding:12px 18px;font:inherit;font-size:.95rem;
-  cursor:pointer;text-decoration:none;transition:border-color .18s ease,transform .18s ease}
-.btn:hover{border-color:var(--sun);transform:translateY(-1px)}
-.btn.plein{background:var(--sun);border-color:var(--sun);color:var(--sc-accent-ink);font-weight:700}
-.btn.plein:hover{background:#ffb63c}
-.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+  cursor:pointer;text-decoration:none;transition:border-color .18s,transform .18s,background .18s}
+.btn:hover{border-color:var(--ocre);transform:translateY(-1px)}
+.btn:not(.plein){border-color:#5A4636}
+.btn.plein{background:var(--ocre);border-color:var(--ocre);color:#1A1205;font-weight:700}
+.btn.plein:hover{background:#f0b544}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ocre);outline-offset:2px}
 
-/* ---- en-tête ---- */
-header.bandeau{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);
-  background:linear-gradient(to bottom, rgba(13,20,22,.96), rgba(13,20,22,.72));
+header.bandeau{position:sticky;top:0;z-index:30;backdrop-filter:blur(12px);
+  background:linear-gradient(to bottom, rgba(18,14,10,.97), rgba(18,14,10,.78));
   border-bottom:1px solid var(--line)}
-.bandeau .enveloppe{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:12px 18px}
-.marque{display:flex;align-items:center;gap:10px;font-family:var(--police-titre);font-size:1.1rem}
-.marque .sigle{width:34px;height:34px;border-radius:10px;background:var(--sun);color:#1A1205;
-  display:grid;place-items:center;font-weight:800;font-size:.95rem}
-.bandeau nav{display:flex;gap:14px;font-size:.85rem}
-.bandeau nav a{color:var(--ink-soft);text-decoration:none}
-.bandeau nav a:hover{color:var(--sun)}
-@media (max-width:620px){.bandeau nav{display:none}}
+.bandeau .enveloppe{display:flex;align-items:center;gap:14px;justify-content:space-between;padding:12px 20px}
+.marque{display:flex;align-items:center;gap:10px;font-family:var(--titre);font-size:1.12rem}
+.marque .sigle{width:36px;height:36px;border-radius:11px;background:var(--ocre);color:#1A1205;
+  display:grid;place-items:center;font-weight:800;font-size:1rem}
+.bandeau nav{display:flex;gap:16px;font-size:.86rem}
+.bandeau nav a{color:var(--ink-soft);text-decoration:none;transition:color .18s}
+.bandeau nav a:hover{color:var(--ocre)}
+@media (max-width:700px){.bandeau nav{display:none}}
+@media (max-width:400px){
+  .compteur .ligne1{flex-direction:column;gap:8px}
+  .compteur .ligne1 > div:last-child{text-align:left !important}
+  .compteur .dans{font-size:.95rem}
+  .etiquette{letter-spacing:.1em}
+}
 
-/* ---- héro ---- */
-.heros{padding:clamp(34px,7vw,72px) 0 28px;display:grid;gap:22px}
-.heros .compteur{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:rgba(20,32,31,.75);
-  display:flex;flex-wrap:wrap;align-items:center;gap:14px}
-.heros .compteur b{font-family:var(--police-titre);font-size:1.5rem;color:var(--sun)}
-.heros .actions{display:flex;gap:10px;flex-wrap:wrap}
+.heros{padding:clamp(28px,5vw,56px) 0 6px;display:grid;gap:20px}
+.heros .haut{display:grid;gap:20px;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:end}
+@media (max-width:860px){.heros .haut{grid-template-columns:1fr}}
+.compteur{border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:rgba(27,20,16,.86);display:grid;gap:12px}
+.compteur .ligne1{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.compteur b{font-family:var(--titre);font-size:clamp(2rem,6vw,2.7rem);color:var(--ocre);line-height:1;font-variant-numeric:tabular-nums}
+.compteur .dans{font-family:var(--mono);font-size:1.05rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.compteur .sens{font-size:.95rem;color:var(--ink);font-weight:600}
+.compteur .mini{font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;color:#9A8874;font-weight:700}
+.compteur .actions{display:flex;gap:10px;flex-wrap:wrap}
+.fil{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:10px;font-size:.72rem;color:var(--ink-soft)}
+.fil-titre{font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:#9A8874;font-weight:700}
+.fil-liste{display:flex;gap:0;flex-wrap:wrap;align-items:baseline;font-family:var(--texte)}
+.fil-liste b{white-space:nowrap}
+.fil-liste b + b::before{content:'·';margin:0 5px;color:#4A3A2C;font-weight:400}
+.fil b{color:#CBB79C;font-weight:600;font-size:.78rem;font-family:var(--texte)}
+.fil i{font-style:normal;color:var(--line)}
 
-/* ---- départs ---- */
+.carte-ligne{border:1px solid var(--line);border-radius:20px;background:var(--surface);padding:16px;position:relative;overflow:hidden}
+.carte-ligne .entete{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:4px}
+#svg-ligne{width:100%;height:auto;display:block}
+#svg-ligne .voie{fill:none;stroke:#4A382A;stroke-width:3;stroke-linecap:round}
+#svg-ligne .voie-remplie{fill:none;stroke:var(--ocre);stroke-width:3.5;stroke-linecap:round;
+  transition:stroke-dashoffset .9s linear;filter:drop-shadow(0 0 7px rgba(224,163,46,.55))}
+#svg-ligne .noeud{fill:#1B1410;stroke:#5A4636;stroke-width:2;transition:fill .4s,stroke .4s}
+#svg-ligne .noeud.passe{fill:var(--ocre);stroke:var(--ocre)}
+#svg-ligne .noeud.ici{fill:var(--laterite);stroke:var(--ocre);stroke-width:3}
+#svg-ligne .nom{fill:#C2B29C;font-family:var(--texte);font-size:10.5px;font-weight:600}
+#svg-ligne .nom.grand{fill:var(--ink);font-size:14px;font-weight:800}
+#svg-ligne .nom.ici{fill:var(--ocre)}
+#svg-ligne .heure{fill:#D0BCA2;font-family:var(--mono);font-size:10px;stroke:rgba(18,14,10,.95);stroke-width:3.5;paint-order:stroke fill}
+#svg-ligne .nom{stroke:rgba(18,14,10,.85);stroke-width:3;paint-order:stroke fill}
+#car-pulse{fill:#FF6A3D;stroke:#FFF3D6;stroke-width:2.5;filter:drop-shadow(0 0 6px rgba(255,106,61,.85))}
+#car-halo{fill:none;stroke:#FF9A6D;opacity:.65}
+.legende{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:#B4A088;margin-top:8px}
+.legende span{display:inline-flex;align-items:center;gap:6px}
+.rond{width:10px;height:10px;border-radius:99px;display:inline-block}
+.rond.passe{background:var(--ocre)}
+.rond.ici{background:var(--laterite)}
+.rond.futur{background:transparent;border:2px solid var(--line)}
+
 .cadre{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:18px;margin:16px 0}
 .onglets{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:3px;gap:3px;background:var(--surface-2)}
-.onglets button{border:0;background:transparent;color:var(--ink-soft);font:inherit;font-size:.85rem;
-  border-radius:99px;padding:7px 14px;cursor:pointer}
-.onglets button[aria-pressed=true]{background:var(--sun);color:#1A1205;font-weight:700}
-.grille-departs{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));margin-top:16px}
-.depart{border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center;background:var(--surface-2)}
-.depart b{display:block;font-family:var(--police-titre);font-size:1.18rem}
+.onglets button{border:0;background:transparent;color:var(--ink-soft);font:inherit;font-size:.85rem;border-radius:99px;padding:7px 14px;cursor:pointer}
+.onglets button[aria-pressed=true]{background:var(--ocre);color:#1A1205;font-weight:700}
+.grille-departs{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));margin-top:16px}
+.depart{border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center;background:var(--surface-2);transition:border-color .3s,opacity .3s}
+.depart b{display:block;font-family:var(--titre);font-size:1.16rem}
 .depart span{font-size:.72rem;color:var(--ink-soft)}
-.depart.passe{opacity:.4}
-.depart.prochain{border-color:var(--sun);box-shadow:0 0 0 1px rgba(240,161,27,.35) inset}
-.depart.prochain span{color:var(--sun)}
+.depart.passe{opacity:.35}
+.depart.prochain{border-color:var(--ocre);box-shadow:0 0 0 1px rgba(224,163,46,.35) inset}
+.depart.prochain span{color:var(--ocre)}
 
-/* ---- bus ---- */
-.grille-bus{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
-.bus{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
-.bus .photo{aspect-ratio:16/10;background:linear-gradient(135deg,#1E2F2C,#131E1D);display:grid;place-items:center;
-  color:var(--ink-soft);font-size:.8rem;position:relative}
+.grille-bus{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.bus{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);transition:border-color .2s,transform .2s}
+.bus:hover{border-color:var(--ocre);transform:translateY(-2px)}
+.bus .photo{aspect-ratio:16/10;background:linear-gradient(135deg,#251B14,#17110D);display:grid;place-items:center;color:var(--ink-soft);font-size:.8rem}
 .bus .photo img{width:100%;height:100%;object-fit:cover;display:block}
-.bus .photo .silhouette{width:62%;opacity:.5}
 .bus .infos{padding:14px}
 .bus .ligne{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .puce{font-size:.72rem;border:1px solid var(--line);border-radius:99px;padding:4px 10px;color:var(--ink-soft)}
 .puce.ok{border-color:var(--vert);color:#7FD3AA}
 
-/* ---- formulaire ---- */
+.form-bloc{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,.92fr)}
+@media (max-width:880px){.form-bloc{grid-template-columns:1fr}}
 form{display:grid;gap:14px}
 .champ{display:grid;gap:6px}
-label{font-size:.82rem;color:var(--ink-soft)}
+label{font-size:.8rem;color:var(--ink-soft)}
 input,select,textarea{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;color:var(--ink);
-  padding:12px 14px;font:inherit;width:100%}
+  padding:12px 14px;font:inherit;width:100%;transition:border-color .18s}
+input:focus,select:focus{border-color:var(--ocre)}
 .deux{display:grid;gap:14px;grid-template-columns:1fr 1fr}
-@media (max-width:520px){.deux{grid-template-columns:1fr}}
-.recap{border:1px dashed var(--line);border-radius:14px;padding:14px;font-size:.92rem;background:var(--surface-2)}
-.recap b{color:var(--sun)}
-.code{font-family:ui-monospace,Menlo,monospace;font-size:1.05rem;letter-spacing:.08em;color:var(--sun)}
+@media (max-width:540px){.deux{grid-template-columns:1fr}}
+.recap{border:1px dashed var(--line);border-radius:14px;padding:16px;background:var(--surface-2);display:grid;gap:8px}
+.recap .grand{font-family:var(--titre);font-size:1.18rem;line-height:1.25}
+.recap .grand b{color:var(--ocre)}
+.recap .duree{display:flex;justify-content:space-between;gap:10px;font-size:.88rem;color:var(--ink-soft)}
+.recap .duree b{color:var(--ocre);font-family:var(--mono)}
+.code{font-family:var(--mono);font-size:1.02rem;letter-spacing:.1em;color:var(--ocre)}
+#etat-envoi{font-size:.85rem;color:var(--ink-soft);margin:0}
 
-/* ---- guide ---- */
 .guide{position:relative;margin-top:18px;padding-left:26px}
 .guide::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
 .etape{position:relative;padding:0 0 26px}
-.etape::before{content:"";position:absolute;left:-22px;top:6px;width:12px;height:12px;border-radius:99px;
-  background:var(--surface);border:2px solid var(--line)}
+.etape::before{content:"";position:absolute;left:-22px;top:7px;width:12px;height:12px;border-radius:99px;
+  background:var(--surface);border:2px solid var(--line);transition:background .4s,border-color .4s,box-shadow .4s}
 .etape.passe::before{background:var(--vert);border-color:var(--vert)}
-.etape.ici::before{background:var(--sun);border-color:var(--sun);box-shadow:0 0 0 5px rgba(240,161,27,.18)}
-.etape .horaire{font-size:.78rem;color:var(--sun);font-weight:700;letter-spacing:.04em}
+.etape.ici::before{background:var(--ocre);border-color:var(--ocre);box-shadow:0 0 0 6px rgba(224,163,46,.16)}
+.etape .horaire{font-size:.78rem;color:var(--ocre);font-weight:700;font-family:var(--mono)}
 .etape img{width:100%;border-radius:14px;margin:10px 0;display:block;aspect-ratio:16/9;object-fit:cover}
 .etape .vide{aspect-ratio:16/9;border-radius:14px;margin:10px 0;border:1px dashed var(--line);
-  display:grid;place-items:center;color:var(--ink-soft);font-size:.8rem}
-.avancement{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 14px}
-.avancement i{display:block;height:100%;background:var(--sun);width:0%;transition:width .6s ease}
+  display:grid;place-items:center;color:var(--ink-soft);font-size:.78rem}
+.avancement{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 16px}
+.avancement i{display:block;height:100%;background:linear-gradient(90deg,var(--laterite),var(--ocre));width:0%;transition:width .8s linear}
 
-/* ---- assistant ---- */
 .assistant{border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--surface)}
-.assistant .bulle{border-radius:14px;padding:12px 14px;background:var(--surface-2);margin-bottom:10px;font-size:.95rem}
-.assistant .bulle.moi{background:rgba(240,161,27,.12);border:1px solid rgba(240,161,27,.35)}
+.assistant .bulle{border-radius:14px;padding:12px 14px;background:var(--surface-2);margin-bottom:10px;font-size:.94rem}
+.assistant .bulle.moi{background:rgba(224,163,46,.12);border:1px solid rgba(224,163,46,.32)}
 .micro{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.clignote{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
 
-footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 60px;color:var(--ink-soft);font-size:.82rem}
-footer a{color:var(--sun)}
-section{padding:clamp(26px,5vw,48px) 0;border-top:1px solid var(--line);scroll-margin-top:70px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 70px;color:var(--ink-soft);font-size:.82rem}
+footer a{color:var(--ocre)}
+section{padding:clamp(26px,5vw,48px) 0;border-top:1px solid var(--line);scroll-margin-top:74px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -130,37 +173,69 @@ section{padding:clamp(26px,5vw,48px) 0;border-top:1px solid var(--line);scroll-m
   <div class="enveloppe">
     <div class="marque"><span class="sigle" id="sigle">Z</span><span id="nom-compagnie">Zal</span></div>
     <nav>
+      <a href="#ligne">La ligne</a>
       <a href="#departs">Départs</a>
-      <a href="#bus">Nos bus</a>
+      <a href="#bus">Nos cars</a>
       <a href="#reserver">Réserver</a>
       <a href="#guide">Guide du voyage</a>
     </nav>
-    <a class="btn plein" href="#reserver" style="padding:9px 14px;font-size:.85rem">Réserver</a>
+    <a class="btn" href="#reserver" style="padding:9px 15px;font-size:.84rem">Réserver</a>
   </div>
 </header>
 
 <main class="enveloppe">
 
   <section class="heros" style="border-top:0">
-    <div>
-      <span class="etiquette">Dakar ⇄ Moudéry</span>
-      <h1>Ta place dans le car, en 30 secondes.</h1>
-      <p class="doux" id="baseline" style="max-width:46ch;margin-top:10px">Dakar — Rufisque — Mbour — Kaolack — Tambacounda — Bakel — Diawara — Moudéry. Tu choisis ton heure, tu envoies ta réservation, le gérant la reçoit tout de suite.</p>
-    </div>
-    <div class="compteur">
+    <div class="haut">
       <div>
-        <span class="etiquette">Prochain départ</span>
-        <div><b id="prochain-heure">--:--</b> <span class="doux" id="prochain-sens">Dakar → Mbour</span></div>
+        <span class="etiquette">Dakar ⇄ Moudéry · 730 km · 20 arrêts</span>
+        <h1>Ta place dans le car,<br>en 30 secondes.</h1>
+        <p class="doux" id="baseline" style="max-width:44ch;margin-top:12px">Entre Dakar et Moudéry, tous les jours, dans les deux sens. Tu choisis ton départ et ton arrivée, tu vois la durée, et tu réserves sur WhatsApp.</p>
       </div>
-      <div style="margin-left:auto;text-align:right">
-        <span class="etiquette">Dans</span>
-        <div><b id="prochain-dans">--</b></div>
+      <div class="compteur">
+        <div class="ligne1">
+          <div>
+            <span class="mini">Prochain départ</span>
+            <div><b id="prochain-heure">--:--</b></div>
+            <div class="sens" id="prochain-sens">Dakar → Moudéry</div>
+          </div>
+          <div style="text-align:right">
+            <span class="mini">Dans</span>
+            <div class="dans" id="prochain-dans">--</div>
+            <div class="mini" id="prochain-quand" style="text-transform:none;letter-spacing:0"></div>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn plein" href="#reserver" style="flex:1 1 100%">Réserver sur WhatsApp</a>
+          <a class="btn" href="#assistant" style="flex:1 1 100%;padding:9px 14px;font-size:.86rem">Parler à l'assistant</a>
+        </div>
+        <div class="fil"><span class="fil-titre">Les grandes villes</span><div id="fil-villes" class="fil-liste"></div></div>
       </div>
     </div>
-    <div class="actions">
-      <a class="btn plein" href="#reserver">Réserver ma place</a>
-      <a class="btn" href="#assistant">Parler à l'assistant</a>
-      <a class="btn" href="#guide">Ouvrir le guide du voyage</a>
+  </section>
+
+  <section id="ligne">
+    <span class="etiquette">La carte vivante</span>
+    <h2>La ligne, en ce moment</h2>
+    <p class="doux">Vingt arrêts, à leurs vraies coordonnées. Le car avance sur sa ligne selon l'heure de départ que tu choisis : les arrêts passés s'allument, et chaque arrêt affiche son heure de passage.</p>
+    <div class="carte-ligne">
+      <div class="entete">
+        <div class="champ" style="max-width:300px;width:100%">
+          <label for="carte-depart">Départ du car</label>
+          <select id="carte-depart"></select>
+        </div>
+        <div style="text-align:right">
+          <span class="etiquette">Position estimée</span>
+          <div id="carte-position" style="font-size:.92rem">—</div>
+        </div>
+      </div>
+      <svg id="svg-ligne" viewBox="0 0 1000 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Ligne du car Dakar à Moudéry"></svg>
+      <div class="legende">
+        <span><i class="rond passe"></i> arrêt passé</span>
+        <span><i class="rond ici"></i> position du car</span>
+        <span><i class="rond futur"></i> arrêt à venir</span>
+        <span>Grandes villes en gras, petits villages en gris.</span>
+      </div>
     </div>
   </section>
 
@@ -176,8 +251,8 @@ section{padding:clamp(26px,5vw,48px) 0;border-top:1px solid var(--line);scroll-m
 
   <section id="bus">
     <span class="etiquette">La flotte</span>
-    <h2>Nos bus</h2>
-    <p class="doux">Chaque bus a ses places. Les photos arrivent dès que la compagnie les envoie.</p>
+    <h2>Nos cars</h2>
+    <p class="doux">Chaque car a ses places. Les photos arrivent dès que la compagnie les envoie.</p>
     <div class="grille-bus" id="grille-bus"></div>
   </section>
 
@@ -186,53 +261,57 @@ section{padding:clamp(26px,5vw,48px) 0;border-top:1px solid var(--line);scroll-m
     <h2>Réserver ma place</h2>
     <p class="doux">Tu remplis, tu envoies : la demande part sur WhatsApp du gérant avec un code de réservation.</p>
     <div class="cadre">
-      <form id="form-resa" novalidate>
-        <div class="deux">
-          <div class="champ">
-            <label for="de">Je pars de</label>
-            <select id="de"></select>
+      <div class="form-bloc">
+        <form id="form-resa" novalidate>
+          <div class="deux">
+            <div class="champ">
+              <label for="de">Je pars de</label>
+              <select id="de"></select>
+            </div>
+            <div class="champ">
+              <label for="vers">Je vais à</label>
+              <select id="vers"></select>
+            </div>
+          </div>
+          <div class="deux">
+            <div class="champ">
+              <label for="date">Jour</label>
+              <input type="date" id="date">
+            </div>
+            <div class="champ">
+              <label for="heure">Départ</label>
+              <select id="heure"></select>
+            </div>
+          </div>
+          <div class="deux">
+            <div class="champ">
+              <label for="places">Places</label>
+              <input type="number" id="places" min="1" max="6" value="1" inputmode="numeric">
+            </div>
+            <div class="champ">
+              <label for="tel">Ton téléphone</label>
+              <input type="tel" id="tel" placeholder="77 000 00 00" inputmode="tel">
+            </div>
           </div>
           <div class="champ">
-            <label for="vers">Je vais à</label>
-            <select id="vers"></select>
+            <label for="nom">Ton nom</label>
+            <input type="text" id="nom" placeholder="Prénom et nom">
+          </div>
+          <div class="actions" style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn plein" type="submit" style="flex:1 1 190px">Envoyer sur WhatsApp</button>
+            <button class="btn" type="button" id="copier">Copier le message</button>
+          </div>
+          <p id="etat-envoi" role="status"></p>
+        </form>
+        <div>
+          <div class="recap" id="recap"></div>
+          <div class="cadre" id="mes-resas" hidden style="margin-top:14px">
+            <span class="etiquette">Sur cet appareil</span>
+            <h3 style="margin-bottom:8px">Mes réservations</h3>
+            <div id="liste-resas"></div>
           </div>
         </div>
-        <div class="deux">
-          <div class="champ">
-            <label for="date">Jour</label>
-            <input type="date" id="date">
-          </div>
-          <div class="champ">
-            <label for="heure">Départ</label>
-            <select id="heure"></select>
-          </div>
-        </div>
-        <div class="deux">
-          <div class="champ">
-            <label for="places">Places</label>
-            <input type="number" id="places" min="1" max="6" value="1" inputmode="numeric">
-          </div>
-          <div class="champ">
-            <label for="tel">Ton téléphone</label>
-            <input type="tel" id="tel" placeholder="77 000 00 00" inputmode="tel">
-          </div>
-        </div>
-        <div class="champ">
-          <label for="nom">Ton nom</label>
-          <input type="text" id="nom" placeholder="Prénom et nom">
-        </div>
-        <div class="recap" id="recap">Choisis ton trajet, l'heure et le nombre de places.</div>
-        <div class="actions" style="display:flex;gap:10px;flex-wrap:wrap">
-          <button class="btn plein" type="submit" id="envoyer">Envoyer sur WhatsApp</button>
-          <button class="btn" type="button" id="copier">Copier le message</button>
-        </div>
-        <p class="doux" id="etat-envoi" role="status" style="margin:0"></p>
-      </form>
-    </div>
-    <div class="cadre" id="mes-resas" hidden>
-      <span class="etiquette">Sur cet appareil</span>
-      <h3 style="margin-bottom:8px">Mes réservations</h3>
-      <div id="liste-resas"></div>
+      </div>
     </div>
   </section>
 
@@ -254,12 +333,12 @@ section{padding:clamp(26px,5vw,48px) 0;border-top:1px solid var(--line);scroll-m
   <section id="assistant">
     <span class="etiquette">Assistant vocal</span>
     <h2>Parle, on réserve</h2>
-    <p class="doux">Dis par exemple : « Demain, deux places de Dakar à Mbour à 8 heures. » L'assistant remplit le formulaire et te répond à voix haute.</p>
+    <p class="doux">Dis par exemple : « Demain, deux places de Dakar à Moudéry à 8 heures. » L'assistant remplit le formulaire et te répond à voix haute.</p>
     <div class="assistant">
       <div id="conversation"></div>
       <div class="micro">
         <button class="btn plein" id="btn-micro" type="button">🎤 Parler</button>
-        <input id="texte-assistant" placeholder="Ou écris ta demande ici" style="flex:1 1 220px">
+        <input id="texte-assistant" placeholder="Ou écris ta demande ici" style="flex:1 1 200px">
         <button class="btn" id="btn-texte" type="button">Envoyer</button>
       </div>
       <p class="doux" id="etat-micro" style="margin:12px 0 0;font-size:.8rem"></p>
@@ -268,44 +347,50 @@ section{padding:clamp(26px,5vw,48px) 0;border-top:1px solid var(--line);scroll-m
 </main>
 
 <footer class="enveloppe">
-  <p id="pied-note">Compagnie <b>Zal</b> — gérant : Saliou Wade. Photos des villes et du lac : Wikimedia Commons (CC BY-SA). Les photos des bus seront ajoutées par la compagnie.</p>
+  <p id="pied-note">Compagnie <b>Zal</b> — gérant : Saliou Wade. Photos : Wikimedia Commons (CC BY-SA). Les photos des cars seront ajoutées par la compagnie.</p>
   <p>Page construite par Agentia — <a href="mailto:agentiadeploiement@gmail.com">agentiadeploiement@gmail.com</a></p>
 </footer>
 
 <script>
-let D = null, dir = 'aller', guideDepart = null;
+let D = null, dir = 'aller', guideDepart = null, pts = null, longueur = 0;
 const CLE_RESA = 'kaaydem-resa-v1';
 const $ = s => document.querySelector(s);
 const norm = t => (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const minutesDe = h => { const [a, b] = h.split(':').map(Number); return a * 60 + b; };
-const heureDe = m => String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
-const maintenantMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
+const heureDe = m => String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String((m % 60 + 60) % 60).padStart(2, '0');
+const maintenantMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60; };
 const dansLisible = m => {
+  m = Math.max(0, Math.floor(m));
   if (m <= 0) return 'maintenant';
-  const h = Math.floor(m / 60), mn = m % 60;
+  const h = Math.floor(m / 60), mn = Math.round(m % 60);
   if (h) return h + ' h' + (mn ? ' ' + String(mn).padStart(2, '0') : '');
   return mn + ' min';
 };
+const hhmmss = m => {
+  const h = Math.floor(m / 60), mn = Math.floor(m % 60), s = Math.floor((m * 60) % 60);
+  return (h ? h + ' h ' : '') + String(mn).padStart(2, '0') + ' min ' + String(s).padStart(2, '0') + ' s';
+};
 const arretsDe = d => d === 'aller' ? D.arrets : [...D.arrets].reverse();
-const minDe = (a, d) => d === 'aller' ? a.minutes : D.duree_min - a.minutes;
+const arretParId = id => D.arrets.find(a => a.id === id);
+const GRANDS = ['dakar','rufisque','mbour','kaolack','tambacounda','bakel','diawara','moudery'];
+const grand = id => GRANDS.includes(id);
 
 function charger(){
   fetch('data.json').then(r => r.json()).then(d => {
     D = d;
     if (D.compagnie.nom) $('#nom-compagnie').textContent = D.compagnie.nom;
     if (D.compagnie.sigle) $('#sigle').textContent = D.compagnie.sigle;
-    if (D.compagnie.baseline) $('#baseline').textContent =
-      (D.compagnie.villes_cles || D.arrets.map(a => a.nom.split(' ')[0])).join(' — ') + '. Tu choisis ton heure, tu envoies ta réservation, le gérant la reçoit tout de suite.';
-    dessineOnglets(); dessineDeparts(); dessineBus(); remplitSelects(); dessineGuide(); majProchain();
-    setInterval(() => { dessineDeparts(); majProchain(); majGuide(); }, 30000);
-    setInterval(majProchain, 1000);
+    $('#fil-villes').innerHTML = (D.compagnie.villes_cles || []).map(v => `<b>${v}</b>`).join('');
+    dessineOnglets(); dessineDeparts(); dessineBus(); remplitSelects();
+    dessineCarteDepart(); dessineCarte();
+    dessineGuide(); majProchain();
+    setInterval(() => { dessineDeparts(); majProchain(); majCarte(); majGuide(); }, 1000);
     afficheResas();
   }).catch(() => {
     document.body.insertAdjacentHTML('afterbegin', '<p style="padding:20px">Impossible de charger les données de la compagnie.</p>');
   });
 }
 
-/* ---- prochain départ ---- */
 function prochain(heures){
   const m = maintenantMin();
   const suivant = heures.find(h => minutesDe(h) >= m);
@@ -321,17 +406,18 @@ function majProchain(){
   });
   $('#prochain-heure').textContent = best.heure;
   $('#prochain-sens').textContent = `${best.v.de} → ${best.v.vers}${best.demain ? ' (demain)' : ''}`;
-  $('#prochain-dans').textContent = dansLisible(best.dans);
+  $('#prochain-dans').textContent = hhmmss(best.dans);
+  if ($('#prochain-quand')) $('#prochain-quand').textContent = best.demain ? 'demain' : "aujourd'hui";
+  if ($('#hero-dans')) $('#hero-dans').textContent = dansLisible(Math.floor(best.dans));
 }
 
-/* ---- onglets + départs du jour ---- */
 function dessineOnglets(){
   const zone = $('#onglets-sens'); zone.innerHTML = '';
   Object.entries(D.departs).forEach(([k, v]) => {
     const b = document.createElement('button');
     b.type = 'button'; b.textContent = `${v.de} → ${v.vers}`;
     b.setAttribute('aria-pressed', String(dir === k));
-    b.onclick = () => { dir = k; dessineOnglets(); dessineDeparts(); remplitSelects(); dessineGuide(); };
+    b.onclick = () => { dir = k; dessineOnglets(); dessineDeparts(); remplitSelects(); dessineCarteDepart(); dessineCarte(); dessineGuide(); };
     zone.appendChild(b);
   });
 }
@@ -350,7 +436,6 @@ function dessineDeparts(){
   });
 }
 
-/* ---- bus ---- */
 function dessineBus(){
   const zone = $('#grille-bus'); zone.innerHTML = '';
   D.bus.forEach(b => {
@@ -358,7 +443,7 @@ function dessineBus(){
     const photo = document.createElement('div'); photo.className = 'photo';
     if (b.photo) { const img = document.createElement('img'); img.src = b.photo; img.alt = b.nom; img.loading = 'lazy'; photo.appendChild(img); }
     else {
-      photo.innerHTML = `<div style="text-align:center"><svg class="silhouette" viewBox="0 0 120 60" fill="none" stroke="#A79B87" stroke-width="3">
+      photo.innerHTML = `<div style="text-align:center"><svg width="62%" viewBox="0 0 120 60" fill="none" stroke="#AD9A82" stroke-width="3">
         <rect x="6" y="12" width="108" height="30" rx="6"/><path d="M18 12v18M34 12v18M50 12v18M66 12v18M82 12v18M98 12v18"/>
         <circle cx="28" cy="46" r="7"/><circle cx="92" cy="46" r="7"/></svg>
       <div style="font-size:.75rem;margin-top:6px">photo à venir</div></div>`;
@@ -372,46 +457,43 @@ function dessineBus(){
   });
 }
 
-/* ---- formulaire ---- */
 function remplitSelects(){
+  const ordre = arretsDe(dir);
   const sDe = $('#de'), sVers = $('#vers');
   sDe.innerHTML = ''; sVers.innerHTML = '';
-  arretsDe(dir).forEach(a => {
-    const o = document.createElement('option'); o.value = a.id; o.textContent = a.nom; sDe.appendChild(o);
-  });
-  const ordre = arretsDe(dir);
+  ordre.forEach(a => { const o = document.createElement('option'); o.value = a.id; o.textContent = a.nom; sDe.appendChild(o); });
   sDe.value = ordre[0].id;
   majVers(); remplitHeures();
   const d = new Date();
   $('#date').value = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   $('#date').min = $('#date').value;
-  sDe.onchange = () => { majVers(); majRecap(); };
-  sVers.onchange = majRecap;
-  ['date', 'heure', 'places', 'nom', 'tel'].forEach(id => $('#' + id).addEventListener('input', majRecap));
+  sDe.onchange = () => { majVers(); majRecap(); majCarte(); };
+  sVers.onchange = () => { majRecap(); majCarte(); };
+  ['date', 'places', 'nom', 'tel'].forEach(id => $('#' + id).addEventListener('input', majRecap));
+  $('#heure').addEventListener('change', () => { majRecap(); dessineGuide(); majCarte(); });
   majRecap();
 }
 function majVers(){
   const ordre = arretsDe(dir);
   const iDe = ordre.findIndex(a => a.id === $('#de').value);
   const sVers = $('#vers'); sVers.innerHTML = '';
-  ordre.slice(iDe + 1).forEach(a => {
-    const o = document.createElement('option'); o.value = a.id; o.textContent = a.nom; sVers.appendChild(o);
-  });
+  ordre.slice(iDe + 1).forEach(a => { const o = document.createElement('option'); o.value = a.id; o.textContent = a.nom; sVers.appendChild(o); });
   if (!sVers.options.length) { const o = document.createElement('option'); o.value = ordre[ordre.length-1].id; o.textContent = ordre[ordre.length-1].nom; sVers.appendChild(o); }
 }
 function remplitHeures(){
   const heures = D.departs[dir].heures;
   const sel = $('#heure'); const avant = sel.value; sel.innerHTML = '';
   heures.forEach(h => { const o = document.createElement('option'); o.value = h; o.textContent = h; sel.appendChild(o); });
-  const p = prochain(heures); sel.value = heures.includes(avant) ? avant : p.heure;
+  sel.value = heures.includes(avant) ? avant : prochain(heures).heure;
   const g = $('#guide-depart'); const gAvant = g.value; g.innerHTML = '';
   heures.forEach(h => { const o = document.createElement('option'); o.value = h; o.textContent = h; g.appendChild(o); });
-  g.value = heures.includes(gAvant) ? gAvant : (p.heure || heures[0]);
+  g.value = heures.includes(gAvant) ? gAvant : (prochain(heures).heure || heures[0]);
   guideDepart = g.value;
-  g.onchange = () => { guideDepart = g.value; dessineGuide(); };
+  g.onchange = () => { guideDepart = g.value; $('#carte-depart').value = g.value; dessineGuide(); majCarte(); };
+  const c = $('#carte-depart');
+  if (c) c.value = guideDepart;
   majRecap();
 }
-function arretParId(id){ return D.arrets.find(a => a.id === id); }
 function dureeEntre(aId, bId){
   const a = arretParId(aId), b = arretParId(bId);
   return Math.abs(b.minutes - a.minutes);
@@ -424,16 +506,25 @@ function majRecap(){
   const h = Math.floor(min / 60), mn = min % 60;
   const duree = (h ? h + ' h ' : '') + (mn ? mn + ' min' : (h ? '' : '0 min'));
   const places = $('#places').value || 1;
-  const prix = D.prix ? ` · ${(D.prix * places).toLocaleString('fr-FR')} FCFA` : ' · tarif communiqué par le gérant';
-  $('#recap').innerHTML = `<b>${a.nom} → ${b.nom}</b> · ${$('#date').value} à ${$('#heure').value} · ${places} place${places > 1 ? 's' : ''} · environ ${duree} de route${prix}`;
+  const depart = $('#heure').value;
+  const arr = heureDe(minutesDe(depart) + min);
+  const prix = D.prix ? `${(D.prix * places).toLocaleString('fr-FR')} FCFA` : 'annoncé par le gérant';
+  $('#recap').innerHTML = `
+    <span class="etiquette">Ta réservation</span>
+    <div class="grand"><b>${a.nom}</b> → <b>${b.nom}</b></div>
+    <div class="duree"><span>Départ</span><b>${depart}</b></div>
+    <div class="duree"><span>Arrivée estimée</span><b>${arr}</b></div>
+    <div class="duree"><span>Durée de la route</span><b>${duree}</b></div>
+    <div class="duree"><span>Places</span><b>${places}</b></div>
+    <div class="duree"><span>Prix</span><b>${prix}</b></div>`;
 }
 function messageResa(code){
   const a = arretParId($('#de').value), b = arretParId($('#vers').value);
   const p = $('#places').value || 1;
-  return `Bonjour, je réserve ${p} place${p > 1 ? 's' : ''}\n`
-       + `De : ${a.nom}\nÀ : ${b.nom}\n`
-       + `Jour : ${$('#date').value} à ${$('#heure').value}\n`
-       + `Nom : ${$('#nom').value || '—'}\nTéléphone : ${$('#tel').value || '—'}\nCode : ${code}`;
+  return `Bonjour, je réserve ${p} place${p > 1 ? 's' : ''}\n` +
+         `De : ${a.nom}\nÀ : ${b.nom}\n` +
+         `Jour : ${$('#date').value} à ${$('#heure').value}\n` +
+         `Nom : ${$('#nom').value || '—'}\nTéléphone : ${$('#tel').value || '—'}\nCode : ${code}`;
 }
 $('#form-resa').addEventListener('submit', ev => {
   ev.preventDefault();
@@ -463,35 +554,226 @@ function afficheResas(){
       <div class="doux" style="font-size:.8rem;white-space:pre-line">${r.texte.replace(/<[^>]*>/g, '')}</div></div>`).join('');
 }
 
-/* ---- guide du voyage (suit le car arrêt par arrêt) ---- */
+/* ================= LA CARTE VIVANTE ================= */
+const CW = 1000, CH = 480, PADL = 92, PADR = 122, PADT = 60, PADB = 66;
+
+/* Place les arrêts sur la ligne du temps (l'axe horizontal = heures de route),
+   et les étale verticalement selon leur latitude (le pays s'étire vers le nord). */
+function geometrie(){
+  const totale = D.duree_min;
+  const t = a => dir === 'aller' ? a.minutes : totale - a.minutes;
+  const laMin = Math.min(...D.arrets.map(a => a.lat)), laMax = Math.max(...D.arrets.map(a => a.lat));
+  const ordre = arretsDe(dir);
+  // abscisse = rang à partir duquel on étale, avec un pas plus large pour les derniers arrêts serrés
+  const mins = ordre.map(t);
+  const n = mins.length;
+  const pas = [];
+  for (let i = 0; i < n; i++) pas.push(i === 0 ? 0 : Math.max(1, mins[i] - mins[i - 1]) ** 0.62);
+  const cumul = [0];
+  for (let i = 1; i < n; i++) cumul.push(cumul[i - 1] + pas[i]);
+  const totalC = cumul[n - 1] || 1;
+  return ordre.map((a, i) => {
+    const x = PADL + (cumul[i] / totalC) * (CW - PADL - PADR);
+    const fn = (a.lat - laMin) / (laMax - laMin || 1);
+    const y = PADB + (1 - fn) * (CH - PADT - PADB);
+    return { id: a.id, nom: a.nom, x, y, f: cumul[i] / totalC, min: t(a) };
+  });
+}
+function chemin(arr){
+  let d = `M ${arr[0].x.toFixed(1)} ${arr[0].y.toFixed(1)}`;
+  for (let i = 1; i < arr.length; i++) {
+    const p = arr[i - 1], q = arr[i];
+    const mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2;
+    d += ` Q ${p.x.toFixed(1)} ${p.y.toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)}`;
+  }
+  const last = arr[arr.length - 1];
+  d += ` L ${last.x.toFixed(1)} ${last.y.toFixed(1)}`;
+  return d;
+}
+/* étiquette : alterne dessus/dessous dans chaque groupe serré, avec un trait de rappel */
+function placeEtiquettes(pts){
+  const H = 13, L = 70;
+  const zones = [];
+  const chevauche = (b) => zones.some(z => !(b[2] < z[0] || b[0] > z[2] || b[3] < z[1] || b[1] > z[3]));
+  const essaie = (p, dy) => {
+    const b = [p.x - L / 2, p.y + dy - H, p.x + L / 2, p.y + dy + 11];
+    if (b[1] < 4 || b[3] > CH - 2) return false;
+    if (chevauche(b)) return false;
+    zones.push(b); p.dy = dy; return true;
+  };
+  const candidats = [-14, 18, -30, 34, -46, 50, -62, 66, -78, 82, -94, 98];
+  // les points les plus serrés d'abord (ils ont le moins de choix)
+  const parDensite = [...pts].sort((a, b) => {
+    const voisin = p => pts.filter(q => Math.abs(q.x - p.x) < 55).length;
+    return voisin(b) - voisin(a);
+  });
+  parDensite.forEach(p => {
+    for (const dy of candidats) { if (essaie(p, dy)) return; }
+    essaie(p, -14);
+  });
+  return pts;
+}
+function dessineCarteDepart(){
+  const sel = $('#carte-depart');
+  const avant = sel.value;
+  sel.innerHTML = '';
+  D.departs[dir].heures.forEach(h => { const o = document.createElement('option'); o.value = h; o.textContent = h; sel.appendChild(o); });
+  sel.value = D.departs[dir].heures.includes(avant) ? avant : (guideDepart || D.departs[dir].heures[0]);
+  sel.onchange = () => { guideDepart = sel.value; const g = $('#guide-depart'); if (g) g.value = sel.value; dessineGuide(); majCarte(); };
+}
+function dessineCarte(){
+  if (!D) return;
+  pts = placeEtiquettes(geometrie());
+  const svg = document.getElementById('svg-ligne');
+  svg.setAttribute('viewBox', `0 0 ${CW} ${CH}`);
+  const d = chemin(pts);
+  const ns = 'http://www.w3.org/2000/svg';
+  svg.innerHTML = '';
+
+  const halo = document.createElementNS(ns, 'path');
+  halo.setAttribute('d', d); halo.setAttribute('fill', 'none');
+  halo.setAttribute('stroke', 'rgba(224,163,46,.08)'); halo.setAttribute('stroke-width', '11'); halo.setAttribute('stroke-linecap', 'round');
+  svg.appendChild(halo);
+
+  const voie = document.createElementNS(ns, 'path');
+  voie.setAttribute('d', d); voie.setAttribute('class', 'voie');
+  svg.appendChild(voie);
+
+  const remplie = document.createElementNS(ns, 'path');
+  remplie.setAttribute('d', d); remplie.setAttribute('id', 'voie-remplie'); remplie.setAttribute('class', 'voie-remplie');
+  svg.appendChild(remplie);
+  longueur = remplie.getTotalLength ? remplie.getTotalLength() : 0;
+  remplie.style.strokeDasharray = longueur;
+  remplie.style.strokeDashoffset = longueur;
+
+  // fins repères verticaux (sans échelle chiffrée : la largeur suit la route, pas l'horloge)
+  [0.2, 0.4, 0.6, 0.8].forEach(f => {
+    const x = PADL + f * (CW - PADL - PADR);
+    const l = document.createElementNS(ns, 'line');
+    l.setAttribute('x1', x); l.setAttribute('y1', PADT - 26); l.setAttribute('x2', x); l.setAttribute('y2', CH - PADB + 16);
+    l.setAttribute('stroke', 'rgba(58,44,33,.5)'); l.setAttribute('stroke-width', '1');
+    svg.appendChild(l);
+  });
+
+  pts.forEach(p => {
+    const a = arretParId(p.id);
+    const g = document.createElementNS(ns, 'g');
+
+    const c = document.createElementNS(ns, 'circle');
+    c.setAttribute('cx', p.x); c.setAttribute('cy', p.y);
+    c.setAttribute('r', grand(p.id) ? 6.5 : 4.5);
+    c.setAttribute('class', 'noeud' + (grand(p.id) ? ' grand' : ''));
+    c.setAttribute('data-id', p.id);
+    g.appendChild(c);
+
+    // trait de rappel si l'étiquette est décalée
+    if (Math.abs(p.dy) > 12) {
+      const l = document.createElementNS(ns, 'line');
+      const vers = p.dy > 0 ? 1 : -1;
+      l.setAttribute('x1', p.x); l.setAttribute('y1', p.y + vers * 5);
+      l.setAttribute('x2', p.x); l.setAttribute('y2', p.y + p.dy - vers * 12);
+      l.setAttribute('stroke', 'rgba(194,178,156,.3)'); l.setAttribute('stroke-width', '1');
+      g.appendChild(l);
+    }
+
+    const t = document.createElementNS(ns, 'text');
+    t.setAttribute('x', p.x); t.setAttribute('y', p.y + p.dy + 4);
+    t.setAttribute('text-anchor', 'middle');
+    t.setAttribute('class', 'nom' + (grand(p.id) ? ' grand' : ''));
+    t.setAttribute('data-id', p.id);
+    t.textContent = a.nom.replace(' (Tuabou)', '');
+    g.appendChild(t);
+
+    const h = document.createElementNS(ns, 'text');
+    h.setAttribute('x', p.x); h.setAttribute('y', p.y + p.dy + 15);
+    h.setAttribute('text-anchor', 'middle');
+    h.setAttribute('class', 'heure');
+    h.setAttribute('data-id', p.id);
+    g.appendChild(h);
+    svg.appendChild(g);
+  });
+
+  const halo2 = document.createElementNS(ns, 'circle');
+  halo2.setAttribute('id', 'car-halo'); halo2.setAttribute('r', '12');
+  const car = document.createElementNS(ns, 'circle');
+  car.setAttribute('id', 'car-pulse'); car.setAttribute('r', '6.5');
+  svg.appendChild(halo2); svg.appendChild(car);
+  majCarte();
+}
+function positionDepuisMinutes(ecoule){
+  let i = 0;
+  while (i < pts.length - 2 && ecoule > pts[i + 1].min) i++;
+  const a = pts[i], b = pts[i + 1] || pts[i];
+  const span = (b.min - a.min) || 1;
+  let k = (ecoule - a.min) / span;
+  k = Math.max(0, Math.min(1, k));
+  return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k };
+}
+function majCarte(){
+  if (!D || !pts || !longueur) return;
+  const depart = $('#carte-depart').value || guideDepart;
+  if (!depart) return;
+  const ecoule = maintenantMin() - minutesDe(depart);
+  const total = D.duree_min;
+  const frac = Math.max(0, Math.min(1, ecoule / total));
+
+  const remp = document.getElementById('voie-remplie');
+  if (remp) remp.style.strokeDashoffset = longueur * (1 - frac);
+
+  let courantIdx = 0;
+  pts.forEach((p, i) => {
+    const c = document.querySelector(`#svg-ligne .noeud[data-id="${p.id}"]`);
+    const t = document.querySelector(`#svg-ligne .nom[data-id="${p.id}"]`);
+    const h = document.querySelector(`#svg-ligne .heure[data-id="${p.id}"]`);
+    const passe = ecoule >= p.min;
+    const ici = ecoule >= p.min - 3 && ecoule < p.min + 12;
+    if (c) { c.classList.toggle('passe', passe); c.classList.toggle('ici', ici); }
+    if (t) t.classList.toggle('ici', ici);
+    if (h) h.textContent = heureDe(minutesDe(depart) + p.min);
+    if (ecoule >= p.min - 3) courantIdx = i;
+  });
+
+  const pos = positionDepuisMinutes(ecoule);
+  const car = document.getElementById('car-pulse'), halo = document.getElementById('car-halo');
+  if (car) { car.setAttribute('cx', pos.x); car.setAttribute('cy', pos.y); car.setAttribute('opacity', (ecoule < 0 || ecoule > total) ? .3 : 1); }
+  if (halo) { halo.setAttribute('cx', pos.x); halo.setAttribute('cy', pos.y);
+    halo.setAttribute('r', (10 + 6 * Math.sin(Date.now() / 700)).toFixed(1)); }
+
+  const iciArret = pts[Math.min(courantIdx, pts.length - 1)];
+  const suivant = pts[Math.min(courantIdx + 1, pts.length - 1)];
+  const zone = $('#carte-position');
+  if (ecoule < -60) zone.textContent = `Le car part à ${depart}.`;
+  else if (ecoule > total) zone.textContent = 'Arrivé à destination.';
+  else zone.textContent = `Entre ${iciArret.nom} et ${suivant.nom}`;
+}
+
+/* ================= guide ================= */
 function dessineGuide(){
   if (!D) return;
   guideDepart = $('#guide-depart')?.value || guideDepart || D.departs[dir].heures[0];
   const zone = $('#guide-liste'); zone.innerHTML = '';
   arretsDe(dir).forEach(g => {
-    const min = minDe(g, dir);
+    const min = dir === 'aller' ? g.minutes : D.duree_min - g.minutes;
     const h = heureDe(minutesDe(guideDepart) + min);
     const el = document.createElement('div'); el.className = 'etape'; el.dataset.min = min;
-    let html = `<div class="horaire">${h} · ${min === 0 ? 'départ' : '+' + min + ' min'}</div><h3>${g.nom}${g.a_confirmer ? ' <span class="puce" style="vertical-align:middle">nom à confirmer</span>' : ''}</h3>`;
+    let html = `<div class="horaire">${h} · ${min === 0 ? 'départ' : '+' + min + ' min'}</div>
+      <h3>${g.nom}${g.a_confirmer ? ' <span class="puce" style="vertical-align:middle">nom à confirmer</span>' : ''}</h3>`;
     html += g.photo ? `<img src="${g.photo}" alt="${g.nom}" loading="lazy">` : `<div class="vide">pas de photo pour ce lieu</div>`;
     html += `<p class="doux" style="margin:0">${g.texte}</p>`;
     el.innerHTML = html;
     zone.appendChild(el);
   });
   majGuide();
-  clearInterval(window.__guideTimer); window.__guideTimer = setInterval(majGuide, 30000);
 }
 function majGuide(){
   if (!D || !guideDepart) return;
-  const d = new Date();
-  const ecoule = d.getHours() * 60 + d.getMinutes() - minutesDe(guideDepart);
+  const ecoule = maintenantMin() - minutesDe(guideDepart);
   const etapes = document.querySelectorAll('#guide-liste .etape');
-  let courant = null;
   etapes.forEach(e => {
     const m = Number(e.dataset.min);
     e.classList.remove('passe', 'ici');
-    if (ecoule >= m + 6) e.classList.add('passe');
-    else if (ecoule >= m - 3) { e.classList.add('ici'); courant = e; }
+    if (ecoule >= m + 8) e.classList.add('passe');
+    else if (ecoule >= m - 3) e.classList.add('ici');
   });
   const total = D.duree_min;
   $('#guide-barre').style.width = Math.max(0, Math.min(100, ecoule / total * 100)) + '%';
@@ -502,7 +784,7 @@ function majGuide(){
   else $('#guide-etat').textContent = `Le car approche de ${titres[Math.min(idx + 1, titres.length - 1)]} (${titres[idx]} fait).`;
 }
 
-/* ---- assistant vocal ---- */
+/* ================= assistant ================= */
 const conv = $('#conversation');
 function bavarde(texte, moi){
   const b = document.createElement('div'); b.className = 'bulle' + (moi ? ' moi' : '');
@@ -533,8 +815,7 @@ function traiteAssistant(txt){
     const [a, b] = trouves[0].minutes < trouves[1].minutes ? [trouves[0], trouves[1]] : [trouves[1], trouves[0]];
     dessineOnglets(); $('#de').value = a.id; majVers(); $('#vers').value = b.id;
   } else if (trouves.length === 1) {
-    const cible = trouves[0];
-    const ordre = arretsDe(dir);
+    const cible = trouves[0]; const ordre = arretsDe(dir);
     if (cible.id === ordre[0].id) { $('#de').value = cible.id; majVers(); }
     else { $('#vers').value = cible.id; if ($('#vers').value !== cible.id) { $('#de').value = ordre[0].id; majVers(); $('#vers').value = cible.id; } }
   }
@@ -551,9 +832,10 @@ function traiteAssistant(txt){
     const cible = Number(hh[1]) * 60;
     $('#heure').value = heures.reduce((best, h) => Math.abs(minutesDe(h) - cible) < Math.abs(minutesDe(best) - cible) ? h : best, heures[0]);
   }
-  remplitHeures(); majRecap();
+  remplitHeures(); majRecap(); dessineGuide(); majCarte();
   const a = arretParId($('#de').value), b = arretParId($('#vers').value);
-  const reponse = `C'est noté : ${$('#places').value} place${Number($('#places').value) > 1 ? 's' : ''} de ${a.nom} à ${b.nom}, le ${$('#date').value} à ${$('#heure').value}. Il manque juste ton nom et ton téléphone pour envoyer la réservation.`;
+  const arr = heureDe(minutesDe($('#heure').value) + dureeEntre(a.id, b.id));
+  const reponse = `C'est noté : ${$('#places').value} place${Number($('#places').value) > 1 ? 's' : ''} de ${a.nom} à ${b.nom}, le ${$('#date').value} à ${$('#heure').value}, arrivée vers ${arr}. Il manque juste ton nom et ton téléphone pour envoyer la réservation.`;
   bavarde(reponse); parle(reponse);
   $('#reserver').scrollIntoView({ behavior: 'smooth' });
 }
@@ -567,12 +849,14 @@ const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 $('#btn-micro').addEventListener('click', () => {
   if (!SR) { $('#etat-micro').textContent = "La reconnaissance vocale n'est pas disponible sur ce navigateur : écris ta demande dans le champ à côté."; return; }
   const r = new SR(); r.lang = 'fr-FR'; r.interimResults = false; r.maxAlternatives = 1;
+  $('#btn-micro').classList.add('clignote');
   $('#etat-micro').textContent = "J'écoute…"; r.start();
   r.onresult = e => { $('#etat-micro').textContent = ''; traiteAssistant(e.results[0][0].transcript); };
   r.onerror = e => { $('#etat-micro').textContent = 'Micro indisponible (' + e.error + '). Écris ta demande à côté.'; };
-  r.onend = () => { if ($('#etat-micro').textContent === "J'écoute…") $('#etat-micro').textContent = ''; };
+  r.onend = () => { $('#btn-micro').classList.remove('clignote'); if ($('#etat-micro').textContent === "J'écoute…") $('#etat-micro').textContent = ''; };
 });
 
+window.addEventListener('resize', () => { if (D && pts) dessineCarte(); });
 charger();
 </script>
 </body>
