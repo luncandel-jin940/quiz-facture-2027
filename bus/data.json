@@ -5,7 +5,17 @@
     "gerant": "Saliou Wade",
     "baseline": "Zal — Dakar ⇄ Moudéry, tous les jours",
     "whatsapp": "",
-    "note": "Nom confirmé : Zal (Saliou Wade). À confirmer : horaires réels, tarifs, photos des bus, orthographe des arrêts marqués « à confirmer »."
+    "note": "Nom confirmé : Zal (Saliou Wade). À confirmer : horaires réels, tarifs, photos des bus, orthographe des arrêts marqués « à confirmer ».",
+    "villes_cles": [
+      "Dakar",
+      "Rufisque",
+      "Mbour",
+      "Kaolack",
+      "Tambacounda",
+      "Bakel",
+      "Diawara",
+      "Moudéry"
+    ]
   },
   "departs": {
     "aller": {
@@ -121,7 +131,7 @@
       "minutes": 420,
       "photo": "",
       "a_confirmer": true,
-      "texte": "Village sur la route de Bakel. Orthographe du nom à confirmer avec Saliou."
+      "texte": "Village sur la route de Bakel. Orthographe à confirmer avec Saliou (peut-être Kounghany)."
     },
     {
       "id": "bakel",
@@ -135,31 +145,42 @@
       "nom": "Tiabou (Tuabou)",
       "minutes": 495,
       "photo": "",
-      "a_confirmer": true,
-      "texte": "Petit village au nord de Bakel. Orthographe à confirmer avec Saliou."
+      "texte": "Village au sud de Diawara, entre Bakel et Manaël (Tuabou sur les cartes)."
     },
     {
       "id": "manael",
-      "nom": "Manael",
-      "minutes": 510,
+      "nom": "Manaël",
+      "minutes": 505,
       "photo": "",
-      "a_confirmer": true,
-      "texte": "Village sur la piste après Bakel. Nom à confirmer avec Saliou."
+      "texte": "Village au sud de Diawara, entre Tuabou et Yelingara : maisons soninké, champs et brousse."
     },
     {
       "id": "yellingara",
-      "nom": "Yellingara",
-      "minutes": 525,
+      "nom": "Yelingara",
+      "minutes": 515,
       "photo": "",
-      "a_confirmer": true,
-      "texte": "Dernier village avant Diawara. Nom à confirmer avec Saliou."
+      "texte": "Village au sud de Diawara, juste avant la ville. Dernier arrêt avant Diawara en venant de Bakel."
     },
     {
       "id": "diawara",
       "nom": "Diawara",
-      "minutes": 540,
+      "minutes": 525,
       "photo": "",
-      "texte": "Commune du département de Bakel, dernière ville avant Moudéry."
+      "texte": "Commune depuis 2002, à 18 km de Bakel, sur la rive gauche du fleuve Sénégal, face à la Mauritanie et près du Mali. Ville soninké, fondée par les Sakho."
+    },
+    {
+      "id": "galade",
+      "nom": "Galadé",
+      "minutes": 548,
+      "photo": "",
+      "texte": "Village au nord de Diawara, sur la piste vers Moudéry."
+    },
+    {
+      "id": "gande",
+      "nom": "Gandé",
+      "minutes": 558,
+      "photo": "",
+      "texte": "Dernier village avant Moudéry."
     },
     {
       "id": "moudery",

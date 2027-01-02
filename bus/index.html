@@ -239,7 +239,7 @@ section{padding:clamp(26px,5vw,48px) 0;border-top:1px solid var(--line);scroll-m
   <section id="guide">
     <span class="etiquette">Le guide du voyage</span>
     <h2>Tout ce qui défile à ta fenêtre</h2>
-    <p class="doux">Choisis ton heure de départ : le guide suit le car, arrêt par arrêt, et t'annonce chaque ville, chaque village, avec l'heure d'arrivée. Sur le trajet de Dakar à Moudéry, il y a 18 arrêts.</p>
+    <p class="doux">Choisis ton heure de départ : le guide suit le car, arrêt par arrêt, et t'annonce chaque ville, chaque village, avec l'heure d'arrivée. Le car s'arrête dans chaque ville et chaque village : 20 arrêts au total.</p>
     <div class="cadre">
       <div class="champ" style="max-width:340px">
         <label for="guide-depart">Ton départ</label>
@@ -295,7 +295,7 @@ function charger(){
     if (D.compagnie.nom) $('#nom-compagnie').textContent = D.compagnie.nom;
     if (D.compagnie.sigle) $('#sigle').textContent = D.compagnie.sigle;
     if (D.compagnie.baseline) $('#baseline').textContent =
-      D.arrets.map(a => a.nom.split(' ')[0]).join(' — ') + '. Tu choisis ton heure, tu envoies ta réservation, le gérant la reçoit tout de suite.';
+      (D.compagnie.villes_cles || D.arrets.map(a => a.nom.split(' ')[0])).join(' — ') + '. Tu choisis ton heure, tu envoies ta réservation, le gérant la reçoit tout de suite.';
     dessineOnglets(); dessineDeparts(); dessineBus(); remplitSelects(); dessineGuide(); majProchain();
     setInterval(() => { dessineDeparts(); majProchain(); majGuide(); }, 30000);
     setInterval(majProchain, 1000);
